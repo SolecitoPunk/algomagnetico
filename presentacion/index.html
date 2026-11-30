@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diamagnetismo y paramagnetismo · Grupo 7 · Estado Sólido</title>
+<link rel="stylesheet" href="css/estilo.css">
+<script>
+  // KaTeX: primero la copia local (vendor/katex, ver descargar_katex.sh); si no existe, la CDN.
+  (function () {
+    var V = "0.16.11", CDN = "https://cdn.jsdelivr.net/npm/katex@" + V + "/dist/";
+    function css(href, fb) {
+      var l = document.createElement("link"); l.rel = "stylesheet"; l.href = href;
+      if (fb) l.onerror = function () { css(fb); };
+      document.head.appendChild(l);
+    }
+    function js(src, fb, ok) {
+      var s = document.createElement("script"); s.src = src; s.onload = ok;
+      s.onerror = function () { if (fb) js(fb, null, ok); else console.warn("KaTeX no disponible: " + src); };
+      document.head.appendChild(s);
+    }
+    css("vendor/katex/katex.min.css", CDN + "katex.min.css");
+    js("vendor/katex/katex.min.js", CDN + "katex.min.js", function () {
+      js("vendor/katex/contrib/auto-render.min.js", CDN + "contrib/auto-render.min.js", function () {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "\\[", right: "\\]", display: true },
+            { left: "\\(", right: "\\)", display: false }
+          ],
+          trust: true, strict: false, throwOnError: false,
+          macros: { "\\muB": "\\mu_{B}", "\\kB": "k_{B}" }
+        });
+        // Reajustar tamaños cuando carguen las fuentes de KaTeX
+        var refit = function () { if (window.M && M.Deck.slides.length) M.fitSlides(); };
+        refit();
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
+      });
+    });
+  })();
+</script>
+<script src="js/motor.js"></script>
+<script src="js/escenas.js"></script>
+</head>
+<body>
+<div id="escenario">
+
+<!-- ===================================================== 1. PORTADA -->
+<section class="slide portada">
+  <canvas class="scene fullbg" data-scene="portada" data-w="1920" data-h="1080"></canvas>
+  <div class="over">
+    <div class="titulo">
+      <div class="tag">ESTADO SÓLIDO · TEMA 7</div>
+      <h1>Diamagnetismo <span>y</span><br>paramagnetismo</h1>
+      <div class="sub">Cómo responde al campo magnético la materia que no está ordenada</div>
+    </div>
+    <div class="autores">Juan Sánchez &nbsp;·&nbsp; Joan Tovar <span class="c-grey">&nbsp;— Grupo 7</span></div>
+  </div>
+  <div class="inst over">
+    Universidad Distrital Francisco José de Caldas · Proyecto Curricular de Física<br>
+    Docente: Jorge Andrés Cardona Vásquez · 3 de diciembre de 2026
+  </div>
+</section>
+
+<!-- ===================================================== 2. RANA -->
+<section class="slide">
+  <div style="width: 880px">
+    <div class="tag">MOTIVACIÓN</div>
+    <h2>¿Puede levitar una rana?</h2>
+    <p>Nijmegen, 1997: A. Geim y M. Berry hacen flotar una rana viva dentro de un solenoide de <span class="c-blue">16 T</span>.</p>
+    <p class="small">(Premio Ig Nobel de Física, 2000)</p>
+    <div data-step="1" class="stack">
+      <p>Una rana es casi toda agua, y el agua tiene</p>
+      <p class="eq">\(\chi_{\text{agua}} \approx -9\times10^{-6}\)</p>
+      <p>Es repelida por el campo: el imán la empuja <span class="c-teal">hacia arriba</span>.</p>
+    </div>
+    <div data-step="2" class="card y" style="margin-top: 30px">
+      <p>Toda la materia responde a un campo magnético.</p>
+      <p>Pregunta de hoy: <span class="c-yellow">¿por qué unos materiales son repelidos (\(\chi&lt;0\)) y otros atraídos (\(\chi&gt;0\))?</span></p>
+    </div>
+  </div>
+  <canvas class="scene" data-scene="rana" data-w="800" data-h="960" style="position:absolute; right:90px; top:60px"></canvas>
+</section>
+
+<!-- ===================================================== 3. HOJA DE RUTA -->
+<section class="slide">
+  <div class="tag">HOJA DE RUTA</div>
+  <h2>Cuatro preguntas, un mismo hamiltoniano</h2>
+  <ul class="ruta" style="margin-top: 50px">
+    <li data-step="1"><b>7.1</b> ¿Por qué <span class="c-blue">toda</span> la materia es diamagnética? <span class="small">— Langevin</span></li>
+    <li data-step="2"><b>7.2</b> ¿Qué pasa si los átomos ya tienen momento magnético? <span class="small">— ley de Curie</span></li>
+    <li data-step="3"><b>7.3</b> ¿Qué cambia cuando los momentos están cuantizados? <span class="small">— función de Brillouin</span></li>
+    <li data-step="4"><b>7.4</b> ¿Y los electrones libres de un metal? <span class="small">— Pauli y Landau</span></li>
+  </ul>
+</section>
+
+<!-- ===================================================== 4. LENGUAJE -->
+<section class="slide">
+  <div class="tag">VOCABULARIO</div>
+  <h2>Magnetización y susceptibilidad</h2>
+  <div class="cols a">
+    <div class="stack">
+      <p class="eq">\(\displaystyle \mathbf M = \frac{1}{V}\sum_i \mathbf m_i ,\qquad \mathbf M = \chi\,\mathbf H\)</p>
+      <p class="eq small">\(\mathbf B = \mu_0(\mathbf H + \mathbf M) = \mu_0(1+\chi)\mathbf H\)</p>
+      <table class="datos" data-step="2">
+        <tr><th>material</th><th>\(\chi\) (SI, volumétrica)</th></tr>
+        <tr><td>Bismuto</td><td class="c-blue">\(-1.7\times10^{-4}\)</td></tr>
+        <tr><td>Grafito pirolítico \((\perp)\)</td><td class="c-blue">\(-4\times10^{-4}\)</td></tr>
+        <tr><td>Cobre</td><td class="c-blue">\(-1.0\times10^{-5}\)</td></tr>
+        <tr><td>Agua</td><td class="c-blue">\(-9.0\times10^{-6}\)</td></tr>
+        <tr><td>Aluminio</td><td class="c-yellow">\(+2.2\times10^{-5}\)</td></tr>
+        <tr><td>Oxígeno líquido</td><td class="c-yellow">\(+3.5\times10^{-3}\)</td></tr>
+      </table>
+      <div data-step="4" class="card b">
+        <p class="eq small">\(\displaystyle U = -\frac{\chi V}{2\mu_0}B^2 \;\Rightarrow\; \mathbf F = \frac{\chi V}{2\mu_0}\nabla\!\left(B^2\right)\)</p>
+        <p class="small">\(\chi&lt;0\): huye del campo intenso. \(\chi&gt;0\): es atraído.</p>
+      </div>
+    </div>
+    <div>
+      <canvas class="scene" data-scene="clasificacion" data-w="820" data-h="480"></canvas>
+      <canvas class="scene" data-scene="fuerza" data-w="820" data-h="330"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== 5. HAMILTONIANO -->
+<section class="slide">
+  <div class="tag">EL HILO CONDUCTOR</div>
+  <h2>Un electrón en un campo: el hamiltoniano completo</h2>
+  <p class="eq">\(\displaystyle \hat H = \sum_i \frac{\left(\hat{\mathbf p}_i + e\mathbf A(\mathbf r_i)\right)^2}{2m_e} + V(\{\mathbf r_i\}) + g_0\muB\,\mathbf B\cdot\hat{\mathbf S}, \qquad \mathbf A = \tfrac12\,\mathbf B\times\mathbf r,\quad \mathbf B = B\hat z\)</p>
+  <p data-step="1" class="small">Expandiendo el cuadrado (\(\hat{\mathbf L},\hat{\mathbf S}\) en unidades de \(\hbar\), \(g_0\simeq 2.0023\)):</p>
+  <div data-step="1" data-hl="para:2;dia:3" class="eq big center" style="margin: 30px 0">
+    \(\displaystyle \hat H = \hat H_0 \;+\; \htmlClass{term-para}{\muB\,(\hat{\mathbf L} + g_0\hat{\mathbf S})\cdot\mathbf B} \;+\; \htmlClass{term-dia}{\frac{e^2B^2}{8m_e}\sum_i\left(x_i^2+y_i^2\right)}\)
+  </div>
+  <div class="cols">
+    <div data-step="2" class="card y">
+      <h3>Término lineal en \(B\)</h3>
+      <p>Orienta momentos <b>permanentes</b>: baja la energía si \(\boldsymbol\mu \parallel \mathbf B\).</p>
+      <p class="c-yellow">\(\Rightarrow \chi&gt;0\): Curie, Brillouin, Pauli</p>
+    </div>
+    <div data-step="3" class="card b">
+      <h3 class="c-blue">Término cuadrático en \(B\)</h3>
+      <p>Siempre <b>positivo</b>: el campo sube la energía de todo átomo.</p>
+      <p class="c-blue">\(\Rightarrow \chi&lt;0\): Langevin, Landau</p>
+    </div>
+  </div>
+  <p data-step="4" class="center" style="margin-top: 34px">Receta: \(\;Z \to F = -\kB T\ln Z \to M = -\dfrac{1}{V}\dfrac{\partial F}{\partial B} \to \chi = \mu_0\dfrac{\partial M}{\partial B}\)</p>
+</section>
+
+<!-- ===================================================== 6. ÓRBITA -->
+<section class="slide">
+  <div class="tag">7.1 · DIAMAGNETISMO</div>
+  <h2>Un electrón en órbita es una espira de corriente</h2>
+  <div class="cols b">
+    <canvas class="scene" data-scene="orbita" data-w="900" data-h="700"></canvas>
+    <div class="stack" style="padding-top: 40px">
+      <p data-step="1">Corriente (carga \(-e\), frecuencia \(\omega/2\pi\)):</p>
+      <p data-step="1" class="eq">\(\displaystyle I = -\frac{e\,\omega}{2\pi}\)</p>
+      <p data-step="2" class="eq">\(\displaystyle m = I\,\pi r^2 = -\frac{e}{2m_e}\,L\)</p>
+      <p data-step="2" class="small">Magnetón de Bohr: \(\muB = \dfrac{e\hbar}{2m_e} = 9.27\times10^{-24}\ \mathrm{J/T}\)</p>
+      <div data-step="2" class="card r">
+        <p>Átomo de capas llenas (He, Ne, Cu⁺…): los momentos se cancelan, \(\sum \mathbf m = 0\).</p>
+        <p class="c-red">¿Entonces no responde al campo?</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== 7. LENZ -->
+<section class="slide">
+  <div class="tag">7.1 · DIAMAGNETISMO</div>
+  <h2>Encender el campo: ley de Lenz a escala atómica</h2>
+  <div class="cols b">
+    <canvas class="scene" data-scene="lenz" data-w="940" data-h="640"></canvas>
+    <div class="stack">
+      <p data-step="1">Faraday: \(B\) creciente induce \(E\) tangencial</p>
+      <p data-step="1" class="eq small">\(\displaystyle \oint \mathbf E\cdot d\boldsymbol\ell = -\frac{d\Phi}{dt} \;\Rightarrow\; E = \frac{r}{2}\frac{dB}{dt}\)</p>
+      <p data-step="2">Torque sobre el electrón \(\tau = e E r\):</p>
+      <p data-step="2" class="eq small">\(\displaystyle \Delta L = \int e E r\,dt = \frac{e r^2}{2}\,B\)</p>
+      <p data-step="2" class="eq">\(\displaystyle \Delta m = -\frac{e}{2m_e}\Delta L = -\frac{e^2 r^2}{4 m_e}\,B\)</p>
+      <div data-step="3" class="card r"><p>El signo no depende del sentido de giro: <span class="c-red">siempre \(\Delta \mathbf m \parallel -\mathbf B\)</span>.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== 8. LARMOR -->
+<section class="slide">
+  <div class="tag">7.1 · DIAMAGNETISMO</div>
+  <h2>Precesión de Larmor</h2>
+  <div class="cols">
+    <div class="stack">
+      <p>El torque \(\boldsymbol\tau = \mathbf m\times\mathbf B\) hace precesar a \(\mathbf L\) alrededor de \(\mathbf B\):</p>
+      <p class="eq">\(\displaystyle \frac{d\mathbf L}{dt} = \boldsymbol\omega_L\times\mathbf L,\qquad \omega_L = \frac{eB}{2m_e}\)</p>
+      <p class="small">A 1 T: \(\omega_L/2\pi \approx 14\ \mathrm{GHz}\), mucho menor que la frecuencia orbital (\(\sim10^{16}\) Hz).</p>
+      <div data-step="1" class="card y">
+        <p><b>Teorema de Larmor:</b> visto desde un sistema que rota con \(\omega_L\), el movimiento es el mismo que sin campo.</p>
+        <p>La precesión de los \(Z\) electrones es una corriente extra:</p>
+        <p class="eq small">\(\displaystyle I = -Ze\,\frac{\omega_L}{2\pi} \;\Rightarrow\; \mu = -\frac{Ze^2 B}{4m_e}\langle\rho^2\rangle,\quad \rho^2 = x^2+y^2\)</p>
+      </div>
+    </div>
+    <canvas class="scene" data-scene="larmor" data-w="760" data-h="660"></canvas>
+  </div>
+</section>
+
+<!-- ===================================================== 9. LANGEVIN DIA -->
+<section class="slide">
+  <div class="tag">7.1 · DIAMAGNETISMO</div>
+  <h2>Teoría de Langevin del diamagnetismo</h2>
+  <div class="cols">
+    <div class="stack">
+      <p>Átomo esférico: \(\langle x^2\rangle = \langle y^2\rangle = \langle z^2\rangle \Rightarrow \langle\rho^2\rangle = \tfrac23\langle r^2\rangle\)</p>
+      <div class="card b"><p class="eq big center">\(\displaystyle \chi_{\text{dia}} = -\frac{\mu_0 N Z e^2}{6m_e}\,\langle r^2\rangle\)</p></div>
+      <p data-step="1" class="small">Cuántico: el término \(\frac{e^2B^2}{8m_e}\sum\rho_i^2\) en primer orden da \(\Delta E = \frac{e^2B^2}{12m_e}\sum\langle r_i^2\rangle\) y la misma \(\chi\).</p>
+      <ul data-step="1">
+        <li>Siempre negativa, en <b>todos</b> los átomos</li>
+        <li>No depende de \(T\)</li>
+        <li>Crece con el tamaño \(\langle r^2\rangle\): \(|\chi|\sim10^{-6}\)–\(10^{-5}\)</li>
+      </ul>
+      <div data-step="2" class="card y">
+        <p><b>Ejemplo, He:</b> \(\langle r^2\rangle = 1.19\,a_0^2\) por electrón (Hartree–Fock)</p>
+        <p>\(\chi_{\text{mol}} = -\dfrac{\mu_0 N_A\,2e^2}{6m_e}(1.19\,a_0^2) = -2.37\times10^{-11}\ \mathrm{m^3/mol}\)</p>
+        <p class="small">Medido: \(-2.39\times10^{-11}\ \mathrm{m^3/mol}\) \((-1.9\times10^{-6}\ \mathrm{cm^3/mol}\) en cgs)</p>
+      </div>
+    </div>
+    <canvas class="scene" data-scene="gasesnobles" data-w="800" data-h="560"></canvas>
+  </div>
+</section>
+
+<!-- ===================================================== 10. BOHR–VAN LEEUWEN -->
+<section class="slide">
+  <div class="tag">7.1 · DIAMAGNETISMO</div>
+  <h2>Advertencia: el diamagnetismo no es clásico</h2>
+  <div class="cols a">
+    <div class="stack">
+      <p><b>Teorema de Bohr–van Leeuwen</b> (1911, 1919): en física estadística clásica la magnetización es <span class="c-yellow">exactamente cero</span>.</p>
+      <p class="eq small">\(\displaystyle Z = \int e^{-\beta H(\mathbf p + e\mathbf A,\;\mathbf r)}\,d^3p\,d^3r \;\xrightarrow{\;\mathbf p' = \mathbf p + e\mathbf A\;}\; \text{no depende de } B\)</p>
+      <p class="eq small">\(\displaystyle \Rightarrow\; M = \frac{\kB T}{V}\frac{\partial \ln Z}{\partial B} = 0\)</p>
+      <div data-step="2" class="card r">
+        <p>Langevin acertó porque supuso órbitas <b>estables</b> con \(\langle r^2\rangle\) fijo.</p>
+        <p class="c-red">Eso ya es mecánica cuántica.</p>
+      </div>
+    </div>
+    <canvas class="scene" data-scene="bvl" data-w="900" data-h="640"></canvas>
+  </div>
+</section>
+
+<!-- ===================================================== 11. BRÚJULAS -->
+<section class="slide">
+  <div class="tag">7.2 · PARAMAGNETISMO CLÁSICO</div>
+  <h2>Momentos permanentes: orden contra agitación térmica</h2>
+  <div class="cols b">
+    <canvas class="scene" data-scene="brujulas" data-w="1000" data-h="640"></canvas>
+    <div class="stack" style="padding-top: 20px">
+      <p>Átomos con capas incompletas tienen \(\boldsymbol\mu\) permanente.</p>
+      <p class="eq">\(U = -\boldsymbol\mu\cdot\mathbf B = -\mu B\cos\theta\)</p>
+      <p>Compite con la energía térmica \(\kB T\):</p>
+      <p class="eq">\(\displaystyle x = \frac{\mu B}{\kB T}\)</p>
+      <p class="small">Con \(\mu=\muB\), 1 T y 300 K: \(x \approx 2\times10^{-3}\). Casi no hay alineamiento.</p>
+      <p class="tiny">Simulación: 60 momentos 3D con difusión rotacional en un baño a temperatura \(T\).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== 12. FUNCIÓN DE LANGEVIN -->
+<section class="slide">
+  <div class="tag">7.2 · PARAMAGNETISMO CLÁSICO</div>
+  <h2>La función de Langevin</h2>
+  <div class="cols">
+    <div class="stack">
+      <p>Boltzmann sobre todas las orientaciones:</p>
+      <p class="eq small">\(\displaystyle Z_1 = \int_0^{2\pi}\!\!\int_0^{\pi} e^{x\cos\theta}\sin\theta\,d\theta\,d\varphi = 4\pi\,\frac{\sinh x}{x}\)</p>
+      <p data-step="1" class="eq small">\(\displaystyle \langle\cos\theta\rangle = \frac{\partial\ln Z_1}{\partial x} = \coth x - \frac1x \equiv L(x)\)</p>
+      <div data-step="1" class="card y"><p class="eq center">\(\displaystyle M = N\mu\,L\!\left(\frac{\mu B}{\kB T}\right)\)</p></div>
+      <p data-step="2">\(x\ll1\): \(\;L(x)\approx \dfrac{x}{3} - \dfrac{x^3}{45}\) <span class="small">(régimen lineal)</span></p>
+      <p data-step="3">\(x\gg1\): \(\;L(x)\to 1-\dfrac1x\) <span class="small">(saturación, \(M\to N\mu\))</span></p>
+    </div>
+    <canvas class="scene" data-scene="langevin" data-w="860" data-h="560"></canvas>
+  </div>
+</section>
+
+<!-- ===================================================== 13. CURIE -->
+<section class="slide">
+  <div class="tag">7.2 · PARAMAGNETISMO CLÁSICO</div>
+  <h2>Ley de Curie</h2>
+  <div class="cols a">
+    <div class="stack">
+      <p>Régimen lineal \(L\approx x/3\):</p>
+      <div class="card y"><p class="eq center">\(\displaystyle \chi = \frac{\mu_0 N\mu^2}{3\kB T} = \frac{C}{T}\)</p></div>
+      <p class="small">P. Curie la midió en 1895 (O₂, sales); Langevin la explicó en 1905.</p>
+      <p data-step="1">Midiendo la pendiente de \(1/\chi\) contra \(T\) se obtiene \(\mu\).</p>
+      <div data-step="2" class="card">
+        <p><b>Orden de magnitud:</b> \(N = 10^{28}\ \mathrm{m^{-3}}\), \(\mu=\muB\), 300 K</p>
+        <p>\(\chi \approx 9\times10^{-5}\): unas 10 veces el diamagnetismo, que queda opacado.</p>
+      </div>
+      <p data-step="2" class="c-red">Pero ¿qué valor tiene \(\mu\)? ¿Y puede apuntar en cualquier dirección?</p>
+    </div>
+    <canvas class="scene" data-scene="curie" data-w="920" data-h="500"></canvas>
+  </div>
+</section>
+
+<!-- ===================================================== 14. STERN–GERLACH -->
+<section class="slide">
+  <div class="tag">7.3 · PARAMAGNETISMO CUÁNTICO</div>
+  <h2>El momento magnético está cuantizado</h2>
+  <div class="cols b">
+    <canvas class="scene" data-scene="sterngerlach" data-w="1060" data-h="560"></canvas>
+    <div class="stack">
+      <p>Stern y Gerlach (1922): haz de plata en un campo no uniforme.</p>
+      <p class="eq small">\(\displaystyle F_z = \mu_z\,\frac{\partial B_z}{\partial z}\)</p>
+      <div data-step="1" class="card y">
+        <p>Solo hay \(2J+1\) proyecciones:</p>
+        <p class="eq small">\(\mu_z = -g_J\muB\,m_J,\quad m_J = -J,\dots,+J\)</p>
+        <p class="small">Ag: un electrón 5s, \(L=0,\ S=J=\tfrac12\) → 2 manchas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== 15. ZEEMAN -->
+<section class="slide">
+  <div class="tag">7.3 · PARAMAGNETISMO CUÁNTICO</div>
+  <h2>Niveles Zeeman y poblaciones térmicas</h2>
+  <div class="cols b">
+    <canvas class="scene" data-scene="zeeman" data-w="1060" data-h="620"></canvas>
+    <div class="stack">
+      <p class="eq">\(E_{m_J} = g_J\,\muB\,m_J\,B\)</p>
+      <p>\(2J+1\) niveles equiespaciados; ejemplo \(J = 3/2\).</p>
+      <p data-step="1">Las poblaciones siguen a Boltzmann: el nivel más bajo (\(\boldsymbol\mu\parallel\mathbf B\)) se llena más.</p>
+      <div data-step="2" class="card">
+        <p class="small">Factor de Landé:</p>
+        <p class="eq small">\(\displaystyle g_J = \frac32 + \frac{S(S+1)-L(L+1)}{2J(J+1)}\)</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== 16. BRILLOUIN: DEDUCCIÓN -->
+<section class="slide">
+  <div class="tag">7.3 · PARAMAGNETISMO CUÁNTICO</div>
+  <h2>Función de Brillouin: la integral se vuelve suma</h2>
+  <div class="cols">
+    <div class="stack">
+      <p>Con \(y = g_J\muB B/\kB T\):</p>
+      <p class="eq small">\(\displaystyle Z_1 = \sum_{m_J=-J}^{J} e^{-m_J y} = \frac{\sinh\!\left(\frac{2J+1}{2}\,y\right)}{\sinh\!\left(\frac{y}{2}\right)}\)</p>
+      <p class="small">(serie geométrica de \(2J+1\) términos)</p>
+      <p data-step="1" class="eq small">\(\displaystyle \langle\mu_z\rangle = \kB T\,\frac{\partial\ln Z_1}{\partial B} = g_J\muB J\,B_J(x),\qquad x = Jy = \frac{g_J J\muB B}{\kB T}\)</p>
+    </div>
+    <div class="stack">
+      <div data-step="2" class="card y">
+        <p class="eq small">\(\displaystyle B_J(x) = \frac{2J+1}{2J}\coth\!\left(\frac{2J+1}{2J}\,x\right) - \frac{1}{2J}\coth\!\left(\frac{x}{2J}\right)\)</p>
+      </div>
+      <div data-step="2" class="card"><p class="eq center">\(M = N g_J J\muB\,B_J(x)\)</p></div>
+      <p data-step="3">Saturación: \(M_s = N g_J J\muB\). Clásico: \(N\mu\).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== 17. BRILLOUIN: FAMILIA -->
+<section class="slide">
+  <div class="tag">7.3 · PARAMAGNETISMO CUÁNTICO</div>
+  <h2>De dos niveles al límite clásico</h2>
+  <div class="cols b">
+    <canvas class="scene" data-scene="brillouin" data-w="900" data-h="600"></canvas>
+    <div class="stack" style="padding-top: 30px">
+      <p>\(J = \tfrac12\): sistema de dos niveles, \(B_{1/2}(x) = \tanh x\).</p>
+      <p data-step="1">Al crecer \(J\) hay más orientaciones permitidas.</p>
+      <p data-step="1">Pendiente inicial: \(\dfrac{J+1}{3J}\), de \(1\) a \(\tfrac13\).</p>
+      <div data-step="2" class="card y"><p>\(J\to\infty\) (con \(g_J J\muB = \mu\) fijo): \(B_J \to L\).</p><p>La teoría clásica es un caso límite de la cuántica.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== 18. CURIE CUÁNTICA -->
+<section class="slide">
+  <div class="tag">7.3 · PARAMAGNETISMO CUÁNTICO</div>
+  <h2>Ley de Curie cuántica y magnetón efectivo</h2>
+  <div class="cols">
+    <div class="stack">
+      <p>\(x\ll1\): \(B_J(x)\approx\dfrac{J+1}{3J}\,x\)</p>
+      <div class="card y"><p class="eq center">\(\displaystyle \chi = \frac{\mu_0 N g_J^2 J(J+1)\muB^2}{3\kB T} = \frac{\mu_0 N p^2\muB^2}{3\kB T}\)</p></div>
+      <p class="eq small center">\(p = g_J\sqrt{J(J+1)}\) &nbsp;<span class="small">(número efectivo de magnetones)</span></p>
+      <div data-step="1" class="card">
+        <p>Clásico: \(\mu^2\). Cuántico: \(g_J^2\muB^2\,J(J+1)\), y no \((g_J J\muB)^2\).</p>
+        <p class="small">\(\mu_x,\mu_y\) no conmutan con \(\mu_z\): siempre fluctúan, \(\langle J^2\rangle = J(J+1)\).</p>
+      </div>
+    </div>
+    <div class="stack">
+      <div data-step="2" class="card b">
+        <h3 class="c-blue">Reglas de Hund (ion libre)</h3>
+        <p>1. \(S\) máximo &nbsp; 2. \(L\) máximo &nbsp; 3. \(J=|L-S|\) si la capa está a menos de la mitad, \(J=L+S\) si está a más</p>
+      </div>
+      <div data-step="3" class="stack">
+        <p>Gd³⁺ (4f⁷): \(S=\tfrac72,\ L=0,\ J=\tfrac72,\ g=2 \Rightarrow p = 7.94\)</p>
+        <p>Dy³⁺ (4f⁹): \(S=\tfrac52,\ L=5,\ J=\tfrac{15}{2},\ g=\tfrac43 \Rightarrow p = 10.6\)</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== 19. HENRY -->
+<section class="slide">
+  <div class="tag">7.3 · PARAMAGNETISMO CUÁNTICO</div>
+  <h2>La prueba experimental: saturación</h2>
+  <div class="cols b">
+    <canvas class="scene" data-scene="henry" data-w="900" data-h="600"></canvas>
+    <div class="stack" style="padding-top: 30px">
+      <p>W. E. Henry (1952): sales de Cr³⁺, Fe³⁺ y Gd³⁺ entre 1.3 y 4.2 K, hasta 5 T.</p>
+      <p>Los datos caen sobre \(g J\,B_J\) con \(g = 2\): una sola curva por ion en función de \(B/T\).</p>
+      <div data-step="4" class="card r">
+        <p>A campo bajo, clásico y cuántico coinciden: ambos dan la misma \(C\).</p>
+        <p class="c-red">La saturación los distingue: Gd³⁺ llega a \(7\muB\), no a \(7.94\muB\).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== 20. TABLAS / QUENCHING -->
+<section class="slide">
+  <div class="tag">7.3 · PARAMAGNETISMO CUÁNTICO</div>
+  <h2>Teoría contra experimento: el entorno importa</h2>
+  <div class="cols c3" style="grid-template-columns: 0.9fr 1.15fr 1fr">
+    <div>
+      <h3>Tierras raras</h3>
+      <table class="datos">
+        <tr><th>ion</th><th>\(p_J\)</th><th>exp.</th></tr>
+        <tr><td>Ce³⁺</td><td>2.54</td><td>2.4</td></tr>
+        <tr><td>Nd³⁺</td><td>3.62</td><td>3.5</td></tr>
+        <tr><td>Gd³⁺</td><td>7.94</td><td>8.0</td></tr>
+        <tr><td>Dy³⁺</td><td>10.63</td><td>10.6</td></tr>
+      </table>
+      <p class="small" style="margin-top: 16px">Concuerda: \(J\) es buen número cuántico.</p>
+    </div>
+    <div data-step="1">
+      <h3>Grupo del hierro</h3>
+      <table class="datos">
+        <tr><th>ion</th><th>\(p_J\)</th><th>\(p_S=2\sqrt{S(S+1)}\)</th><th>exp.</th></tr>
+        <tr><td>Cr³⁺</td><td class="c-red">0.77</td><td class="c-green">3.87</td><td>3.8</td></tr>
+        <tr><td>Mn²⁺</td><td>5.92</td><td class="c-green">5.92</td><td>5.9</td></tr>
+        <tr><td>Fe²⁺</td><td class="c-red">6.70</td><td class="c-green">4.90</td><td>5.4</td></tr>
+        <tr><td>Ni²⁺</td><td class="c-red">5.59</td><td class="c-green">2.83</td><td>3.2</td></tr>
+        <tr><td>Cu²⁺</td><td class="c-red">3.55</td><td class="c-green">1.73</td><td>1.9</td></tr>
+      </table>
+      <p class="small" style="margin-top: 16px">Concuerda con <b>solo espín</b>: el campo cristalino congela \(L\) (\(\langle \mathbf L\rangle = 0\)).</p>
+    </div>
+    <div data-step="2">
+      <canvas class="scene" data-scene="capas" data-w="560" data-h="540"></canvas>
+      <p class="small">4f queda dentro de 5s²5p⁶; 3d es la capa externa y siente a los ligandos.</p>
+    </div>
+  </div>
+  <p class="tiny" style="position:absolute; bottom: 30px">Datos: C. Kittel, <i>Introduction to Solid State Physics</i>, cap. 11.</p>
+</section>
+
+<!-- ===================================================== 21. EJEMPLO GD -->
+<section class="slide">
+  <div class="tag">7.3 · EJEMPLO RESUELTO</div>
+  <h2>¿Cuánto se magnetiza una sal de Gd³⁺?</h2>
+  <div class="cols">
+    <div class="stack">
+      <p>Gd³⁺: \(g=2,\ J=\tfrac72\), \(\;g J\muB = 7\muB\).</p>
+      <div data-step="1" class="card b">
+        <p><b>(a)</b> \(T = 300\) K, \(B = 1\) T</p>
+        <p class="eq small">\(\displaystyle x = \frac{7\,(9.27\times10^{-24})(1)}{(1.381\times10^{-23})(300)} = 0.0157\)</p>
+        <p>\(B_{7/2}\approx\frac{J+1}{3J}x = 0.0067\;\Rightarrow\; M/M_s \approx 0.7\%\) <span class="small">(Curie)</span></p>
+      </div>
+      <div data-step="2" class="card r">
+        <p><b>(b)</b> \(T = 2\) K, \(B = 2\) T</p>
+        <p class="eq small">\(x = 4.70 \;\Rightarrow\; B_{7/2}(4.70) = 0.90\;\Rightarrow\; M/M_s \approx 90\%\)</p>
+      </div>
+    </div>
+    <canvas class="scene" data-scene="ejemploGd" data-w="720" data-h="500"></canvas>
+  </div>
+</section>
+
+<!-- ===================================================== 22. ENIGMA -->
+<section class="slide">
+  <div class="tag">7.4 · ELECTRONES DE CONDUCCIÓN</div>
+  <h2>El enigma de los metales</h2>
+  <div class="cols a">
+    <div class="stack">
+      <p>Na: \(n = 2.65\times10^{28}\ \mathrm{m^{-3}}\) electrones libres, cada uno con espín \(\tfrac12\) y momento \(\muB\).</p>
+      <p>Curie (\(p^2 = 3\)) predice a 300 K:</p>
+      <p class="eq small">\(\displaystyle \chi = \frac{\mu_0 n\muB^2}{\kB T} \approx 7\times10^{-4},\quad\propto 1/T\)</p>
+      <p data-step="1" class="c-yellow">Se mide unas 80 veces menos, y casi no cambia con \(T\).</p>
+      <div data-step="1" class="card r"><p>Lo que falla: los electrones son <b>fermiones</b>. El principio de Pauli impide que casi todos se volteen.</p></div>
+    </div>
+    <canvas class="scene" data-scene="enigma" data-w="860" data-h="520"></canvas>
+  </div>
+</section>
+
+<!-- ===================================================== 23. PAULI -->
+<section class="slide">
+  <div class="tag">7.4 · PARAMAGNETISMO DE PAULI</div>
+  <h2>Paramagnetismo de Pauli</h2>
+  <div class="cols b">
+    <canvas class="scene" data-scene="pauli" data-w="1000" data-h="680"></canvas>
+    <div class="stack">
+      <p data-step="1">Cada subbanda se desplaza \(\mp\muB B\).</p>
+      <p data-step="2">Los electrones se reacomodan hasta un único \(E_F\):</p>
+      <p data-step="2" class="eq small">\(N_\parallel - N_{\text{anti}} = D(E_F)\,\muB B\)</p>
+      <div data-step="3" class="card y"><p class="eq center">\(\displaystyle \chi_P = \mu_0\muB^2 D(E_F) = \frac{3n\mu_0\muB^2}{2E_F}\)</p></div>
+      <p data-step="3">\(\dfrac{\chi_P}{\chi_{\text{Curie}}} = \dfrac{3\kB T}{2E_F}\sim\dfrac{T}{T_F}\approx 10^{-2}\)</p>
+      <p data-step="3" class="small">Na (\(E_F = 3.24\) eV): \(\chi_P\approx 8\times10^{-6}\), casi independiente de \(T\).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== 24. LANDAU -->
+<section class="slide">
+  <div class="tag">7.4 · DIAMAGNETISMO DE LANDAU</div>
+  <h2>Diamagnetismo de Landau</h2>
+  <div class="cols b">
+    <canvas class="scene" data-scene="landau" data-w="1000" data-h="640"></canvas>
+    <div class="stack">
+      <p>Clásicamente las órbitas libres no dan \(M\) (Bohr–van Leeuwen).</p>
+      <p data-step="1">En cuántica se condensan en niveles de Landau, cada uno con \(eB/h\) estados por unidad de área.</p>
+      <p data-step="1" class="small">Agrupar el continuo en niveles \((n+\tfrac12)\hbar\omega_c\) sube la energía en \(\propto B^2\).</p>
+      <div data-step="1" class="card b"><p class="eq center">\(\displaystyle \chi_L = -\frac13\left(\frac{m_e}{m^*}\right)^2\chi_P\)</p></div>
+      <p data-step="2">Electrones libres: \(\chi_P + \chi_L = \tfrac23\chi_P &gt; 0\).</p>
+      <p data-step="2" class="small">Bi: \(m^*\sim 10^{-2}m_e\) → el diamagnetismo orbital domina. A \(B\) alto los niveles cruzan \(E_F\): oscilaciones de de Haas–van Alphen.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== 25. PANORAMA -->
+<section class="slide">
+  <div class="tag">SÍNTESIS</div>
+  <h2>Cuatro mecanismos, un mapa</h2>
+  <div class="cols b">
+    <canvas class="scene" data-scene="panorama" data-w="1000" data-h="560"></canvas>
+    <table class="datos" style="font-size: 26px">
+      <tr><th>mecanismo</th><th>\(\chi\)</th><th>\(T\)</th></tr>
+      <tr><td class="c-yellow">Curie / Brillouin</td><td>\(+10^{-4}\)–\(10^{-3}\)</td><td>\(1/T\)</td></tr>
+      <tr><td class="c-green">Pauli</td><td>\(+10^{-5}\)</td><td>≈ cte.</td></tr>
+      <tr><td class="c-teal">Landau</td><td>\(-\chi_P/3\)</td><td>≈ cte.</td></tr>
+      <tr><td class="c-blue">Langevin (dia)</td><td>\(-10^{-6}\)–\(10^{-5}\)</td><td>cte.</td></tr>
+    </table>
+  </div>
+  <p class="center small" style="margin-top: 20px">Término \(\propto B\) del hamiltoniano → <span class="c-yellow">para</span> · término \(\propto B^2\) → <span class="c-blue">dia</span></p>
+</section>
+
+<!-- ===================================================== 26. CIERRE -->
+<section class="slide">
+  <div style="width: 900px" class="stack">
+    <div class="tag">CIERRE</div>
+    <h2>Volviendo a la rana</h2>
+    <p>Equilibrio por unidad de volumen:</p>
+    <p class="eq small">\(\displaystyle \frac{|\chi|}{\mu_0}\,B\frac{dB}{dz} = \rho g \;\Rightarrow\; B\frac{dB}{dz} = \frac{\mu_0\rho g}{|\chi|}\approx 1.4\times10^{3}\ \mathrm{T^2/m}\)</p>
+    <p class="small">Por ejemplo, \(B\approx10\) T con \(dB/dz\approx140\) T/m: posible en un imán de 16 T.</p>
+    <ul style="margin-top: 20px">
+      <li data-step="1"><span class="c-blue">7.1</span> Toda la materia es diamagnética: Lenz atómico, \(\chi\propto-\langle r^2\rangle\).</li>
+      <li data-step="2"><span class="c-yellow">7.2</span> Momentos permanentes + Boltzmann: \(L(x)\) y \(\chi = C/T\).</li>
+      <li data-step="3"><span class="c-gold">7.3</span> Cuantización: \(B_J(x)\), \(p = g_J\sqrt{J(J+1)}\), saturación en \(g_J J\muB\).</li>
+      <li data-step="4"><span class="c-green">7.4</span> Fermiones: solo voltean los de \(E_F\) (Pauli); órbitas cuantizadas (Landau).</li>
+    </ul>
+  </div>
+  <canvas class="scene" data-scene="rana" data-w="760" data-h="960" style="position:absolute; right:90px; top:60px"></canvas>
+</section>
+
+<!-- ===================================================== 27. PREGUNTAS -->
+<section class="slide">
+  <canvas class="scene fullbg" data-scene="portada" data-w="1920" data-h="1080"></canvas>
+  <div class="over" style="margin-top: 160px">
+    <h1 class="center">¿Preguntas?</h1>
+    <p class="center c-grey" style="margin-top: 20px">Gracias · Grupo 7 · Juan Sánchez y Joan Tovar</p>
+    <div class="card" style="margin: 90px auto 0; width: 1400px; background: rgba(12,13,18,0.85)">
+      <p class="small"><b>Referencias</b></p>
+      <p class="tiny">C. Kittel, <i>Introduction to Solid State Physics</i>, 8ª ed., cap. 11, Wiley (2005).</p>
+      <p class="tiny">N. W. Ashcroft y N. D. Mermin, <i>Solid State Physics</i>, cap. 31, Saunders (1976).</p>
+      <p class="tiny">S. Blundell, <i>Magnetism in Condensed Matter</i>, Oxford University Press (2001).</p>
+      <p class="tiny">W. E. Henry, Phys. Rev. <b>88</b>, 559 (1952) · M. V. Berry y A. K. Geim, Eur. J. Phys. <b>18</b>, 307 (1997).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== RESPALDO (para preguntas) -->
+<section class="slide respaldo">
+  <h2>Factor de Landé (teorema de proyección)</h2>
+  <div class="cols">
+    <div class="stack">
+      <p>\(\boldsymbol\mu = -\muB(\mathbf L + 2\mathbf S)\) no es paralelo a \(\mathbf J = \mathbf L + \mathbf S\). Solo sobrevive su proyección sobre \(\mathbf J\):</p>
+      <p class="eq small">\(\displaystyle g_J = \frac{\langle(\mathbf L + 2\mathbf S)\cdot\mathbf J\rangle}{J(J+1)} = 1 + \frac{J(J+1) + S(S+1) - L(L+1)}{2J(J+1)}\)</p>
+      <p class="small">Usando \(\mathbf L\cdot\mathbf J = \tfrac12[J^2+L^2-S^2]\) y \(\mathbf S\cdot\mathbf J = \tfrac12[J^2+S^2-L^2]\).</p>
+    </div>
+    <div class="stack">
+      <p>Casos límite:</p>
+      <p>\(L=0\): \(g_J = 2\) (solo espín)</p>
+      <p>\(S=0\): \(g_J = 1\) (solo orbital)</p>
+      <p class="small">Ce³⁺ (4f¹): \(S=\tfrac12,\ L=3,\ J=\tfrac52\) → \(g_J = \tfrac67\), \(p = 2.54\).</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide respaldo">
+  <h2>Paramagnetismo de Van Vleck (Sm³⁺, Eu³⁺)</h2>
+  <div class="stack" style="width: 1500px">
+    <p>Segundo orden en el término lineal: mezcla el fundamental \(|0\rangle\) con estados excitados \(|n\rangle\):</p>
+    <p class="eq small">\(\displaystyle \chi_{VV} = 2\mu_0 N\muB^2\sum_{n\neq0}\frac{|\langle n|L_z + g_0S_z|0\rangle|^2}{E_n - E_0}\;&gt;0,\quad\text{independiente de }T\)</p>
+    <p>Eu³⁺ (4f⁶): fundamental \(J=0\) → Curie predice \(p = 0\); se mide \(p\approx3.4\).</p>
+    <p class="small">El multiplete \(J=1\) está a unos 500 K (≈ 350 cm⁻¹): está poblado térmicamente y además contribuye por Van Vleck. En Sm³⁺ ocurre algo similar.</p>
+  </div>
+</section>
+
+<section class="slide respaldo">
+  <h2>Aplicación: desmagnetización adiabática</h2>
+  <div class="cols b">
+    <canvas class="scene" data-scene="desmag" data-w="900" data-h="560"></canvas>
+    <div class="stack">
+      <p>Paramagneto ideal: \(S\) depende solo de \(B/T\):</p>
+      <p class="eq small">\(\displaystyle \frac{S}{N\kB} = \ln Z_1 - x\,B_J(x)\)</p>
+      <p data-step="1">1. Magnetizar en contacto con el baño: baja \(S\).</p>
+      <p data-step="2">2. Aislar y bajar \(B\): \(S\) constante ⇒ \(T_f = T_i\,B_f/B_i\).</p>
+      <p data-step="2" class="small">Sales paramagnéticas: mK. Con espines nucleares: μK. El límite lo ponen las interacciones internas.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide respaldo">
+  <h2>Pauli a \(T&gt;0\) y realce de Stoner</h2>
+  <div class="stack" style="width: 1500px">
+    <p>Expansión de Sommerfeld (electrones libres):</p>
+    <p class="eq small">\(\displaystyle \chi_P(T) = \chi_P(0)\left[1 - \frac{\pi^2}{12}\left(\frac{\kB T}{E_F}\right)^2\right]\)</p>
+    <p class="small">A 300 K, \(\kB T/E_F\sim10^{-2}\): corrección \(\sim10^{-4}\).</p>
+    <p data-step="1">Con interacción de intercambio \(I\) entre electrones:</p>
+    <p data-step="1" class="eq small">\(\displaystyle \chi = \frac{\chi_P}{1 - I\,D_\sigma(E_F)}\qquad (D_\sigma: \text{DOS por espín})\)</p>
+    <p data-step="1" class="small">Si \(I D_\sigma(E_F) &gt; 1\) el estado paramagnético es inestable: ferromagnetismo itinerante (criterio de Stoner, tema del grupo 8).</p>
+  </div>
+</section>
+
+<section class="slide respaldo">
+  <h2>Esbozo del cálculo de Landau</h2>
+  <div class="stack" style="width: 1550px">
+    <p>Gran potencial: suma sobre niveles \(\varepsilon_n = (n+\tfrac12)\hbar\omega_c\) con degeneración \(\propto B\):</p>
+    <p class="eq small">\(\displaystyle \Omega(B) \propto \hbar\omega_c\sum_{n=0}^{\infty} f\!\left((n+\tfrac12)\hbar\omega_c\right)\)</p>
+    <p>Regla del punto medio (Euler–Maclaurin), con \(h = \hbar\omega_c\):</p>
+    <p class="eq small">\(\displaystyle h\sum_{n=0}^{\infty} f\big((n+\tfrac12)h\big) = \int_0^\infty f(x)\,dx + \frac{h^2}{24}f'(0) + \dots\)</p>
+    <p>El primer término es el resultado sin campo; el segundo es \(\propto B^2\) y positivo:</p>
+    <p class="eq small">\(\displaystyle \chi_L = -\frac{\mu_0 e^2 k_F}{12\pi^2 m_e},\qquad \chi_P = \frac{\mu_0 e^2 k_F}{4\pi^2 m_e}\;\Rightarrow\;\chi_L = -\tfrac13\chi_P\)</p>
+  </div>
+</section>
+
+<section class="slide respaldo">
+  <h2>Unidades y conversión</h2>
+  <div class="stack" style="width: 1500px">
+    <p>SI: \(\chi\) volumétrica es adimensional; \(\chi_{\text{mol}} = \chi\,V_m\) en m³/mol.</p>
+    <p class="eq small">\(\chi_{\text{SI}} = 4\pi\,\chi_{\text{cgs}},\qquad \chi_{\text{mol,SI}}\,[\mathrm{m^3/mol}] = 4\pi\times10^{-6}\,\chi_{\text{mol,cgs}}\,[\mathrm{cm^3/mol}]\)</p>
+    <p class="small">Ejemplo: He, \(-1.9\times10^{-6}\ \mathrm{cm^3/mol}\) (cgs) → \(-2.39\times10^{-11}\ \mathrm{m^3/mol}\) (SI).</p>
+    <p>Constantes: \(\muB = 9.274\times10^{-24}\) J/T, \(\;\muB/\kB = 0.672\) K/T, \(\;\mu_0 = 4\pi\times10^{-7}\) T·m/A.</p>
+  </div>
+</section>
+
+<section class="slide respaldo">
+  <h2>Puente con el grupo 8: Curie–Weiss</h2>
+  <div class="stack" style="width: 1500px">
+    <p>Si los momentos interactúan, cada uno siente un campo medio \(B_{\text{ef}} = B + \lambda\mu_0 M\):</p>
+    <p class="eq">\(\displaystyle \chi = \frac{C}{T - \theta},\qquad \theta = \lambda C\)</p>
+    <p class="small">\(\theta&gt;0\): ferromagnetismo bajo \(T_C\). \(\theta&lt;0\): correlaciones antiferromagnéticas. Nuestro tema es el caso \(\lambda = 0\).</p>
+  </div>
+</section>
+
+<div id="progreso"></div>
+<div id="numero"></div>
+</div>
+</body>
+</html>
