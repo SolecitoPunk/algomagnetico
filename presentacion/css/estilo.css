@@ -131,7 +131,7 @@ table.datos th { color: var(--grey); font-weight: normal; }
 
 /* ---------- Hoja de ruta ---------- */
 .ruta li { font-size: 42px; margin-bottom: 30px; list-style: none; }
-.ruta li b { color: var(--yellow); font-weight: normal; margin-right: 18px; }
+.ruta li b { color: var(--yellow); font-weight: normal; display: inline-block; width: 80px; }
 
 /* ---------- Barra de progreso ---------- */
 #progreso {
