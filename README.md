@@ -7,34 +7,48 @@ Contenido obligatorio (según `Tema 3.3 Presentaciones.pdf`):
 7.1 Diamagnetismo y teoría de Langevin · 7.2 Paramagnetismo clásico y ley de Curie ·
 7.3 Teoría cuántica (función de Brillouin) · 7.4 Paramagnetismo de Pauli y diamagnetismo de Landau.
 
+## El archivo para enviar y presentar
+
+**`presentacion/diamagnetismo_paramagnetismo.html`** es un archivo único y autocontenido:
+lleva dentro los estilos, las animaciones y las ecuaciones. No necesita internet ni ningún otro archivo.
+Se puede mandar por correo o WhatsApp, o copiar a una USB, y abrir con doble clic en Chrome, Edge o Firefox.
+
+Las ecuaciones se convierten a MathML, que el navegador dibuja por sí mismo (Chrome y Edge 109 o posterior,
+Firefox, Safari). En equipos con Windows, las fuentes matemáticas de Office (Cambria Math) mejoran el aspecto.
+
 ## Archivos
 
 | Ruta | Qué es |
 |---|---|
-| `presentacion/index.html` | La presentación (27 diapositivas + 7 de respaldo para preguntas) |
+| `presentacion/diamagnetismo_paramagnetismo.html` | **Presentación autocontenida** (27 diapositivas + 7 de respaldo) |
+| `presentacion/index.html` | Versión fuente, en varios archivos, que usa KaTeX desde internet |
 | `presentacion/js/motor.js` | Navegación por pasos y primitivas de animación al estilo Manim |
 | `presentacion/js/escenas.js` | Las animaciones de cada diapositiva (canvas) |
 | `presentacion/css/estilo.css` | Estilo visual |
-| `presentacion/descargar_katex.sh` | Descarga KaTeX para usar la presentación sin internet |
-| `guion/GUION.md` | Guion con tiempos, reparto y en qué momento pulsar |
-| `guion/PREGUNTAS.md` | 28 preguntas probables con respuestas preparadas |
+| `presentacion/herramientas/empaquetar.py` | Genera el archivo autocontenido a partir de la versión fuente |
+| `presentacion/herramientas/tex2mml.js` | Traductor LaTeX → MathML que se incrusta en el archivo autocontenido |
+| `presentacion/presentacion_animada.html` | Presentación de ejemplo (otro tema) |
+| `guion/GUION.pdf` · `guion/GUION.md` | Guion con tiempos, reparto y en qué momento pulsar |
+| `guion/PREGUNTAS.pdf` · `guion/PREGUNTAS.md` | 28 preguntas probables con respuestas preparadas |
 
 ## Cómo presentar
 
-1. Abrir `presentacion/index.html` con doble clic (Chrome, Edge o Firefox). No requiere servidor.
+1. Abrir `presentacion/diamagnetismo_paramagnetismo.html` con doble clic.
 2. **F**: pantalla completa · **→ / espacio / clic**: siguiente paso · **←**: atrás · **R**: repetir animación · **G**: ir a diapositiva N.
-3. La URL guarda la diapositiva actual (`index.html#12`).
-
-### Sin internet en el salón
-
-Las ecuaciones se dibujan con KaTeX, que se carga desde la CDN. Para no depender de la red, ejecutar una vez con internet:
-
-```bash
-cd presentacion
-bash descargar_katex.sh
-```
-
-Eso crea `presentacion/vendor/katex/`, y la presentación lo usa automáticamente. En Windows sin bash: descargar
-`https://registry.npmjs.org/katex/-/katex-0.16.11.tgz`, descomprimirlo y copiar la carpeta `package/dist` como `presentacion/vendor/katex`.
+3. La URL guarda la diapositiva actual (`…html#12`).
 
 **Recomendación:** ensayar al menos una vez en el computador del salón, en pantalla completa.
+
+## Si modifican la presentación
+
+Editen `index.html`, `css/` o `js/` y después regeneren el archivo autocontenido:
+
+```bash
+python3 presentacion/herramientas/empaquetar.py
+```
+
+Las ecuaciones se escriben en LaTeX entre `\( … \)` (en línea) o `\[ … \]` (bloque). El traductor cubre los
+comandos que usa esta presentación; si uno no lo reconoce, aparece en rojo en la diapositiva y como aviso en la
+consola del navegador.
+
+La versión fuente (`index.html`) carga KaTeX desde internet. Para usarla sin red: `bash presentacion/descargar_katex.sh`.
