@@ -190,7 +190,14 @@
         line(ctx, x0 - 6, ty, x0 + 6, ty, this.color, 2, a);
         rich(ctx, String(t.l ?? t), x0 - 14, ty, { size: 22, color: this.color, alpha: a, align: "right" });
       }
-      if (this.xlabel) rich(ctx, this.xlabel, this.x + this.w + 30, y0 + 4, { size: 30, color: C.white, alpha: a, align: "left", italic: true });
+      if (this.xlabel) {
+        // Si el rótulo no cabe a la derecha del eje, se pasa a la esquina inferior derecha del lienzo
+        const cw = ctx.canvas.width / (ctx.getTransform().a || 1);
+        const W = rich(ctx, this.xlabel, 0, 0, { size: 30, alpha: 0, italic: true, align: "left" });
+        const lx = this.x + this.w + 30;
+        if (lx + W <= cw - 6) rich(ctx, this.xlabel, lx, y0 + 4, { size: 30, color: C.white, alpha: a, align: "left", italic: true });
+        else rich(ctx, this.xlabel, cw - 8, y0 + 58, { size: 30, color: C.white, alpha: a, align: "right", italic: true });
+      }
       if (this.ylabel) rich(ctx, this.ylabel, x0, this.y - 40, { size: 30, color: C.white, alpha: a, italic: true });
     }
     // Traza f desde a hasta b con progreso p (efecto "Create")

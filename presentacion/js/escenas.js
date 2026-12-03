@@ -523,7 +523,7 @@
       arrow(ctx, 20, oy + 5 * gy - 40, 20, oy + 5 * gy - 40 - 380 * pb, C.blue, 5, 0.3 + 0.7 * pb, 18);
       rich(ctx, "B", 20, oy - 50, { size: 30, color: C.blue, italic: true, alpha: pb });
       // panel derecho: L(x)
-      const ax = new Axes({ x: 730, y: 120, w: 230, h: 300, xr: [0, 10], yr: [0, 1], xlabel: "x", ylabel: "⟨cos θ⟩", xticks: [0, 5, 10], yticks: [0.5, 1] });
+      const ax = new Axes({ x: 730, y: 120, w: 215, h: 300, xr: [0, 10], yr: [0, 1], xlabel: "x", ylabel: "⟨cos θ⟩", xticks: [0, 5, 10], yticks: [0.5, 1] });
       ax.draw(ctx, ease(S.t, 0, 1));
       ax.plot(ctx, F.L, { a: 0.001, b: 10, color: C.yellow, w: 3, p: ease(S.t, 0.5, 1.2) });
       glowDot(ctx, ax.X(Math.min(10, x)), ax.Y(clamp(S.data.avg)), 8, C.red);
@@ -547,10 +547,10 @@
       ax.plot(ctx, F.L, { a: 0.0001, b: 10, color: C.yellow, w: 5, p: P(S, 1, 0, 1.6) });
       const p2 = P(S, 2, 0, 1);
       ax.plot(ctx, (x) => x / 3, { a: 0, b: 3.4, color: C.teal, w: 3, dash: [10, 8], p: p2 });
-      if (p2 > 0.7) rich(ctx, "x/3", ax.X(2.6), ax.Y(1.0), { size: 30, color: C.teal, italic: true, alpha: p2 });
+      if (p2 > 0.7) rich(ctx, "x/3", ax.X(1.55), ax.Y(0.80), { size: 30, color: C.teal, italic: true, alpha: p2 });
       const p3 = P(S, 3, 0, 1);
       ax.plot(ctx, () => 1, { a: 0, b: 10, color: C.red, w: 3, dash: [10, 8], p: p3 });
-      if (p3 > 0.7) rich(ctx, "saturación: 1 − 1/x", ax.X(9.6), ax.Y(1.07), { size: 26, color: C.red, align: "right", alpha: p3 });
+      if (p3 > 0.7) rich(ctx, "saturación: L → 1", ax.X(9.8), ax.Y(1.075), { size: 26, color: C.red, align: "right", alpha: p3 });
     },
   };
 
@@ -561,8 +561,8 @@
     steps: 2,
     draw(S) {
       const { ctx, t } = S;
-      const a1 = new Axes({ x: 70, y: 70, w: 340, h: 360, xr: [0, 10], yr: [0, 10], xlabel: "T", ylabel: "χ" });
-      const a2 = new Axes({ x: 540, y: 70, w: 340, h: 360, xr: [0, 10], yr: [0, 10], xlabel: "T", ylabel: "1/χ" });
+      const a1 = new Axes({ x: 60, y: 70, w: 330, h: 360, xr: [0, 10], yr: [0, 10], xlabel: "T", ylabel: "χ" });
+      const a2 = new Axes({ x: 510, y: 70, w: 330, h: 360, xr: [0, 10], yr: [0, 10], xlabel: "T", ylabel: "1/χ" });
       a1.draw(ctx, ease(t, 0, 1));
       a1.plot(ctx, (T) => 6 / T, { a: 0.6, b: 10, color: C.yellow, w: 5, p: ease(t, 0.6, 1.6) });
       if (t > 2) rich(ctx, "χ = C/T", a1.X(6), a1.Y(4), { size: 32, color: C.yellow, italic: true, alpha: ease(t, 2, 0.6) });
@@ -755,7 +755,7 @@
         { y: 300, title: "Grupo del hierro (3d)", curves: [[(r) => f(r, 4, 0.16) / norm(4, 0.16), C.yellow, "3d"], [(r) => 0.55 * f(r, 3, 0.1) / norm(3, 0.1), C.grey, "3s 3p"]] },
       ];
       panels.forEach((pn, k) => {
-        const ax = new Axes({ x: 50, y: pn.y + 40, w: 480, h: 170, xr: [0, 2], yr: [0, 1.15], xlabel: "r", ylabel: "" });
+        const ax = new Axes({ x: 50, y: pn.y + 40, w: 450, h: 170, xr: [0, 2], yr: [0, 1.15], xlabel: "r", ylabel: "" });
         ax.draw(ctx, ease(t, 0.3 * k, 1));
         rich(ctx, pn.title, 290, pn.y + 15, { size: 28, color: C.white });
         pn.curves.forEach(([fn, c, lab], i) => {
