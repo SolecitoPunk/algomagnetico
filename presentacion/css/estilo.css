@@ -145,3 +145,23 @@ table.datos th { color: var(--grey); font-weight: normal; }
 }
 #numero { position: absolute; right: 30px; bottom: 18px; font-size: 22px; color: #555a66; z-index: 10; }
 .respaldo h2::before { content: "Respaldo · "; color: var(--grey); font-size: 36px; }
+
+/* ---------- Impresión / exportar a PDF: una diapositiva por página (1920×1080) ---------- */
+@media print {
+  @page { size: 1920px 1080px; margin: 0; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body { height: auto; overflow: visible; background: #0c0d12; }
+  #escenario {
+    position: static; transform: none !important; width: 1920px; height: auto;
+    overflow: visible; background: none;
+  }
+  .slide {
+    position: relative; inset: auto; width: 1920px; height: 1080px; overflow: hidden;
+    opacity: 1 !important; visibility: visible !important; transition: none !important;
+    background: radial-gradient(ellipse at 50% 40%, #151822 0%, #0c0d12 70%);
+    break-after: page; page-break-after: always;
+  }
+  .slide:last-of-type { break-after: auto; page-break-after: auto; }
+  .hidden-frag, [data-step] { opacity: 1 !important; transform: none !important; transition: none !important; }
+  #progreso, #numero { display: none !important; }
+}

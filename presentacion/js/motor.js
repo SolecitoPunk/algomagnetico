@@ -299,7 +299,7 @@
       const sc = Deck.scenes[cv.dataset.scene];
       if (!sc) return;
       const w = +cv.dataset.w || 900, h = +cv.dataset.h || 600;
-      const dpr = Math.min(2, (window.devicePixelRatio || 1) * Deck.scale);
+      const dpr = Deck.printing ? 2 : Math.min(2, (window.devicePixelRatio || 1) * Deck.scale);
       cv.width = Math.round(w * dpr);
       cv.height = Math.round(h * dpr);
       cv.style.width = w + "px";
@@ -338,10 +338,53 @@
     else if (Deck.idx > 0) { const p = Deck.idx - 1; go(p, stepsOf(Deck.slides[p]), true); }
   }
 
+  // ---------- Exportar a PDF (Ctrl+P o tecla P) ----------
+  // Antes de imprimir, cada diapositiva se dibuja en su estado final (todos los pasos visibles,
+  // animaciones ya asentadas). El CSS @media print pone una diapositiva por página de 1920×1080.
+  function prepararImpresion() {
+    if (Deck.printing) return;
+    Deck.printing = true;
+    Deck.saved = { idx: Deck.idx, step: Deck.step };
+    const dt = 0.05;
+    Deck.slides.forEach((s, i) => {
+      Deck.idx = i;
+      Deck.step = stepsOf(s);
+      setupCanvases();
+      for (let k = 0; k < 100; k++) {
+        for (const a of Deck.active) {
+          const { S, sc } = a;
+          S.step = Deck.step; S.st = 20; S.t = 20 + k * dt; S.dt = dt;
+          S.ctx.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+          S.ctx.clearRect(0, 0, S.w, S.h);
+          try { sc.draw(S); } catch (e) { console.error(e); }
+        }
+      }
+      // las diapositivas reducidas con zoom se agrandan para que ocupen la página completa
+      const z = parseFloat(s.style.zoom) || 1;
+      if (z !== 1) { s.style.width = 1920 / z + "px"; s.style.height = 1080 / z + "px"; }
+    });
+    document.body.classList.add("imprimiendo");
+  }
+
+  function terminarImpresion() {
+    if (!Deck.printing) return;
+    document.body.classList.remove("imprimiendo");
+    Deck.slides.forEach((s) => { s.style.width = ""; s.style.height = ""; s.classList.remove("active"); });
+    const { idx, step } = Deck.saved;
+    Deck.printing = false;
+    Deck.idx = idx;
+    Deck.step = step;
+    Deck.slides[idx].classList.add("active");
+    Deck.slideStart = Deck.stepStart = performance.now();
+    setupCanvases();
+    applyFragments();
+  }
+
   let last = performance.now();
   function frame(now) {
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
+    if (Deck.printing) { requestAnimationFrame(frame); return; }
     for (const a of Deck.active) {
       const { S, sc } = a;
       S.step = Deck.step;
@@ -377,7 +420,9 @@
     Deck.slides = Array.from(document.querySelectorAll(".slide"));
     fit();
     fitSlides();
-    window.addEventListener("resize", () => { fit(); setupCanvases(); });
+    window.addEventListener("resize", () => { if (Deck.printing) return; fit(); setupCanvases(); });
+    window.addEventListener("beforeprint", prepararImpresion);
+    window.addEventListener("afterprint", terminarImpresion);
     document.addEventListener("keydown", (e) => {
       if (["ArrowRight", "PageDown", " ", "Enter", "ArrowDown"].includes(e.key)) { e.preventDefault(); next(); }
       else if (["ArrowLeft", "PageUp", "Backspace", "ArrowUp"].includes(e.key)) { e.preventDefault(); prev(); }
@@ -386,7 +431,8 @@
       else if (e.key === "f" || e.key === "F") {
         if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
         else document.exitFullscreen?.();
-      } else if (e.key === "r" || e.key === "R") go(Deck.idx, Deck.step); // repetir animación del paso
+      } else if (e.key === "p" || e.key === "P") window.print(); // exportar a PDF
+      else if (e.key === "r" || e.key === "R") go(Deck.idx, Deck.step); // repetir animación del paso
       else if (e.key === "g" || e.key === "G") {
         const n = parseInt(prompt("Ir a diapositiva número:"), 10);
         if (n) go(n - 1);
