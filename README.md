@@ -39,6 +39,13 @@ Firefox, Safari). En equipos con Windows, las fuentes matemáticas de Office (Ca
 
 **Recomendación:** ensayar al menos una vez en el computador del salón, en pantalla completa.
 
+## Exportar la presentación a PDF
+
+Abrir `presentacion/diamagnetismo_paramagnetismo.html` en Chrome o Edge y pulsar **P** (o `Ctrl+P`). Elegir:
+**Destino: Guardar como PDF** · **Márgenes: Ninguno** · marcar **Gráficos de fondo**. El tamaño de página lo toma de la
+presentación (1920×1080). Sale una página por diapositiva, con todos los pasos visibles y las gráficas en su estado final.
+Hacerlo en el computador propio, para que las ecuaciones usen las fuentes matemáticas del sistema.
+
 ## Si modifican la presentación
 
 Editen `index.html`, `css/` o `js/` y después regeneren el archivo autocontenido:
