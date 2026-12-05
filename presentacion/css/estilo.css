@@ -1,0 +1,167 @@
+/* Estética inspirada en Manim / 3Blue1Brown */
+:root {
+  --bg: #0c0d12;
+  --fg: #ece9e2;
+  --grey: #8a8f98;
+  --blue: #58c4dd;
+  --teal: #5cd0b3;
+  --green: #83c167;
+  --yellow: #f7d96f;
+  --gold: #f0ac5f;
+  --red: #fc6255;
+  --purple: #9a72ac;
+  --serif: "KaTeX_Main", "CMU Serif", "Latin Modern Roman", Georgia, "Cambria Math", "Segoe UI Symbol", serif;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #000;
+  overflow: hidden;
+  color: var(--fg);
+  font-family: var(--serif);
+}
+
+#escenario {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1920px;
+  height: 1080px;
+  transform-origin: center center;
+  background: radial-gradient(ellipse at 50% 40%, #151822 0%, var(--bg) 70%);
+  overflow: hidden;
+  cursor: default;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  padding: 70px 110px 60px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s ease, visibility 0.5s;
+}
+.slide.active { opacity: 1; visibility: visible; }
+
+/* ---------- Tipografía ---------- */
+h1, h2, h3 { font-weight: normal; margin: 0; }
+h1 { font-size: 96px; line-height: 1.1; }
+h2 { font-size: 60px; margin-bottom: 34px; }
+h3 { font-size: 40px; margin-bottom: 18px; color: var(--yellow); }
+p, li { font-size: 34px; line-height: 1.45; }
+ul { margin: 0; padding-left: 1.1em; }
+li { margin-bottom: 14px; }
+.small { font-size: 26px; color: var(--grey); }
+.tiny { font-size: 22px; color: var(--grey); }
+.center { text-align: center; }
+.mono { font-family: ui-monospace, Menlo, Consolas, monospace; }
+
+.tag {
+  display: inline-block;
+  font-size: 26px;
+  letter-spacing: 2px;
+  color: var(--grey);
+  margin-bottom: 8px;
+}
+
+.c-blue { color: var(--blue); }
+.c-teal { color: var(--teal); }
+.c-green { color: var(--green); }
+.c-yellow { color: var(--yellow); }
+.c-gold { color: var(--gold); }
+.c-red { color: var(--red); }
+.c-purple { color: var(--purple); }
+.c-grey { color: var(--grey); }
+
+/* ---------- Disposición ---------- */
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+.cols.a { grid-template-columns: 0.9fr 1.1fr; }
+.cols.b { grid-template-columns: 1.15fr 0.85fr; }
+.cols.c3 { grid-template-columns: 1fr 1fr 1fr; gap: 40px; }
+.stack > * + * { margin-top: 22px; }
+canvas.scene { display: block; }
+.fullbg { position: absolute; inset: 0; z-index: 0; }
+.over { position: relative; z-index: 1; }
+
+.card {
+  border: 2px solid #2a2e38;
+  border-radius: 14px;
+  padding: 22px 30px;
+  background: rgba(255, 255, 255, 0.02);
+}
+.card.y { border-color: rgba(247, 217, 111, 0.6); }
+.card.b { border-color: rgba(88, 196, 221, 0.6); }
+.card.r { border-color: rgba(252, 98, 85, 0.6); }
+.card.g { border-color: rgba(131, 193, 103, 0.6); }
+.card p { margin: 6px 0; }
+
+.eq { font-size: 40px; margin: 18px 0; }
+.eq.big { font-size: 52px; }
+.eq.small { font-size: 32px; }
+.katex { font-size: 1em; }
+.katex-display { margin: 0.4em 0; }
+
+table.datos { border-collapse: collapse; font-size: 28px; }
+table.datos th, table.datos td { padding: 8px 20px; border-bottom: 1px solid #2a2e38; text-align: center; }
+table.datos th { color: var(--grey); font-weight: normal; }
+
+/* ---------- Fragmentos ---------- */
+[data-step], [data-until] { transition: opacity 0.6s ease, transform 0.6s ease, filter 0.6s ease; }
+.hidden-frag { opacity: 0; transform: translateY(14px); pointer-events: none; }
+.visible { opacity: 1; transform: none; }
+
+/* Resaltado de términos dentro de KaTeX (\htmlClass) y bloques */
+.term-para, .term-dia { transition: color 0.5s, background 0.5s, box-shadow 0.5s; border-radius: 6px; padding: 0 4px; }
+.hl-para .term-para { color: var(--yellow); background: rgba(247, 217, 111, 0.12); box-shadow: 0 0 0 2px rgba(247, 217, 111, 0.5); }
+.hl-dia .term-dia { color: var(--blue); background: rgba(88, 196, 221, 0.12); box-shadow: 0 0 0 2px rgba(88, 196, 221, 0.5); }
+
+/* ---------- Portada ---------- */
+.portada .titulo { margin-top: 150px; }
+.portada h1 span { color: var(--yellow); }
+.portada .sub { font-size: 40px; color: var(--grey); margin-top: 20px; }
+.portada .autores { margin-top: 90px; font-size: 38px; }
+.portada .inst { position: absolute; bottom: 70px; left: 110px; font-size: 26px; color: var(--grey); line-height: 1.5; }
+
+/* ---------- Sección (separador) ---------- */
+.seccion { display: flex; flex-direction: column; justify-content: center; }
+.seccion .num { font-size: 140px; color: var(--yellow); line-height: 1; }
+.seccion h2 { font-size: 80px; }
+
+/* ---------- Hoja de ruta ---------- */
+.ruta li { font-size: 42px; margin-bottom: 30px; list-style: none; }
+.ruta li b { color: var(--yellow); font-weight: normal; display: inline-block; width: 80px; }
+
+/* ---------- Barra de progreso ---------- */
+#progreso {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--blue), var(--yellow));
+  transition: width 0.4s ease;
+  z-index: 10;
+}
+#numero { position: absolute; right: 30px; bottom: 18px; font-size: 22px; color: #555a66; z-index: 10; }
+.respaldo h2::before { content: "Respaldo · "; color: var(--grey); font-size: 36px; }
+
+/* ---------- Impresión / exportar a PDF: una diapositiva por página (1920×1080) ---------- */
+@media print {
+  @page { size: 1920px 1080px; margin: 0; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body { height: auto; overflow: visible; background: #0c0d12; }
+  #escenario {
+    position: static; transform: none !important; width: 1920px; height: auto;
+    overflow: visible; background: none;
+  }
+  .slide {
+    position: relative; inset: auto; width: 1920px; height: 1080px; overflow: hidden;
+    opacity: 1 !important; visibility: visible !important; transition: none !important;
+    background: radial-gradient(ellipse at 50% 40%, #151822 0%, #0c0d12 70%);
+    break-after: page; page-break-after: always;
+  }
+  .slide:last-of-type { break-after: auto; page-break-after: auto; }
+  .hidden-frag, [data-step] { opacity: 1 !important; transform: none !important; transition: none !important; }
+  #progreso, #numero { display: none !important; }
+}

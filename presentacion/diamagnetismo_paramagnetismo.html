@@ -1,0 +1,2578 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!--
+  Diamagnetismo y paramagnetismo · Grupo 7 · Estado Sólido · Universidad Distrital
+  Juan Sánchez y Joan Tovar · 3 de diciembre de 2026
+
+  ARCHIVO AUTOCONTENIDO: no necesita internet ni otros archivos. Ábranlo con Chrome, Edge o Firefox.
+  Las ecuaciones se escriben en LaTeX dentro del texto y se convierten a MathML al abrir la página.
+
+  Teclas:  → / espacio / clic  avanzar     ←  retroceder     Inicio / Fin
+           F  pantalla completa     R  repetir animación del paso     G  ir a la diapositiva N
+  URL:     archivo.html#12  abre la diapositiva 12
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diamagnetismo y paramagnetismo · Grupo 7 · Estado Sólido</title>
+<style>
+/* Estética inspirada en Manim / 3Blue1Brown */
+:root {
+  --bg: #0c0d12;
+  --fg: #ece9e2;
+  --grey: #8a8f98;
+  --blue: #58c4dd;
+  --teal: #5cd0b3;
+  --green: #83c167;
+  --yellow: #f7d96f;
+  --gold: #f0ac5f;
+  --red: #fc6255;
+  --purple: #9a72ac;
+  --serif: "CMU Serif", "Latin Modern Roman", "Computer Modern Serif", Cambria, Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #000;
+  overflow: hidden;
+  color: var(--fg);
+  font-family: var(--serif);
+}
+
+#escenario {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1920px;
+  height: 1080px;
+  transform-origin: center center;
+  background: radial-gradient(ellipse at 50% 40%, #151822 0%, var(--bg) 70%);
+  overflow: hidden;
+  cursor: default;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  padding: 70px 110px 60px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s ease, visibility 0.5s;
+}
+.slide.active { opacity: 1; visibility: visible; }
+
+/* ---------- Tipografía ---------- */
+h1, h2, h3 { font-weight: normal; margin: 0; }
+h1 { font-size: 96px; line-height: 1.1; }
+h2 { font-size: 60px; margin-bottom: 34px; }
+h3 { font-size: 40px; margin-bottom: 18px; color: var(--yellow); }
+p, li { font-size: 34px; line-height: 1.45; }
+ul { margin: 0; padding-left: 1.1em; }
+li { margin-bottom: 14px; }
+.small { font-size: 26px; color: var(--grey); }
+.tiny { font-size: 22px; color: var(--grey); }
+.center { text-align: center; }
+.mono { font-family: ui-monospace, Menlo, Consolas, monospace; }
+
+.tag {
+  display: inline-block;
+  font-size: 26px;
+  letter-spacing: 2px;
+  color: var(--grey);
+  margin-bottom: 8px;
+}
+
+.c-blue { color: var(--blue); }
+.c-teal { color: var(--teal); }
+.c-green { color: var(--green); }
+.c-yellow { color: var(--yellow); }
+.c-gold { color: var(--gold); }
+.c-red { color: var(--red); }
+.c-purple { color: var(--purple); }
+.c-grey { color: var(--grey); }
+
+/* ---------- Disposición ---------- */
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+.cols.a { grid-template-columns: 0.9fr 1.1fr; }
+.cols.b { grid-template-columns: 1.15fr 0.85fr; }
+.cols.c3 { grid-template-columns: 1fr 1fr 1fr; gap: 40px; }
+.stack > * + * { margin-top: 22px; }
+canvas.scene { display: block; }
+.fullbg { position: absolute; inset: 0; z-index: 0; }
+.over { position: relative; z-index: 1; }
+
+.card {
+  border: 2px solid #2a2e38;
+  border-radius: 14px;
+  padding: 22px 30px;
+  background: rgba(255, 255, 255, 0.02);
+}
+.card.y { border-color: rgba(247, 217, 111, 0.6); }
+.card.b { border-color: rgba(88, 196, 221, 0.6); }
+.card.r { border-color: rgba(252, 98, 85, 0.6); }
+.card.g { border-color: rgba(131, 193, 103, 0.6); }
+.card p { margin: 6px 0; }
+
+.eq { font-size: 40px; margin: 18px 0; }
+.eq.big { font-size: 52px; }
+.eq.small { font-size: 32px; }
+
+table.datos { border-collapse: collapse; font-size: 28px; }
+table.datos th, table.datos td { padding: 8px 20px; border-bottom: 1px solid #2a2e38; text-align: center; }
+table.datos th { color: var(--grey); font-weight: normal; }
+
+/* ---------- Fragmentos ---------- */
+[data-step], [data-until] { transition: opacity 0.6s ease, transform 0.6s ease, filter 0.6s ease; }
+.hidden-frag { opacity: 0; transform: translateY(14px); pointer-events: none; }
+.visible { opacity: 1; transform: none; }
+
+/* Resaltado de términos dentro de KaTeX (\htmlClass) y bloques */
+.term-para, .term-dia { transition: color 0.5s, background 0.5s, box-shadow 0.5s; border-radius: 6px; padding: 0 4px; }
+.hl-para .term-para { color: var(--yellow); background: rgba(247, 217, 111, 0.12); box-shadow: 0 0 0 2px rgba(247, 217, 111, 0.5); }
+.hl-dia .term-dia { color: var(--blue); background: rgba(88, 196, 221, 0.12); box-shadow: 0 0 0 2px rgba(88, 196, 221, 0.5); }
+
+/* ---------- Portada ---------- */
+.portada .titulo { margin-top: 150px; }
+.portada h1 span { color: var(--yellow); }
+.portada .sub { font-size: 40px; color: var(--grey); margin-top: 20px; }
+.portada .autores { margin-top: 90px; font-size: 38px; }
+.portada .inst { position: absolute; bottom: 70px; left: 110px; font-size: 26px; color: var(--grey); line-height: 1.5; }
+
+/* ---------- Sección (separador) ---------- */
+.seccion { display: flex; flex-direction: column; justify-content: center; }
+.seccion .num { font-size: 140px; color: var(--yellow); line-height: 1; }
+.seccion h2 { font-size: 80px; }
+
+/* ---------- Hoja de ruta ---------- */
+.ruta li { font-size: 42px; margin-bottom: 30px; list-style: none; }
+.ruta li b { color: var(--yellow); font-weight: normal; display: inline-block; width: 80px; }
+
+/* ---------- Barra de progreso ---------- */
+#progreso {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--blue), var(--yellow));
+  transition: width 0.4s ease;
+  z-index: 10;
+}
+#numero { position: absolute; right: 30px; bottom: 18px; font-size: 22px; color: #555a66; z-index: 10; }
+.respaldo h2::before { content: "Respaldo · "; color: var(--grey); font-size: 36px; }
+
+/* ---------- Impresión / exportar a PDF: una diapositiva por página (1920×1080) ---------- */
+@media print {
+  @page { size: 1920px 1080px; margin: 0; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body { height: auto; overflow: visible; background: #0c0d12; }
+  #escenario {
+    position: static; transform: none !important; width: 1920px; height: auto;
+    overflow: visible; background: none;
+  }
+  .slide {
+    position: relative; inset: auto; width: 1920px; height: 1080px; overflow: hidden;
+    opacity: 1 !important; visibility: visible !important; transition: none !important;
+    background: radial-gradient(ellipse at 50% 40%, #151822 0%, #0c0d12 70%);
+    break-after: page; page-break-after: always;
+  }
+  .slide:last-of-type { break-after: auto; page-break-after: auto; }
+  .hidden-frag, [data-step] { opacity: 1 !important; transform: none !important; transition: none !important; }
+  #progreso, #numero { display: none !important; }
+}
+
+/* Ecuaciones en MathML nativo */
+math { font-family: "Latin Modern Math", "STIX Two Math", "Cambria Math", "Noto Serif", math, serif; font-size: 1.05em; }
+math[display="block"] { margin: 0.4em 0; }
+mrow.term-para, mrow.term-dia { transition: color 0.5s, background 0.5s; border-radius: 6px; padding: 0 4px; }
+.hl-para mrow.term-para { color: var(--yellow); background: rgba(247, 217, 111, 0.14); }
+.hl-dia mrow.term-dia { color: var(--blue); background: rgba(88, 196, 221, 0.14); }
+math mi.it { font-style: italic; }
+math .mb { font-weight: bold; }
+.tex-err { color: var(--red); }
+</style>
+<script>
+/* =========================================================================
+   Traductor mínimo LaTeX → MathML (sin dependencias, sin internet).
+   Cubre el subconjunto de LaTeX que usa esta presentación. Al cargar la
+   página reemplaza cada \( … \) y \[ … \] del documento por <math>, que el
+   navegador dibuja de forma nativa (Chrome ≥ 109, Edge, Firefox, Safari).
+   ========================================================================= */
+(function () {
+  "use strict";
+
+  const MACROS = [
+    [/\\muB(?![A-Za-z])/g, "\\mu_{B}"],
+    [/\\kB(?![A-Za-z])/g, "k_{B}"],
+  ];
+  const GREEK = {
+    alpha: "α", beta: "β", gamma: "γ", delta: "δ", epsilon: "ϵ", varepsilon: "ε", zeta: "ζ", eta: "η",
+    theta: "θ", kappa: "κ", lambda: "λ", mu: "μ", nu: "ν", xi: "ξ", pi: "π", rho: "ρ", sigma: "σ",
+    tau: "τ", phi: "ϕ", varphi: "φ", chi: "χ", psi: "ψ", omega: "ω",
+    Gamma: "Γ", Delta: "Δ", Theta: "Θ", Lambda: "Λ", Pi: "Π", Sigma: "Σ", Phi: "Φ", Psi: "Ψ", Omega: "Ω",
+  };
+  const IDENT = { infty: "∞", partial: "∂", nabla: "∇", hbar: "ℏ", ell: "ℓ" };
+  const OPS = {
+    Rightarrow: "⇒", rightarrow: "→", to: "→", leftarrow: "←", approx: "≈", times: "×", cdot: "⋅",
+    propto: "∝", sim: "∼", simeq: "≃", equiv: "≡", neq: "≠", ne: "≠", gg: "≫", ll: "≪", mp: "∓",
+    pm: "±", parallel: "∥", perp: "⊥", dots: "…", ldots: "…", cdots: "⋯", lt: "<", gt: ">",
+    le: "≤", leq: "≤", ge: "≥", geq: "≥", in: "∈", "%": "%",
+  };
+  const FENCES = { langle: "⟨", rangle: "⟩", "{": "{", "}": "}", "|": "‖", lbrace: "{", rbrace: "}" };
+  const FUNCS = new Set(["sin", "cos", "tan", "ln", "log", "exp", "coth", "sinh", "cosh", "tanh", "max", "min", "lim"]);
+  const BIGOPS = { sum: "∑", prod: "∏", int: "∫", oint: "∮" };
+  const SPACES = { ",": "0.1667em", ":": "0.2222em", ";": "0.2778em", " ": "0.25em", quad: "1em", qquad: "2em", "!": null };
+  const VARIANTS = { mathbf: "bf", boldsymbol: "bi", mathrm: "rm", mathit: null };
+
+  const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+  function tokenize(s) {
+    const t = [];
+    let i = 0;
+    while (i < s.length) {
+      const c = s[i];
+      if (c === "\\") {
+        const m = /^\\([A-Za-z]+|[\s\S])/.exec(s.slice(i));
+        i += m[0].length;
+        if (m[1] === "text" || m[1] === "mbox") {
+          // capturar el texto literal (con espacios) hasta la llave que cierra
+          while (s[i] === " ") i++;
+          if (s[i] === "{") {
+            let depth = 1, j = i + 1;
+            while (j < s.length && depth) { if (s[j] === "{") depth++; else if (s[j] === "}") depth--; j++; }
+            t.push({ k: "text", v: s.slice(i + 1, j - 1) });
+            i = j;
+            continue;
+          }
+        }
+        t.push({ k: "cmd", v: m[1] });
+        continue;
+      }
+      if (/\s/.test(c)) { i++; continue; }
+      if (/[0-9]/.test(c)) { const m = /^[0-9]+(\.[0-9]+)?/.exec(s.slice(i)); t.push({ k: "num", v: m[0] }); i += m[0].length; continue; }
+      if (/[A-Za-z]/.test(c)) { t.push({ k: "let", v: c }); i++; continue; }
+      if ("{}^_".includes(c)) { t.push({ k: c }); i++; continue; }
+      t.push({ k: "chr", v: c });
+      i++;
+    }
+    return t;
+  }
+
+  class Parser {
+    constructor(src) {
+      this.t = tokenize(src);
+      this.i = 0;
+      this.variant = null;
+      this.errors = [];
+    }
+    peek() { return this.t[this.i]; }
+    next() { return this.t[this.i++]; }
+    done() { return this.i >= this.t.length; }
+
+    list(stop) {
+      const out = [];
+      while (!this.done()) {
+        const tk = this.peek();
+        if (stop(tk)) break;
+        if (tk.k === "cmd" && (tk.v === "displaystyle" || tk.v === "textstyle")) {
+          this.next();
+          const rest = this.list(stop);
+          out.push(`<mstyle displaystyle="${tk.v === "displaystyle"}">${rest}</mstyle>`);
+          break;
+        }
+        if (tk.k === "}") { this.next(); this.errors.push("llave } sobrante"); continue; }
+        out.push(this.scripted());
+      }
+      return out.join("");
+    }
+
+    group() { // ya se consumió "{"
+      const r = this.list((tk) => tk.k === "}");
+      if (this.peek() && this.peek().k === "}") this.next(); else this.errors.push("falta }");
+      return `<mrow>${r}</mrow>`;
+    }
+
+    arg() {
+      const tk = this.peek();
+      if (!tk) { this.errors.push("falta argumento"); return "<mrow></mrow>"; }
+      if (tk.k === "{") { this.next(); return this.group(); }
+      if (tk.k === "num" && tk.v.length > 1) { // \frac12 → 1 y 2
+        const d = tk.v[0];
+        tk.v = tk.v.slice(1);
+        return `<mn>${d}</mn>`;
+      }
+      return this.atom().m;
+    }
+
+    scripted() {
+      const base = this.atom();
+      let sub = null, sup = null;
+      for (;;) {
+        const tk = this.peek();
+        if (!tk) break;
+        if (tk.k === "_" && sub === null) { this.next(); sub = this.arg(); }
+        else if (tk.k === "^" && sup === null) { this.next(); sup = this.arg(); }
+        else if (tk.k === "chr" && tk.v === "'") { this.next(); sup = (sup || "") + "<mo>′</mo>"; }
+        else break;
+      }
+      if (sub === null && sup === null) return base.m;
+      if (sup !== null && !sup.startsWith("<mrow>")) sup = `<mrow>${sup}</mrow>`;
+      const under = base.big === "sum" || base.big === "prod";
+      if (sub !== null && sup !== null) return under ? `<munderover>${base.m}${sub}${sup}</munderover>` : `<msubsup>${base.m}${sub}${sup}</msubsup>`;
+      if (sub !== null) return under ? `<munder>${base.m}${sub}</munder>` : `<msub>${base.m}${sub}</msub>`;
+      return under ? `<mover>${base.m}${sup}</mover>` : `<msup>${base.m}${sup}</msup>`;
+    }
+
+    // Siempre mathvariant="normal": así el navegador no cambia la letra por su versión
+    // "matemática itálica" Unicode (U+1D400…), que muchas fuentes no tienen. La cursiva y la
+    // negrita se aplican con CSS sobre los glifos normales, que existen en cualquier fuente.
+    mi(v, upright) {
+      const cls = [];
+      const italic = !upright && this.variant !== "bf" && this.variant !== "rm";
+      if (italic) cls.push("it");
+      if (this.variant === "bf" || this.variant === "bi") cls.push("mb");
+      return `<mi mathvariant="normal"${cls.length ? ` class="${cls.join(" ")}"` : ""}>${esc(v)}</mi>`;
+    }
+
+    chr(c) {
+      if (c === "-") return "<mo>−</mo>";
+      if (c === "/" || c === ".") return `<mo lspace="0" rspace="0">${c}</mo>`;
+      if ("()[]|".includes(c)) return `<mo stretchy="false">${c}</mo>`;
+      if (c === "'") return "<mo>′</mo>";
+      return `<mo>${esc(c)}</mo>`;
+    }
+
+    delim() {
+      const tk = this.next();
+      if (!tk) return "";
+      if (tk.k === "chr") return tk.v === "." ? "" : tk.v;
+      if (tk.k === "cmd") return FENCES[tk.v] || OPS[tk.v] || "";
+      return "";
+    }
+
+    rawGroup() { // texto crudo de {…} (para \htmlClass)
+      let s = "";
+      if (this.peek() && this.peek().k === "{") {
+        this.next();
+        while (!this.done() && this.peek().k !== "}") { const tk = this.next(); s += tk.v || tk.k; }
+        this.next();
+      }
+      return s.replace(/[^\w\- ]/g, "");
+    }
+
+    atom() {
+      const tk = this.next();
+      switch (tk.k) {
+        case "{": return { m: this.group() };
+        case "num": return { m: `<mn>${tk.v}</mn>` };
+        case "let": return { m: this.mi(tk.v) };
+        case "text": return { m: `<mtext>${esc(tk.v).replace(/^ +| +$/g, "\u00a0")}</mtext>` };
+        case "chr": return { m: this.chr(tk.v) };
+        case "^": case "_": this.i--; return { m: "<mrow></mrow>" };
+        case "cmd": return this.cmd(tk.v);
+      }
+      return { m: "" };
+    }
+
+    cmd(name) {
+      if (name in GREEK) return { m: this.mi(GREEK[name], /^[A-Z]/.test(name)) };
+      if (name in IDENT) return { m: this.mi(IDENT[name], name !== "ell" && name !== "hbar") };
+      if (name in FENCES && name !== "|") return { m: `<mo stretchy="false">${FENCES[name]}</mo>` };
+      if (name in OPS) return { m: `<mo>${esc(OPS[name])}</mo>` };
+      if (name in SPACES) return { m: SPACES[name] ? `<mspace width="${SPACES[name]}"></mspace>` : "" };
+      if (FUNCS.has(name)) return { m: `<mi mathvariant="normal">${name}</mi><mspace width="0.1667em"></mspace>` };
+      if (name in BIGOPS) {
+        const lim = name === "sum" || name === "prod" ? ' movablelimits="true"' : "";
+        return { m: `<mo largeop="true"${lim}>${BIGOPS[name]}</mo>`, big: name };
+      }
+      if (name in VARIANTS) {
+        const old = this.variant;
+        this.variant = VARIANTS[name];
+        const a = this.arg();
+        this.variant = old;
+        return { m: a };
+      }
+      switch (name) {
+        case "frac": case "dfrac": case "tfrac": {
+          const a = this.arg(), b = this.arg();
+          const f = `<mfrac>${a}${b}</mfrac>`;
+          if (name === "dfrac") return { m: `<mstyle displaystyle="true">${f}</mstyle>` };
+          if (name === "tfrac") return { m: `<mstyle displaystyle="false">${f}</mstyle>` };
+          return { m: f };
+        }
+        case "sqrt": return { m: `<msqrt>${this.arg()}</msqrt>` };
+        case "hat": return { m: `<mover accent="true">${this.arg()}<mo stretchy="false">^</mo></mover>` };
+        case "bar": return { m: `<mover accent="true">${this.arg()}<mo stretchy="false">¯</mo></mover>` };
+        case "vec": return { m: `<mover accent="true">${this.arg()}<mo stretchy="false">→</mo></mover>` };
+        case "htmlClass": {
+          const cls = this.rawGroup();
+          return { m: `<mrow class="${cls}">${this.arg()}</mrow>` };
+        }
+        case "left": {
+          const dl = this.delim();
+          const inner = this.list((tk) => tk.k === "cmd" && tk.v === "right");
+          if (this.peek()) this.next(); else this.errors.push("falta \\right");
+          const dr = this.delim();
+          const fo = (d) => (d ? `<mo fence="true" stretchy="true" symmetric="true">${esc(d)}</mo>` : "");
+          return { m: `<mrow>${fo(dl)}${inner}${fo(dr)}</mrow>` };
+        }
+        case "right": return { m: "" };
+        case "big": case "Big": case "bigl": case "bigr": case "Bigl": case "Bigr": {
+          const d = this.delim();
+          const sz = name.startsWith("B") ? "1.6em" : "1.2em";
+          return { m: `<mo stretchy="true" symmetric="true" minsize="${sz}" maxsize="${sz}">${esc(d)}</mo>` };
+        }
+        case "xrightarrow": {
+          const label = this.arg();
+          return { m: `<mover><mo stretchy="true">⟶</mo>${label}</mover>` };
+        }
+        case "displaystyle": case "textstyle": return { m: "" };
+      }
+      this.errors.push("comando desconocido \\" + name);
+      return { m: `<mtext class="tex-err">\\${esc(name)}</mtext>` };
+    }
+  }
+
+  function tex2mml(src, display) {
+    for (const [re, rep] of MACROS) src = src.replace(re, rep);
+    const p = new Parser(src);
+    const body = p.list(() => false);
+    return {
+      mml: `<math${display ? ' display="block"' : ""}><mrow>${body}</mrow></math>`,
+      errors: p.errors,
+    };
+  }
+
+  // Reemplaza \( … \) y \[ … \] en los nodos de texto del documento
+  function renderMath(root) {
+    const RE = /\\\(([\s\S]+?)\\\)|\\\[([\s\S]+?)\\\]/g;
+    const HAS = /\\\(|\\\[/;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: (n) => (n.parentNode.closest("script, style, math") ? NodeFilter.FILTER_REJECT : HAS.test(n.data) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP),
+    });
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    let nerr = 0;
+    for (const n of nodes) {
+      const s = n.data;
+      let html = "", last = 0;
+      RE.lastIndex = 0;
+      let m;
+      while ((m = RE.exec(s))) {
+        html += esc(s.slice(last, m.index));
+        const r = tex2mml(m[1] ?? m[2], m[2] !== undefined);
+        if (r.errors.length) { nerr++; console.warn("LaTeX:", r.errors.join("; "), "→", m[0]); }
+        html += r.mml;
+        last = RE.lastIndex;
+      }
+      html += esc(s.slice(last));
+      const tpl = document.createElement("template");
+      tpl.innerHTML = html;
+      n.replaceWith(tpl.content);
+    }
+    return nerr;
+  }
+
+  if (typeof window !== "undefined") {
+    window.tex2mml = tex2mml;
+    window.renderMath = renderMath;
+    document.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+  }
+  if (typeof module !== "undefined") module.exports = { tex2mml };
+})();
+</script>
+<script>
+/* =========================================================================
+   Motor de presentación y animación (estilo Manim / 3Blue1Brown)
+   - Diapositivas con "pasos" (fragmentos que aparecen con → / espacio / clic)
+   - Escenas en <canvas> redibujadas en cada cuadro (modo inmediato)
+   Grupo 7 · Estado Sólido · Universidad Distrital
+   ========================================================================= */
+(function () {
+  "use strict";
+
+  // ---------- Paleta Manim ----------
+  const C = {
+    bg: "#0c0d12",
+    white: "#ece9e2",
+    grey: "#8a8f98",
+    dark: "#2a2e38",
+    blue: "#58C4DD",
+    teal: "#5CD0B3",
+    green: "#83C167",
+    yellow: "#F7D96F",
+    gold: "#F0AC5F",
+    red: "#FC6255",
+    maroon: "#C55F73",
+    purple: "#9A72AC",
+    pink: "#D147BD",
+  };
+
+  // ---------- Utilidades numéricas ----------
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  // "smooth" de Manim: curva en S suave
+  const smooth = (t) => {
+    t = clamp(t);
+    return t * t * t * (t * (6 * t - 15) + 10);
+  };
+  const ease = (st, delay = 0, dur = 1) => smooth((st - delay) / dur);
+  const there_and_back = (t) => (t < 0.5 ? smooth(2 * t) : smooth(2 - 2 * t));
+  function gauss() {
+    let u = 0, v = 0;
+    while (u === 0) u = Math.random();
+    while (v === 0) v = Math.random();
+    return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+  }
+  function hexA(hex, a) {
+    const n = parseInt(hex.slice(1), 16);
+    return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
+  }
+  function mixColor(h1, h2, t) {
+    const a = parseInt(h1.slice(1), 16), b = parseInt(h2.slice(1), 16);
+    const r = Math.round(lerp((a >> 16) & 255, (b >> 16) & 255, t));
+    const g = Math.round(lerp((a >> 8) & 255, (b >> 8) & 255, t));
+    const bl = Math.round(lerp(a & 255, b & 255, t));
+    return "#" + ((1 << 24) | (r << 16) | (g << 8) | bl).toString(16).slice(1);
+  }
+
+  const FALLBACK = '"Cambria Math", "STIX Two Math", "Segoe UI Symbol", "DejaVu Sans", serif';
+  const FONT = `"CMU Serif", "Latin Modern Roman", Cambria, Georgia, ${FALLBACK}`;
+  const FONT_I = `"CMU Serif", "Latin Modern Roman", Cambria, Georgia, ${FALLBACK}`;
+
+  // ---------- Primitivas de dibujo ----------
+  function line(ctx, x1, y1, x2, y2, color, w = 3, alpha = 1, dash = null) {
+    ctx.save();
+    ctx.globalAlpha *= alpha;
+    ctx.strokeStyle = color;
+    ctx.lineWidth = w;
+    ctx.lineCap = "round";
+    if (dash) ctx.setLineDash(dash);
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function arrow(ctx, x1, y1, x2, y2, color, w = 4, alpha = 1, head = null) {
+    const dx = x2 - x1, dy = y2 - y1;
+    const L = Math.hypot(dx, dy);
+    if (L < 0.5) return;
+    const h = head || Math.min(22, 0.35 * L + 6);
+    const ux = dx / L, uy = dy / L;
+    const bx = x2 - ux * h, by = y2 - uy * h;
+    ctx.save();
+    ctx.globalAlpha *= alpha;
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = w;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(bx + ux * 2, by + uy * 2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(x2, y2);
+    ctx.lineTo(bx - uy * h * 0.45, by + ux * h * 0.45);
+    ctx.lineTo(bx + uy * h * 0.45, by - ux * h * 0.45);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function circle(ctx, x, y, r, { fill = null, stroke = null, w = 2, alpha = 1 } = {}) {
+    ctx.save();
+    ctx.globalAlpha *= alpha;
+    ctx.beginPath();
+    ctx.arc(x, y, Math.max(0, r), 0, 2 * Math.PI);
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = w; ctx.stroke(); }
+    ctx.restore();
+  }
+
+  function glowDot(ctx, x, y, r, color, alpha = 1) {
+    ctx.save();
+    ctx.globalAlpha *= alpha;
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r * 3);
+    g.addColorStop(0, hexA(color, 0.55));
+    g.addColorStop(1, hexA(color, 0));
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(x, y, r * 3, 0, 2 * Math.PI);
+    ctx.fill();
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, 2 * Math.PI);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function text(ctx, str, x, y, { size = 28, color = C.white, align = "center", base = "middle", alpha = 1, italic = false, bold = false, font = null } = {}) {
+    ctx.save();
+    ctx.globalAlpha *= alpha;
+    ctx.fillStyle = color;
+    ctx.textAlign = align;
+    ctx.textBaseline = base;
+    ctx.font = `${italic ? "italic " : ""}${bold ? "bold " : ""}${size}px ${font || (italic ? FONT_I : FONT)}`;
+    ctx.fillText(str, x, y);
+    ctx.restore();
+  }
+
+  // Texto con subíndices/superíndices sencillos: "μ_B", "x^2", "χ_P"
+  function rich(ctx, str, x, y, opts = {}) {
+    const size = opts.size || 28;
+    const parts = [];
+    const re = /([_^])\{([^}]*)\}|([_^])(.)|([^_^]+)/g;
+    let m;
+    while ((m = re.exec(str))) {
+      if (m[1]) parts.push({ t: m[2], k: m[1] });
+      else if (m[3]) parts.push({ t: m[4], k: m[3] });
+      else parts.push({ t: m[5], k: "" });
+    }
+    ctx.save();
+    const fontOf = (p) => `${opts.italic ? "italic " : ""}${p.k ? Math.round(size * 0.65) : size}px ${opts.italic ? FONT_I : FONT}`;
+    let W = 0;
+    for (const p of parts) { ctx.font = fontOf(p); p.w = ctx.measureText(p.t).width; W += p.w; }
+    let cx = opts.align === "left" ? x : opts.align === "right" ? x - W : x - W / 2;
+    ctx.globalAlpha *= opts.alpha ?? 1;
+    ctx.fillStyle = opts.color || C.white;
+    ctx.textBaseline = "middle";
+    ctx.textAlign = "left";
+    for (const p of parts) {
+      ctx.font = fontOf(p);
+      const dy = p.k === "_" ? size * 0.28 : p.k === "^" ? -size * 0.38 : 0;
+      ctx.fillText(p.t, cx, y + dy);
+      cx += p.w;
+    }
+    ctx.restore();
+    return W;
+  }
+
+  // ---------- Ejes cartesianos ----------
+  class Axes {
+    constructor({ x, y, w, h, xr, yr, xlabel = "", ylabel = "", xticks = [], yticks = [], color = C.grey }) {
+      Object.assign(this, { x, y, w, h, xr, yr, xlabel, ylabel, xticks, yticks, color });
+    }
+    X(v) { return this.x + ((v - this.xr[0]) / (this.xr[1] - this.xr[0])) * this.w; }
+    Y(v) { return this.y + this.h - ((v - this.yr[0]) / (this.yr[1] - this.yr[0])) * this.h; }
+    draw(ctx, p = 1, alpha = 1) {
+      if (p <= 0) return;
+      const y0 = this.Y(clamp(0, this.yr[0], this.yr[1]));
+      const x0 = this.X(clamp(0, this.xr[0], this.xr[1]));
+      const e = smooth(p);
+      arrow(ctx, this.x, y0, lerp(this.x, this.x + this.w + 18, e), y0, this.color, 2.5, alpha, 14);
+      arrow(ctx, x0, this.y + this.h, x0, lerp(this.y + this.h, this.y - 18, e), this.color, 2.5, alpha, 14);
+      const a = alpha * clamp((p - 0.5) * 2);
+      for (const t of this.xticks) {
+        const tx = this.X(t.v ?? t);
+        line(ctx, tx, y0 - 6, tx, y0 + 6, this.color, 2, a);
+        rich(ctx, String(t.l ?? t), tx, y0 + 26, { size: 22, color: this.color, alpha: a });
+      }
+      for (const t of this.yticks) {
+        const ty = this.Y(t.v ?? t);
+        line(ctx, x0 - 6, ty, x0 + 6, ty, this.color, 2, a);
+        rich(ctx, String(t.l ?? t), x0 - 14, ty, { size: 22, color: this.color, alpha: a, align: "right" });
+      }
+      if (this.xlabel) {
+        // Si el rótulo no cabe a la derecha del eje, se pasa a la esquina inferior derecha del lienzo
+        const cw = ctx.canvas.width / (ctx.getTransform().a || 1);
+        const W = rich(ctx, this.xlabel, 0, 0, { size: 30, alpha: 0, italic: true, align: "left" });
+        const lx = this.x + this.w + 30;
+        if (lx + W <= cw - 6) rich(ctx, this.xlabel, lx, y0 + 4, { size: 30, color: C.white, alpha: a, align: "left", italic: true });
+        else rich(ctx, this.xlabel, cw - 8, y0 + 58, { size: 30, color: C.white, alpha: a, align: "right", italic: true });
+      }
+      if (this.ylabel) rich(ctx, this.ylabel, x0, this.y - 40, { size: 30, color: C.white, alpha: a, italic: true });
+    }
+    // Traza f desde a hasta b con progreso p (efecto "Create")
+    plot(ctx, f, { color = C.blue, w = 4, a = null, b = null, p = 1, alpha = 1, dash = null, n = 300, clip = true } = {}) {
+      if (p <= 0) return;
+      a = a ?? this.xr[0];
+      b = b ?? this.xr[1];
+      const end = lerp(a, b, clamp(p));
+      ctx.save();
+      if (clip) {
+        ctx.beginPath();
+        ctx.rect(this.x - 4, this.y - 30, this.w + 40, this.h + 34);
+        ctx.clip();
+      }
+      ctx.globalAlpha *= alpha;
+      ctx.strokeStyle = color;
+      ctx.lineWidth = w;
+      ctx.lineJoin = "round";
+      ctx.lineCap = "round";
+      if (dash) ctx.setLineDash(dash);
+      ctx.beginPath();
+      let first = true;
+      for (let i = 0; i <= n; i++) {
+        const xv = lerp(a, end, i / n);
+        const yv = f(xv);
+        if (!isFinite(yv)) { first = true; continue; }
+        const px = this.X(xv), py = this.Y(yv);
+        if (first) { ctx.moveTo(px, py); first = false; } else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  // ---------- Física compartida ----------
+  const F = {
+    coth: (x) => 1 / Math.tanh(x),
+    // Función de Langevin L(x) = coth x − 1/x (serie para x pequeño)
+    L(x) {
+      if (Math.abs(x) < 1e-3) return x / 3 - (x * x * x) / 45;
+      return 1 / Math.tanh(x) - 1 / x;
+    },
+    // Función de Brillouin B_J(x)
+    B(J, x) {
+      if (!isFinite(J) || J > 1e6) return F.L(x);
+      if (Math.abs(x) < 1e-4) return ((J + 1) / (3 * J)) * x;
+      const a = (2 * J + 1) / (2 * J), b = 1 / (2 * J);
+      return a / Math.tanh(a * x) - b / Math.tanh(b * x);
+    },
+    muB_k: 0.6717, // μB/kB en K/T
+  };
+
+  // =======================================================================
+  //   Controlador de diapositivas
+  // =======================================================================
+  const Deck = {
+    slides: [],
+    idx: 0,
+    step: 0,
+    stepStart: 0,
+    slideStart: 0,
+    scenes: {},
+    active: [],
+  };
+
+  function stepsOf(slide) {
+    let n = 0;
+    slide.querySelectorAll("[data-step]").forEach((el) => { n = Math.max(n, +el.dataset.step); });
+    slide.querySelectorAll("[data-until]").forEach((el) => { n = Math.max(n, +el.dataset.until); });
+    slide.querySelectorAll("canvas[data-scene]").forEach((cv) => {
+      const sc = Deck.scenes[cv.dataset.scene];
+      if (sc && sc.steps) n = Math.max(n, sc.steps);
+    });
+    return n;
+  }
+
+  function applyFragments() {
+    const s = Deck.slides[Deck.idx];
+    s.querySelectorAll("[data-step], [data-until]").forEach((el) => {
+      const from = el.dataset.step ? +el.dataset.step : 0;
+      const until = el.dataset.until ? +el.dataset.until : Infinity;
+      const on = Deck.step >= from && Deck.step < until;
+      el.classList.toggle("visible", on);
+      el.classList.toggle("hidden-frag", !on);
+    });
+    // data-hl="para:2;dia:3" → añade la clase hl-para en el paso 2, hl-dia en el 3
+    s.querySelectorAll("[data-hl]").forEach((el) => {
+      el.dataset.hl.split(";").forEach((spec) => {
+        const [name, steps] = spec.split(":");
+        el.classList.toggle("hl-" + name.trim(), steps.split(",").map(Number).includes(Deck.step));
+      });
+    });
+  }
+
+  function setupCanvases() {
+    Deck.active = [];
+    const s = Deck.slides[Deck.idx];
+    s.querySelectorAll("canvas[data-scene]").forEach((cv) => {
+      const sc = Deck.scenes[cv.dataset.scene];
+      if (!sc) return;
+      const w = +cv.dataset.w || 900, h = +cv.dataset.h || 600;
+      const dpr = Deck.printing ? 2 : Math.min(2, (window.devicePixelRatio || 1) * Deck.scale);
+      cv.width = Math.round(w * dpr);
+      cv.height = Math.round(h * dpr);
+      cv.style.width = w + "px";
+      cv.style.height = h + "px";
+      const ctx = cv.getContext("2d");
+      const S = { ctx, w, h, dpr, data: {}, step: Deck.step, st: 0, t: 0, dt: 0, C, cv };
+      if (sc.setup) sc.setup(S);
+      Deck.active.push({ sc, S, cv });
+    });
+  }
+
+  function go(idx, step = 0, instant = false) {
+    idx = clamp(idx, 0, Deck.slides.length - 1);
+    const changed = idx !== Deck.idx || Deck.active.length === 0;
+    Deck.slides[Deck.idx].classList.remove("active");
+    Deck.idx = idx;
+    Deck.slides[idx].classList.add("active");
+    Deck.step = step;
+    const now = performance.now();
+    Deck.stepStart = instant ? now - 60000 : now;
+    if (changed) { Deck.slideStart = now; setupCanvases(); }
+    applyFragments();
+    document.getElementById("progreso").style.width = (100 * idx) / (Deck.slides.length - 1) + "%";
+    const num = document.getElementById("numero");
+    num.textContent = Deck.slides[idx].classList.contains("respaldo") ? "R" : String(idx + 1);
+    if (location.hash !== "#" + (idx + 1)) history.replaceState(null, "", "#" + (idx + 1));
+  }
+
+  function next() {
+    const n = stepsOf(Deck.slides[Deck.idx]);
+    if (Deck.step < n) { Deck.step++; Deck.stepStart = performance.now(); applyFragments(); }
+    else if (Deck.idx < Deck.slides.length - 1) go(Deck.idx + 1, 0);
+  }
+  function prev() {
+    if (Deck.step > 0) { Deck.step--; Deck.stepStart = performance.now() - 60000; applyFragments(); }
+    else if (Deck.idx > 0) { const p = Deck.idx - 1; go(p, stepsOf(Deck.slides[p]), true); }
+  }
+
+  // ---------- Exportar a PDF (Ctrl+P o tecla P) ----------
+  // Antes de imprimir, cada diapositiva se dibuja en su estado final (todos los pasos visibles,
+  // animaciones ya asentadas). El CSS @media print pone una diapositiva por página de 1920×1080.
+  function prepararImpresion() {
+    if (Deck.printing) return;
+    Deck.printing = true;
+    Deck.saved = { idx: Deck.idx, step: Deck.step };
+    const dt = 0.05;
+    Deck.slides.forEach((s, i) => {
+      Deck.idx = i;
+      Deck.step = stepsOf(s);
+      setupCanvases();
+      for (let k = 0; k < 100; k++) {
+        for (const a of Deck.active) {
+          const { S, sc } = a;
+          S.step = Deck.step; S.st = 20; S.t = 20 + k * dt; S.dt = dt;
+          S.ctx.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+          S.ctx.clearRect(0, 0, S.w, S.h);
+          try { sc.draw(S); } catch (e) { console.error(e); }
+        }
+      }
+      // las diapositivas reducidas con zoom se agrandan para que ocupen la página completa
+      const z = parseFloat(s.style.zoom) || 1;
+      if (z !== 1) { s.style.width = 1920 / z + "px"; s.style.height = 1080 / z + "px"; }
+    });
+    document.body.classList.add("imprimiendo");
+  }
+
+  function terminarImpresion() {
+    if (!Deck.printing) return;
+    document.body.classList.remove("imprimiendo");
+    Deck.slides.forEach((s) => { s.style.width = ""; s.style.height = ""; s.classList.remove("active"); });
+    const { idx, step } = Deck.saved;
+    Deck.printing = false;
+    Deck.idx = idx;
+    Deck.step = step;
+    Deck.slides[idx].classList.add("active");
+    Deck.slideStart = Deck.stepStart = performance.now();
+    setupCanvases();
+    applyFragments();
+  }
+
+  let last = performance.now();
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    if (Deck.printing) { requestAnimationFrame(frame); return; }
+    for (const a of Deck.active) {
+      const { S, sc } = a;
+      S.step = Deck.step;
+      S.st = (now - Deck.stepStart) / 1000;
+      S.t = (now - Deck.slideStart) / 1000;
+      S.dt = dt;
+      const ctx = S.ctx;
+      ctx.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+      ctx.clearRect(0, 0, S.w, S.h);
+      try { sc.draw(S); } catch (e) { console.error(e); }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function fit() {
+    const W = 1920, H = 1080;
+    const s = Math.min(window.innerWidth / W, window.innerHeight / H);
+    Deck.scale = s;
+    const stage = document.getElementById("escenario");
+    stage.style.transform = `translate(-50%, -50%) scale(${s})`;
+  }
+
+  // Si el contenido de una diapositiva excede 1080 px (p. ej. tras renderizar KaTeX), se reduce con zoom.
+  function fitSlides() {
+    for (const s of Deck.slides) {
+      s.style.zoom = "";
+      const H = s.scrollHeight;
+      if (H > 1082) s.style.zoom = String(Math.max(0.7, 1075 / H));
+    }
+  }
+
+  function init() {
+    Deck.slides = Array.from(document.querySelectorAll(".slide"));
+    fit();
+    fitSlides();
+    window.addEventListener("resize", () => { if (Deck.printing) return; fit(); setupCanvases(); });
+    window.addEventListener("beforeprint", prepararImpresion);
+    window.addEventListener("afterprint", terminarImpresion);
+    document.addEventListener("keydown", (e) => {
+      if (["ArrowRight", "PageDown", " ", "Enter", "ArrowDown"].includes(e.key)) { e.preventDefault(); next(); }
+      else if (["ArrowLeft", "PageUp", "Backspace", "ArrowUp"].includes(e.key)) { e.preventDefault(); prev(); }
+      else if (e.key === "Home") go(0);
+      else if (e.key === "End") go(Deck.slides.length - 1);
+      else if (e.key === "f" || e.key === "F") {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+        else document.exitFullscreen?.();
+      } else if (e.key === "p" || e.key === "P") window.print(); // exportar a PDF
+      else if (e.key === "r" || e.key === "R") go(Deck.idx, Deck.step); // repetir animación del paso
+      else if (e.key === "g" || e.key === "G") {
+        const n = parseInt(prompt("Ir a diapositiva número:"), 10);
+        if (n) go(n - 1);
+      }
+    });
+    document.getElementById("escenario").addEventListener("click", (e) => {
+      if (e.target.closest("a, input, button")) return;
+      if (e.clientX < window.innerWidth * 0.2) prev(); else next();
+    });
+    const h = parseInt(location.hash.slice(1), 10);
+    Deck.slides[0].classList.add("active");
+    go(h ? h - 1 : 0);
+    requestAnimationFrame(frame);
+  }
+
+  window.M = { fitSlides, C, clamp, lerp, smooth, ease, there_and_back, gauss, hexA, mixColor, line, arrow, circle, glowDot, text, rich, Axes, F, FONT, Deck, go, stepsOf };
+  window.addEventListener("load", init);
+})();
+</script>
+<script>
+/* =========================================================================
+   Escenas animadas. Cada escena: { steps, setup(S), draw(S) }
+   S.step = paso actual de la diapositiva, S.st = segundos desde que empezó
+   el paso, S.t = segundos desde que se abrió la diapositiva.
+   ========================================================================= */
+(function () {
+  "use strict";
+  const { C, clamp, lerp, smooth, ease, gauss, hexA, mixColor, line, arrow, circle, glowDot, text, rich, Axes, F } = M;
+  const SC = M.Deck.scenes;
+  const TAU = Math.PI * 2;
+
+  // Ayudante: progreso de un paso k (0 antes, 0→1 al entrar, 1 después)
+  const P = (S, k, delay = 0, dur = 1) => (S.step > k ? 1 : S.step < k ? 0 : ease(S.st, delay, dur));
+
+  // -----------------------------------------------------------------------
+  // Portada: red de espines que se ordenan en una onda
+  // -----------------------------------------------------------------------
+  SC.portada = {
+    setup(S) {
+      S.data.sp = [];
+      for (let i = 0; i < 17; i++)
+        for (let j = 0; j < 10; j++)
+          S.data.sp.push({ x: 60 + i * 115, y: 60 + j * 108, a: Math.random() * TAU, w: 0.4 + Math.random() * 0.8, ph: Math.random() * TAU });
+    },
+    draw(S) {
+      const { ctx, t } = S;
+      for (const s of S.data.sp) {
+        const wave = smooth(0.5 + 0.5 * Math.sin(0.35 * t - s.x / 380 + s.y / 900));
+        const free = s.a + s.w * t + 0.8 * Math.sin(t * 0.7 + s.ph);
+        const ang = lerp(free, -Math.PI / 2 + 0.25 * Math.sin(t + s.ph), wave);
+        const L = 34;
+        const col = mixColor(C.blue, C.yellow, wave);
+        arrow(ctx, s.x - L * Math.cos(ang), s.y - L * Math.sin(ang), s.x + L * Math.cos(ang), s.y + L * Math.sin(ang), col, 3, 0.22 + 0.25 * wave, 12);
+      }
+    },
+  };
+
+  // -----------------------------------------------------------------------
+  // Rana que levita sobre un solenoide de 16 T
+  // -----------------------------------------------------------------------
+  SC.rana = {
+    steps: 2,
+    draw(S) {
+      const { ctx, w, h, t } = S;
+      const cx = w / 2, coilTop = h * 0.62, coilBot = h * 0.98;
+      const pLines = ease(t, 0, 2.2);
+      // Líneas de campo de un dipolo centrado en la boca del imán: r = L sin²θ
+      const dy0 = coilTop + 40;
+      for (const L of [120, 200, 300, 430, 600, 820]) {
+        for (const side of [-1, 1]) {
+          ctx.save();
+          ctx.strokeStyle = hexA(C.blue, 0.55);
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          const N = 160;
+          let started = false;
+          for (let i = 0; i <= N * pLines; i++) {
+            const th = 0.02 + (Math.PI - 0.04) * (i / N);
+            const r = L * Math.sin(th) ** 2;
+            const x = cx + side * r * Math.sin(th);
+            const y = dy0 - r * Math.cos(th);
+            if (!started) { ctx.moveTo(x, y); started = true; } else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+      // Eje central (línea de campo recta)
+      line(ctx, cx, dy0, cx, lerp(dy0, 10, pLines), hexA(C.blue, 0.7), 2.2);
+      // Flechas de dirección de B a lo largo del eje
+      for (const yy of [140, 300]) if (pLines > 0.6) arrow(ctx, cx + 0, yy + 18, cx, yy - 18, C.blue, 3, 0.8, 14);
+      // Bobina
+      ctx.save();
+      ctx.fillStyle = "#1b2130";
+      ctx.strokeStyle = C.grey;
+      ctx.lineWidth = 2;
+      for (const sx of [-1, 1]) {
+        const x0 = cx + sx * 70, wC = sx * 150;
+        ctx.beginPath();
+        ctx.rect(Math.min(x0, x0 + wC), coilTop, Math.abs(wC), coilBot - coilTop);
+        ctx.fill();
+        ctx.stroke();
+        for (let k = 0; k < 9; k++) {
+          const yy = coilTop + 14 + k * ((coilBot - coilTop - 20) / 9);
+          const xx = x0 + wC / 2;
+          circle(ctx, xx, yy + 8, 9, { stroke: sx < 0 ? C.gold : C.gold, w: 2 });
+          if (sx < 0) circle(ctx, xx, yy + 8, 2.5, { fill: C.gold });
+          else { line(ctx, xx - 5, yy + 3, xx + 5, yy + 13, C.gold, 2); line(ctx, xx + 5, yy + 3, xx - 5, yy + 13, C.gold, 2); }
+        }
+      }
+      ctx.restore();
+      text(ctx, "B ≈ 16 T", cx + 235, coilTop - 30, { size: 30, color: C.blue, italic: true, align: "left" });
+      // Rana: cae y se estabiliza (oscilación amortiguada)
+      const yEq = h * 0.36;
+      const tf = Math.max(0, t - 0.8);
+      const yFrog = yEq - 380 * Math.exp(-1.3 * tf) * Math.cos(3.2 * tf) + 5 * Math.sin(2 * t);
+      ctx.save();
+      ctx.globalAlpha = clamp((t - 0.5) * 3);
+      ctx.font = "120px 'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("🐸", cx, yFrog);
+      ctx.restore();
+      // Fuerzas
+      const p1 = P(S, 1, 0, 1);
+      if (p1 > 0) {
+        arrow(ctx, cx + 120, yFrog, cx + 120, yFrog + 150 * p1, C.red, 6, 1, 22);
+        rich(ctx, "mg", cx + 160, yFrog + 120, { size: 34, color: C.red, italic: true, align: "left", alpha: p1 });
+        arrow(ctx, cx - 120, yFrog, cx - 120, yFrog - 150 * p1, C.teal, 6, 1, 22);
+        rich(ctx, "F_{mag}", cx - 160, yFrog - 120, { size: 34, color: C.teal, italic: true, align: "right", alpha: p1 });
+      }
+      const p2 = P(S, 2, 0, 1);
+      if (p2 > 0) {
+        arrow(ctx, cx, yFrog - 40, cx, yFrog - 40 + 80 * p2, C.yellow, 5, 1, 18);
+        rich(ctx, "m inducido", cx + 40, yFrog - 70, { size: 26, color: C.yellow, align: "left", alpha: p2 });
+        rich(ctx, "(opuesto a B)", cx + 40, yFrog - 40, { size: 22, color: C.yellow, align: "left", alpha: p2 });
+      }
+    },
+  };
+
+  // -----------------------------------------------------------------------
+  // Clasificación: M vs H
+  // -----------------------------------------------------------------------
+  SC.clasificacion = {
+    steps: 3,
+    draw(S) {
+      const { ctx } = S;
+      const ax = new Axes({ x: 70, y: 50, w: 640, h: 380, xr: [-1, 1], yr: [-1, 1], xlabel: "H", ylabel: "M" });
+      ax.draw(ctx, ease(S.t, 0, 1));
+      const p1 = P(S, 1, 0, 1.2), p2 = P(S, 2, 0, 1.2), p3 = P(S, 3, 0, 1.2);
+      ax.plot(ctx, (x) => 0.55 * x, { a: -1, b: 1, p: p1, color: C.yellow, w: 5 });
+      if (p1 > 0.8) rich(ctx, "paramagneto  χ > 0", ax.X(0.92), ax.Y(0.68), { size: 26, color: C.yellow, align: "right" });
+      ax.plot(ctx, (x) => -0.22 * x, { a: -1, b: 1, p: p2, color: C.blue, w: 5 });
+      if (p2 > 0.8) rich(ctx, "diamagneto  χ < 0", ax.X(0.95), ax.Y(-0.32), { size: 26, color: C.blue, align: "right" });
+      ax.plot(ctx, (x) => -x, { a: -0.95, b: 0.95, p: p3, color: C.grey, w: 3, dash: [10, 8] });
+      if (p3 > 0.8) rich(ctx, "superconductor  χ = −1", ax.X(-0.05), ax.Y(0.92), { size: 24, color: C.grey, align: "right" });
+      if (p1 > 0.5) rich(ctx, "(pendientes exageradas: |χ| real ~ 10^{-5})", 390, 460, { size: 20, color: C.grey, alpha: p1 });
+    },
+  };
+
+  // Fuerza en un campo no uniforme: dia sale, para entra
+  SC.fuerza = {
+    steps: 4,
+    draw(S) {
+      const { ctx, w, h } = S;
+      const p = P(S, 4, 0, 1);
+      // Polo magnético a la izquierda; campo intenso cerca de x=0
+      ctx.save();
+      ctx.globalAlpha = 0.25 + 0.75 * p;
+      const g = ctx.createLinearGradient(80, 0, w, 0);
+      g.addColorStop(0, hexA(C.blue, 0.35));
+      g.addColorStop(1, hexA(C.blue, 0));
+      ctx.fillStyle = g;
+      ctx.fillRect(80, 30, w - 80, h - 60);
+      ctx.fillStyle = "#2b3346";
+      ctx.fillRect(10, 40, 70, h - 80);
+      text(ctx, "N", 45, h / 2, { size: 40, color: C.red, bold: true });
+      for (let k = 0; k < 7; k++) {
+        const yy = 60 + k * ((h - 120) / 6);
+        ctx.strokeStyle = hexA(C.blue, 0.5);
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(80, h / 2 + (yy - h / 2) * 0.35);
+        ctx.quadraticCurveTo(300, h / 2 + (yy - h / 2) * 0.6, w - 20, yy);
+        ctx.stroke();
+      }
+      ctx.restore();
+      text(ctx, "|B| grande", 150, 22, { size: 22, color: C.blue, alpha: p });
+      text(ctx, "|B| pequeño", w - 110, 22, { size: 22, color: C.blue, alpha: p });
+      // Muestras
+      const tt = S.step >= 4 ? S.st : 0;
+      const sh = 120 * smooth(clamp(tt / 2.5));
+      const xd = 360 + sh, xp = 470 - sh;
+      circle(ctx, xd, h * 0.33, 30, { fill: hexA(C.blue, 0.85), alpha: p });
+      text(ctx, "dia", xd, h * 0.33, { size: 22, color: C.bg, alpha: p, bold: true });
+      circle(ctx, xp, h * 0.7, 30, { fill: hexA(C.yellow, 0.9), alpha: p });
+      text(ctx, "para", xp, h * 0.7, { size: 20, color: C.bg, alpha: p, bold: true });
+      if (p > 0.5) {
+        arrow(ctx, xd + 40, h * 0.33, xd + 120, h * 0.33, C.blue, 5, p);
+        arrow(ctx, xp - 40, h * 0.7, xp - 120, h * 0.7, C.yellow, 5, p);
+      }
+    },
+  };
+
+  // -----------------------------------------------------------------------
+  // Órbita electrónica: corriente y momento magnético
+  // -----------------------------------------------------------------------
+  function orbitDraw(ctx, cx, cy, R, ry, phi, { orbitColor = C.grey, eColor = C.blue, alpha = 1, nucleus = true } = {}) {
+    // mitad trasera
+    ctx.save();
+    ctx.globalAlpha *= alpha;
+    ctx.strokeStyle = orbitColor;
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, R, ry, 0, Math.PI, TAU);
+    ctx.stroke();
+    ctx.restore();
+    const ex = cx + R * Math.cos(phi), ey = cy + ry * Math.sin(phi);
+    const behind = Math.sin(phi) < 0;
+    if (behind) glowDot(ctx, ex, ey, 11, eColor, alpha * 0.85);
+    if (nucleus) glowDot(ctx, cx, cy, 16, C.red, alpha);
+    ctx.save();
+    ctx.globalAlpha *= alpha;
+    ctx.strokeStyle = orbitColor;
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, R, ry, 0, 0, Math.PI);
+    ctx.stroke();
+    ctx.restore();
+    if (!behind) glowDot(ctx, ex, ey, 11, eColor, alpha);
+    return { ex, ey };
+  }
+
+  SC.orbita = {
+    steps: 2,
+    draw(S) {
+      const { ctx, w, h, t } = S;
+      const cx = w / 2, cy = h * 0.55, R = 260, ry = 85;
+      const phi = -2.2 * t; // φ decreciente = antihorario visto desde arriba (L ↑)
+      const a0 = ease(t, 0, 1);
+      orbitDraw(ctx, cx, cy, R, ry, phi, { alpha: a0 });
+      text(ctx, "−e", cx + R * Math.cos(phi), cy + ry * Math.sin(phi) - 32, { size: 26, color: C.blue, italic: true, alpha: a0 });
+      text(ctx, "+Ze", cx + 34, cy + 30, { size: 24, color: C.red, italic: true, alpha: a0 });
+      // velocidad del electrón
+      const vx = Math.sin(phi), vy = -(ry / R) * Math.cos(phi);
+      const ex = cx + R * Math.cos(phi), ey = cy + ry * Math.sin(phi);
+      arrow(ctx, ex, ey, ex + 70 * vx, ey + 70 * vy * 2.2, C.blue, 3, a0 * 0.9, 14);
+      const p1 = P(S, 1, 0, 1);
+      if (p1 > 0) {
+        // Corriente convencional: opuesta al movimiento del electrón
+        for (const s of [0.5, 2.6, 4.4]) {
+          const ph = 0.5 * t + s;
+          const x = cx + R * Math.cos(ph), y = cy + ry * Math.sin(ph);
+          const tx = -Math.sin(ph), ty = (ry / R) * Math.cos(ph);
+          arrow(ctx, x - 25 * tx, y - 25 * ty * 2.2, x + 25 * tx, y + 25 * ty * 2.2, C.gold, 4, p1, 14);
+        }
+        text(ctx, "I", cx - R - 30, cy, { size: 32, color: C.gold, italic: true, alpha: p1 });
+        arrow(ctx, cx - 18, cy, cx - 18, cy - 240 * p1, C.teal, 6, 1, 22);
+        rich(ctx, "L", cx - 40, cy - 230, { size: 36, color: C.teal, italic: true, alpha: p1, align: "right" });
+      }
+      const p2 = P(S, 2, 0, 1);
+      if (p2 > 0) {
+        arrow(ctx, cx + 18, cy, cx + 18, cy + 220 * p2, C.yellow, 6, 1, 22);
+        rich(ctx, "m = −(e/2m_e) L", cx + 40, cy + 200, { size: 32, color: C.yellow, italic: true, alpha: p2, align: "left" });
+      }
+    },
+  };
+
+  // -----------------------------------------------------------------------
+  // Ley de Lenz: dos órbitas opuestas; al encender B ambas ganan Δm ∥ −B
+  // -----------------------------------------------------------------------
+  SC.lenz = {
+    steps: 3,
+    setup(S) { S.data.ph = [0, 1.3]; },
+    draw(S) {
+      const { ctx, w, h, dt } = S;
+      const ramp = S.step >= 1 ? (S.step > 1 ? 1 : ease(S.st, 0, 2.5)) : 0;
+      const dramp = S.step === 1 && S.st < 2.5 ? 1 : 0;
+      const w0 = 2.4, wl = 1.0 * ramp;
+      // izquierda: antihorario (desde arriba) => L ↑, m ↓ ; derecha: horario => L ↓, m ↑
+      // φ decreciente = antihorario desde arriba
+      const om = [-(w0 + wl), w0 - wl];
+      S.data.ph[0] += om[0] * dt;
+      S.data.ph[1] += om[1] * dt;
+      // Campo B de fondo
+      for (let i = 0; i < 9; i++) {
+        const x = 60 + i * ((w - 120) / 8);
+        arrow(ctx, x, h - 30, x, 40, C.blue, 2.5, 0.15 + 0.45 * ramp, 14);
+      }
+      if (ramp > 0.05) rich(ctx, `B = ${(16 * ramp).toFixed(1)} T`, w - 30, 40, { size: 28, color: C.blue, italic: true, align: "right", alpha: ramp });
+      const centers = [w * 0.27, w * 0.73];
+      const R = 170, ry = 55, cy = h * 0.52;
+      for (let k = 0; k < 2; k++) {
+        const cx = centers[k];
+        const a = ease(S.t, 0.2 * k, 1);
+        orbitDraw(ctx, cx, cy, R, ry, S.data.ph[k], { alpha: a });
+        // campo eléctrico inducido (solo mientras B cambia)
+        if (dramp > 0) {
+          for (let s = 0; s < 4; s++) {
+            // E circula en sentido horario visto desde arriba (φ creciente)
+            const ph = s * (TAU / 4) + 1.2 * S.st;
+            const x = cx + (R + 45) * Math.cos(ph), y = cy + (ry + 18) * Math.sin(ph);
+            const tx = -Math.sin(ph), ty = ((ry + 18) / (R + 45)) * Math.cos(ph);
+            arrow(ctx, x - 20 * tx, y - 20 * ty * 2, x + 20 * tx, y + 20 * ty * 2, C.green, 4, 0.9, 13);
+          }
+          if (k === 0) rich(ctx, "E inducido (Faraday)", w / 2, h - 30, { size: 26, color: C.green, alpha: clamp(2.5 - S.st) });
+        }
+        const mag = Math.abs(om[k]) / w0;
+        const dir = k === 0 ? 1 : -1; // m apunta abajo (izq) / arriba (der)
+        arrow(ctx, cx, cy, cx, cy + dir * 120 * mag, C.yellow, 6, a, 20);
+        rich(ctx, k === 0 ? "m" : "m", cx + 22, cy + dir * 110 * mag, { size: 30, color: C.yellow, italic: true, align: "left", alpha: a });
+        rich(ctx, `ω = ${(Math.abs(om[k])).toFixed(2)}`, cx, cy - 140, { size: 24, color: C.grey, alpha: a });
+        const p3 = P(S, 2, 0, 1);
+        if (p3 > 0) {
+          const L = 70 * p3;
+          arrow(ctx, cx - 130, cy - 20, cx - 130, cy - 20 + L, C.red, 6, 1, 20);
+          rich(ctx, "Δm", cx - 150, cy + 50, { size: 30, color: C.red, italic: true, align: "right", alpha: p3 });
+        }
+      }
+      const p4 = P(S, 3, 0, 1);
+      if (p4 > 0) rich(ctx, "En ambas: Δm opuesto a B, por lo tanto χ < 0", w / 2, h - 70, { size: 32, color: C.red, alpha: p4 });
+    },
+  };
+
+  // -----------------------------------------------------------------------
+  // Precesión de Larmor (proyección 3D)
+  // -----------------------------------------------------------------------
+  SC.larmor = {
+    steps: 1,
+    setup(S) { S.data.phi = 0; S.data.trail = []; },
+    draw(S) {
+      const { ctx, w, h, t, dt } = S;
+      const on = S.step >= 1 ? ease(S.st, 0, 1) : 0;
+      S.data.phi += 0.9 * on * dt;
+      const el = 0.32, sc = 1;
+      const cx = w / 2, cy = h * 0.6;
+      // y apunta "hacia el fondo": sistema dextrógiro, φ creciente = antihorario desde arriba
+      const proj = (x, y, z) => [cx + sc * x, cy - sc * (z * Math.cos(el) + y * Math.sin(el))];
+      const al = 0.55, ph = S.data.phi;
+      const n = [Math.sin(al) * Math.cos(ph), Math.sin(al) * Math.sin(ph), Math.cos(al)];
+      // base ortonormal ⟂ n
+      let u = [-Math.sin(ph), Math.cos(ph), 0];
+      const v = [n[1] * u[2] - n[2] * u[1], n[2] * u[0] - n[0] * u[2], n[0] * u[1] - n[1] * u[0]];
+      const R = 170;
+      // B
+      const [bx0, by0] = proj(0, 0, -200), [bx1, by1] = proj(0, 0, 330);
+      arrow(ctx, bx0, by0, bx1, by1, C.blue, 3, 0.25 + 0.75 * on, 18);
+      rich(ctx, "B", bx1 + 26, by1 + 10, { size: 32, color: C.blue, italic: true, alpha: 0.25 + 0.75 * on });
+      // órbita
+      const s0 = 3.0 * t;
+      ctx.save();
+      ctx.strokeStyle = C.grey;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      for (let i = 0; i <= 100; i++) {
+        const s = (i / 100) * TAU;
+        const p = [R * (Math.cos(s) * u[0] + Math.sin(s) * v[0]), R * (Math.cos(s) * u[1] + Math.sin(s) * v[1]), R * (Math.cos(s) * u[2] + Math.sin(s) * v[2])];
+        const [X, Y] = proj(...p);
+        i ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y);
+      }
+      ctx.stroke();
+      ctx.restore();
+      glowDot(ctx, cx, cy, 13, C.red);
+      const pe = [R * (Math.cos(s0) * u[0] + Math.sin(s0) * v[0]), R * (Math.cos(s0) * u[1] + Math.sin(s0) * v[1]), R * (Math.cos(s0) * u[2] + Math.sin(s0) * v[2])];
+      const [ex, ey] = proj(...pe);
+      glowDot(ctx, ex, ey, 9, C.blue);
+      // L y su traza
+      const [lx, ly] = proj(260 * n[0], 260 * n[1], 260 * n[2]);
+      if (on > 0) {
+        S.data.trail.push([n[0], n[1], n[2]]);
+        if (S.data.trail.length > 600) S.data.trail.shift();
+        ctx.save();
+        ctx.strokeStyle = hexA(C.teal, 0.5);
+        ctx.setLineDash([6, 6]);
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        S.data.trail.forEach((q, i) => {
+          const [X, Y] = proj(260 * q[0], 260 * q[1], 260 * q[2]);
+          i ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y);
+        });
+        ctx.stroke();
+        ctx.restore();
+      }
+      arrow(ctx, cx, cy, lx, ly, C.teal, 6, 1, 20);
+      rich(ctx, "L", lx + 24, ly, { size: 32, color: C.teal, italic: true, align: "left" });
+      if (on > 0.5) {
+        rich(ctx, "ω_L = eB / 2m_e", w - 30, 60, { size: 32, color: C.yellow, italic: true, align: "right", alpha: on });
+        rich(ctx, "τ = m × B", w - 30, 110, { size: 28, color: C.white, italic: true, align: "right", alpha: on });
+      }
+    },
+  };
+
+  // -----------------------------------------------------------------------
+  // Gases nobles: χ molar (SI, 10^-11 m^3/mol) creciendo con Z⟨r²⟩
+  // -----------------------------------------------------------------------
+  SC.gasesnobles = {
+    steps: 2,
+    draw(S) {
+      const { ctx, w, h } = S;
+      const data = [["He", 2.39, 0.31], ["Ne", 9.05, 0.38], ["Ar", 24.4, 0.71], ["Kr", 35.2, 0.88], ["Xe", 54.0, 1.08]];
+      const x0 = 120, top = 150, H = 330, bw = 80, gap = (w - x0 - 60) / data.length;
+      line(ctx, x0 - 30, top, w - 30, top, C.grey, 2.5, ease(S.t, 0, 0.6));
+      text(ctx, "0", x0 - 50, top, { size: 22, color: C.grey });
+      rich(ctx, "−χ_{mol}  (10^{-11} m^3/mol)", x0 - 40, 30, { size: 24, color: C.white, align: "left", alpha: ease(S.t, 0, 1) });
+      data.forEach(([n, v, r], i) => {
+        const x = x0 + i * gap + gap / 2;
+        const p = P(S, 1, 0.25 * i, 0.8);
+        circle(ctx, x, top - 60, 25 + 30 * r * ease(S.t, 0.1 * i, 0.8), { fill: hexA(C.purple, 0.35), stroke: C.purple, w: 2 });
+        text(ctx, n, x, top - 60, { size: 26, color: C.white, bold: true });
+        const bh = (v / 54) * H * p;
+        ctx.fillStyle = hexA(C.blue, 0.75);
+        ctx.fillRect(x - bw / 2, top, bw, bh);
+        if (p > 0.95) text(ctx, v.toFixed(1), x, top + bh + 22, { size: 22, color: C.blue });
+      });
+      const p2 = P(S, 2, 0, 0.8);
+      if (p2 > 0) {
+        const x = x0 + gap / 2;
+        const yt = top + (2.37 / 54) * H;
+        line(ctx, x - 70, yt, x + 70, yt, C.yellow, 4, p2);
+        rich(ctx, "teoría: 2.37", x + 80, yt + 30, { size: 22, color: C.yellow, align: "left", alpha: p2 });
+      }
+    },
+  };
+
+  // -----------------------------------------------------------------------
+  // Bohr–van Leeuwen: órbitas internas vs órbitas de borde que "saltan"
+  // -----------------------------------------------------------------------
+  SC.bvl = {
+    steps: 2,
+    setup(S) {
+      const box = { x: 70, y: 60, w: S.w - 140, h: S.h - 150 };
+      S.data.box = box;
+      S.data.ps = [];
+      const v = 140, wc = 1.6; // radio = v/wc ≈ 87
+      for (let i = 0; i < 46; i++) {
+        const a = Math.random() * TAU;
+        S.data.ps.push({ x: box.x + Math.random() * box.w, y: box.y + Math.random() * box.h, vx: v * Math.cos(a), vy: v * Math.sin(a), hit: -99, trail: [] });
+      }
+      S.data.wc = wc;
+      S.data.time = 0;
+    },
+    draw(S) {
+      const { ctx, dt } = S;
+      const { box, ps, wc } = S.data;
+      S.data.time += dt;
+      const T = S.data.time;
+      ctx.save();
+      ctx.strokeStyle = C.grey;
+      ctx.lineWidth = 3;
+      ctx.strokeRect(box.x, box.y, box.w, box.h);
+      ctx.restore();
+      // B saliendo de la pantalla
+      for (let i = 0; i < 8; i++) for (let j = 0; j < 5; j++) {
+        const x = box.x + 40 + i * (box.w - 80) / 7, y = box.y + 30 + j * (box.h - 60) / 4;
+        circle(ctx, x, y, 6, { stroke: hexA(C.blue, 0.35), w: 1.5 });
+        circle(ctx, x, y, 1.8, { fill: hexA(C.blue, 0.5) });
+      }
+      const sub = 4;
+      for (const p of ps) {
+        for (let k = 0; k < sub; k++) {
+          const h = dt / sub;
+          // Fuerza de Lorentz sobre electrón con B fuera de pantalla: giro antihorario (pantalla con y hacia abajo → horario en coords)
+          const c = Math.cos(-wc * h), s = Math.sin(-wc * h);
+          const vx = p.vx * c - p.vy * s, vy = p.vx * s + p.vy * c;
+          p.vx = vx; p.vy = vy;
+          p.x += p.vx * h; p.y += p.vy * h;
+          if (p.x < box.x) { p.x = 2 * box.x - p.x; p.vx *= -1; p.hit = T; }
+          if (p.x > box.x + box.w) { p.x = 2 * (box.x + box.w) - p.x; p.vx *= -1; p.hit = T; }
+          if (p.y < box.y) { p.y = 2 * box.y - p.y; p.vy *= -1; p.hit = T; }
+          if (p.y > box.y + box.h) { p.y = 2 * (box.y + box.h) - p.y; p.vy *= -1; p.hit = T; }
+        }
+        p.trail.push([p.x, p.y]);
+        if (p.trail.length > 40) p.trail.shift();
+        const edge = T - p.hit < 2.0;
+        const show = S.step === 0 ? !edge : S.step === 1 ? edge : true;
+        const col = edge ? C.red : C.blue;
+        const al = show ? 1 : 0.12;
+        ctx.save();
+        ctx.globalAlpha = al * 0.6;
+        ctx.strokeStyle = col;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        p.trail.forEach((q, i) => (i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])));
+        ctx.stroke();
+        ctx.restore();
+        glowDot(ctx, p.x, p.y, 5, col, al);
+      }
+      const yb = box.y + box.h + 40;
+      if (S.step === 0) rich(ctx, "órbitas internas: corriente diamagnética", S.w / 2, yb, { size: 28, color: C.blue });
+      if (S.step === 1) rich(ctx, "órbitas de borde: corriente paramagnética en sentido opuesto", S.w / 2, yb, { size: 28, color: C.red });
+      if (S.step === 2) rich(ctx, "en equilibrio térmico se cancelan exactamente:  M = 0", S.w / 2, yb, { size: 30, color: C.yellow, alpha: ease(S.st, 0, 1) });
+    },
+  };
+
+  // -----------------------------------------------------------------------
+  // Brújulas (momentos clásicos) en baño térmico: difusión rotacional 3D
+  // -----------------------------------------------------------------------
+  SC.brujulas = {
+    steps: 2,
+    setup(S) {
+      S.data.n = [];
+      for (let i = 0; i < 60; i++) {
+        let v = [gauss(), gauss(), gauss()];
+        const L = Math.hypot(...v);
+        S.data.n.push(v.map((c) => c / L));
+      }
+      S.data.x = 0;
+      S.data.avg = 0;
+    },
+    draw(S) {
+      const { ctx, w, h, dt } = S;
+      const target = [0, 2, 8][S.step];
+      S.data.x += (target - S.data.x) * clamp(dt * 1.5);
+      const x = S.data.x;
+      // integración (Euler–Maruyama sobre la esfera), D = 1
+      const sub = 6, hh = 0.004;
+      let sum = 0;
+      for (const n of S.data.n) {
+        for (let k = 0; k < sub; k++) {
+          const nz = n[2];
+          const d = [x * (0 - nz * n[0]), x * (0 - nz * n[1]), x * (1 - nz * nz)];
+          const g = [gauss(), gauss(), gauss()];
+          const gd = g[0] * n[0] + g[1] * n[1] + g[2] * n[2];
+          const s = Math.sqrt(2 * hh);
+          for (let c = 0; c < 3; c++) n[c] += d[c] * hh + s * (g[c] - gd * n[c]);
+          const L = Math.hypot(n[0], n[1], n[2]);
+          for (let c = 0; c < 3; c++) n[c] /= L;
+        }
+        sum += n[2];
+      }
+      S.data.avg += (sum / S.data.n.length - S.data.avg) * clamp(dt * 1.2);
+      // rejilla de flechas (proyección x–z, la profundidad y atenúa)
+      const cols = 10, rows = 6, gx = 64, gy = 88, ox = 60, oy = 120;
+      S.data.n.forEach((n, i) => {
+        const cx = ox + (i % cols) * gx, cy = oy + Math.floor(i / cols) * gy;
+        const L = 30;
+        const col = mixColor(C.blue, C.yellow, (n[2] + 1) / 2);
+        const depth = 0.45 + 0.55 * (1 - Math.abs(n[1]));
+        arrow(ctx, cx - L * n[0], cy + L * n[2], cx + L * n[0], cy - L * n[2], col, 3.5, depth, 12);
+      });
+      // B
+      const pb = clamp(x / 2);
+      arrow(ctx, 20, oy + 5 * gy - 40, 20, oy + 5 * gy - 40 - 380 * pb, C.blue, 5, 0.3 + 0.7 * pb, 18);
+      rich(ctx, "B", 20, oy - 50, { size: 30, color: C.blue, italic: true, alpha: pb });
+      // panel derecho: L(x)
+      const ax = new Axes({ x: 730, y: 120, w: 215, h: 300, xr: [0, 10], yr: [0, 1], xlabel: "x", ylabel: "⟨cos θ⟩", xticks: [0, 5, 10], yticks: [0.5, 1] });
+      ax.draw(ctx, ease(S.t, 0, 1));
+      ax.plot(ctx, F.L, { a: 0.001, b: 10, color: C.yellow, w: 3, p: ease(S.t, 0.5, 1.2) });
+      glowDot(ctx, ax.X(Math.min(10, x)), ax.Y(clamp(S.data.avg)), 8, C.red);
+      rich(ctx, `x = μB/k_BT = ${x.toFixed(2)}`, 845, 500, { size: 26, color: C.white });
+      rich(ctx, `⟨cos θ⟩_{sim} = ${S.data.avg.toFixed(2)}`, 845, 545, { size: 26, color: C.red });
+      rich(ctx, `L(x) = ${F.L(Math.max(1e-6, x)).toFixed(2)}`, 845, 590, { size: 26, color: C.yellow });
+      const lab = ["B = 0 : orientaciones al azar", "B encendido : orden parcial", "T baja : casi saturado"][S.step];
+      rich(ctx, lab, 350, 40, { size: 30, color: C.white });
+    },
+  };
+
+  // -----------------------------------------------------------------------
+  // Función de Langevin y sus asíntotas
+  // -----------------------------------------------------------------------
+  SC.langevin = {
+    steps: 3,
+    draw(S) {
+      const { ctx } = S;
+      const ax = new Axes({ x: 80, y: 60, w: 680, h: 420, xr: [0, 10], yr: [0, 1.15], xlabel: "x = μB/k_BT", ylabel: "L(x)", xticks: [2, 4, 6, 8, 10], yticks: [0.5, 1] });
+      ax.draw(ctx, ease(S.t, 0, 1));
+      ax.plot(ctx, F.L, { a: 0.0001, b: 10, color: C.yellow, w: 5, p: P(S, 1, 0, 1.6) });
+      const p2 = P(S, 2, 0, 1);
+      ax.plot(ctx, (x) => x / 3, { a: 0, b: 3.4, color: C.teal, w: 3, dash: [10, 8], p: p2 });
+      if (p2 > 0.7) rich(ctx, "x/3", ax.X(1.55), ax.Y(0.80), { size: 30, color: C.teal, italic: true, alpha: p2 });
+      const p3 = P(S, 3, 0, 1);
+      ax.plot(ctx, () => 1, { a: 0, b: 10, color: C.red, w: 3, dash: [10, 8], p: p3 });
+      if (p3 > 0.7) rich(ctx, "saturación: L → 1", ax.X(9.8), ax.Y(1.075), { size: 26, color: C.red, align: "right", alpha: p3 });
+    },
+  };
+
+  // -----------------------------------------------------------------------
+  // Ley de Curie: χ ∝ 1/T y 1/χ ∝ T
+  // -----------------------------------------------------------------------
+  SC.curie = {
+    steps: 2,
+    draw(S) {
+      const { ctx, t } = S;
+      const a1 = new Axes({ x: 60, y: 70, w: 330, h: 360, xr: [0, 10], yr: [0, 10], xlabel: "T", ylabel: "χ" });
+      const a2 = new Axes({ x: 510, y: 70, w: 330, h: 360, xr: [0, 10], yr: [0, 10], xlabel: "T", ylabel: "1/χ" });
+      a1.draw(ctx, ease(t, 0, 1));
+      a1.plot(ctx, (T) => 6 / T, { a: 0.6, b: 10, color: C.yellow, w: 5, p: ease(t, 0.6, 1.6) });
+      if (t > 2) rich(ctx, "χ = C/T", a1.X(6), a1.Y(4), { size: 32, color: C.yellow, italic: true, alpha: ease(t, 2, 0.6) });
+      const p1 = P(S, 1, 0, 1.4);
+      a2.draw(ctx, p1);
+      a2.plot(ctx, (T) => T, { a: 0, b: 9.6, color: C.teal, w: 5, p: p1 });
+      if (p1 > 0.8) rich(ctx, "pendiente 1/C", a2.X(7.5), a2.Y(4.2), { size: 28, color: C.teal, alpha: p1 });
+      if (p1 > 0.8) rich(ctx, "pasa por el origen", a2.X(4.5), a2.Y(0.8), { size: 22, color: C.grey, alpha: p1 });
+      const p2 = S.step >= 2 ? 1 : 0;
+      if (p2) {
+        const T = 1 + 8.6 * (0.5 - 0.5 * Math.cos(0.8 * S.st));
+        glowDot(ctx, a1.X(T), a1.Y(6 / T), 9, C.red);
+        glowDot(ctx, a2.X(T), a2.Y(T), 9, C.red);
+        line(ctx, a1.X(T), a1.Y(0), a1.X(T), a1.Y(6 / T), C.red, 2, 0.5, [5, 5]);
+        line(ctx, a2.X(T), a2.Y(0), a2.X(T), a2.Y(T), C.red, 2, 0.5, [5, 5]);
+      }
+    },
+  };
+
+  // -----------------------------------------------------------------------
+  // Stern–Gerlach: clásico (mancha continua) vs cuántico (dos manchas)
+  // -----------------------------------------------------------------------
+  SC.sterngerlach = {
+    steps: 1,
+    setup(S) { S.data.ps = []; S.data.hist = new Array(60).fill(0); S.data.acc = 0; S.data.lastStep = -1; },
+    draw(S) {
+      const { ctx, w, h, dt } = S;
+      const d = S.data;
+      if (d.lastStep !== S.step) { d.ps = []; d.hist.fill(0); d.lastStep = S.step; }
+      const cy = h / 2, ovenX = 70, m0 = 300, m1 = 640, scrX = w - 200;
+      // horno
+      ctx.fillStyle = "#3a2a22";
+      ctx.fillRect(ovenX - 50, cy - 45, 70, 90);
+      text(ctx, "horno Ag", ovenX - 15, cy + 75, { size: 22, color: C.gold });
+      // imán (polo N en cuña arriba, S plano abajo)
+      ctx.fillStyle = "#32394d";
+      ctx.beginPath();
+      ctx.moveTo(m0, cy - 170); ctx.lineTo(m1, cy - 170); ctx.lineTo(m1, cy - 55); ctx.lineTo((m0 + m1) / 2, cy - 25); ctx.lineTo(m0, cy - 55);
+      ctx.closePath(); ctx.fill();
+      ctx.fillRect(m0, cy + 55, m1 - m0, 115);
+      text(ctx, "N", (m0 + m1) / 2, cy - 120, { size: 34, color: C.red, bold: true });
+      text(ctx, "S", (m0 + m1) / 2, cy + 115, { size: 34, color: C.blue, bold: true });
+      // pantalla
+      ctx.fillStyle = "#20242e";
+      ctx.fillRect(scrX, cy - 220, 16, 440);
+      // emitir partículas
+      d.acc += dt * 45;
+      while (d.acc > 1) {
+        d.acc -= 1;
+        const mz = S.step === 0 ? 2 * Math.random() - 1 : Math.random() < 0.5 ? 1 : -1;
+        d.ps.push({ x: ovenX + 20, y0: cy + gauss() * 3, mz });
+      }
+      const v = 420;
+      const k = 160 / ((m1 - m0) * (m1 - m0) / 2 + (m1 - m0) * (scrX - m1)); // deflexión máx 160 px
+      d.ps = d.ps.filter((p) => {
+        p.x += v * dt;
+        const s = p.x - m0;
+        let y;
+        if (s <= 0) y = 0;
+        else if (p.x <= m1) y = (k * s * s) / 2;
+        else y = (k * (m1 - m0) ** 2) / 2 + k * (m1 - m0) * (p.x - m1);
+        const py = p.y0 - p.mz * y;
+        if (p.x >= scrX) {
+          const b = Math.round(((py - (cy - 220)) / 440) * 59);
+          if (b >= 0 && b < 60) d.hist[b]++;
+          return false;
+        }
+        glowDot(ctx, p.x, py, 3.5, C.blue, 0.9);
+        return true;
+      });
+      // histograma en la pantalla
+      const mx = Math.max(8, ...d.hist);
+      d.hist.forEach((c, i) => {
+        const y = cy - 220 + (i / 59) * 440;
+        ctx.fillStyle = hexA(C.yellow, 0.85);
+        ctx.fillRect(scrX + 20, y - 3.5, (c / mx) * 150, 7);
+      });
+      const lab = S.step === 0 ? "Predicción clásica: μ_z continuo → franja continua" : "Experimento (1922): dos manchas → μ_z cuantizado";
+      rich(ctx, lab, w / 2 - 60, 40, { size: 30, color: S.step === 0 ? C.grey : C.yellow });
+    },
+  };
+
+  // -----------------------------------------------------------------------
+  // Niveles Zeeman (J = 3/2) y poblaciones de Boltzmann
+  // -----------------------------------------------------------------------
+  SC.zeeman = {
+    steps: 2,
+    setup(S) { S.data.x = 0; },
+    draw(S) {
+      const { ctx, dt } = S;
+      const J = 1.5, ms = [1.5, 0.5, -0.5, -1.5];
+      const Bfrac = S.step === 0 ? 0 : S.step === 1 ? ease(S.st, 0, 2.5) : 1;
+      const ax = new Axes({ x: 80, y: 60, w: 460, h: 440, xr: [0, 1], yr: [-1.6, 1.6], xlabel: "B", ylabel: "E" });
+      ax.draw(ctx, ease(S.t, 0, 1));
+      const cols = [C.red, C.gold, C.teal, C.blue];
+      ms.forEach((m, i) => {
+        ax.plot(ctx, (b) => m * b, { a: 0, b: Bfrac + 1e-4, color: cols[i], w: 4, p: 1 });
+        rich(ctx, `m_J = ${m > 0 ? "+" : "−"}${Math.abs(m) * 2}/2`, ax.X(Bfrac) + 16, ax.Y(m * Bfrac), { size: 22, color: cols[i], align: "left", alpha: Bfrac > 0.3 ? 1 : 0 });
+      });
+      line(ctx, ax.X(Bfrac), ax.Y(-1.6), ax.X(Bfrac), ax.Y(1.6), C.grey, 2, 0.5, [6, 6]);
+      rich(ctx, "ΔE = g_J μ_B B", ax.X(0.45), ax.Y(-1.45), { size: 26, color: C.white, alpha: Bfrac });
+      // y = g μB B / kT
+      const yTarget = S.step === 2 ? 3.0 * 1 : 1.0 * Bfrac;
+      S.data.x += (yTarget - S.data.x) * clamp(dt * 2);
+      const y = S.data.x;
+      const ws = ms.map((m) => Math.exp(-m * y));
+      const Z = ws.reduce((a, b) => a + b, 0);
+      const bx = 800;
+      rich(ctx, "poblaciones (Boltzmann)", bx + 100, 40, { size: 26, color: C.white });
+      ms.forEach((m, i) => {
+        const yy = 130 + i * 95;
+        const p = ws[i] / Z;
+        ctx.fillStyle = hexA(cols[i], 0.8);
+        ctx.fillRect(bx, yy - 25, 190 * p, 50);
+        rich(ctx, `${(100 * p).toFixed(0)}%`, bx + 190 * p + 12, yy, { size: 24, color: cols[i], align: "left" });
+        rich(ctx, `${m > 0 ? "+" : "−"}${Math.abs(m) * 2}/2`, bx - 14, yy, { size: 22, color: cols[i], align: "right" });
+      });
+      const mean = -ms.reduce((a, m, i) => a + m * ws[i], 0) / Z;
+      rich(ctx, `⟨μ_z⟩ / g_J μ_B = ${mean.toFixed(2)}`, bx + 80, 530, { size: 26, color: C.yellow });
+      rich(ctx, `(máximo ${J})${S.step === 2 ? " · T más baja" : ""}`, bx + 80, 572, { size: 22, color: C.grey });
+    },
+  };
+
+  // -----------------------------------------------------------------------
+  // Familia de Brillouin: J = 1/2 → ∞ (morfismo continuo)
+  // -----------------------------------------------------------------------
+  SC.brillouin = {
+    steps: 2,
+    draw(S) {
+      const { ctx } = S;
+      const ax = new Axes({ x: 80, y: 60, w: 700, h: 430, xr: [0, 8], yr: [0, 1.1], xlabel: "x = g_J J μ_B B / k_BT", ylabel: "B_J(x)", xticks: [2, 4, 6, 8], yticks: [0.5, 1] });
+      ax.draw(ctx, ease(S.t, 0, 1));
+      const fam = [[0.5, C.red], [1, C.gold], [1.5, C.yellow], [2.5, C.green], [3.5, C.teal], [7.5, C.blue]];
+      let J = 0.5;
+      if (S.step >= 1) {
+        const tt = S.step > 1 ? 99 : S.st;
+        J = 0.5 * Math.exp(0.9 * tt);
+      }
+      // estelas
+      if (S.step >= 1) for (const [j, c] of fam) if (J >= j) {
+        ax.plot(ctx, (x) => F.B(j, x), { a: 1e-4, b: 8, color: c, w: 2.5, alpha: 0.6 });
+      }
+      if (S.step === 0) ax.plot(ctx, (x) => Math.tanh(x), { a: 0, b: 8, color: C.red, w: 5, p: ease(S.st, 0.3, 1.5) });
+      else if (J < 400) ax.plot(ctx, (x) => F.B(J, x), { a: 1e-4, b: 8, color: C.white, w: 5 });
+      const lab = S.step === 0 ? "J = 1/2 :  B_{1/2}(x) = tanh x" : J < 400 ? `J = ${J < 10 ? J.toFixed(2) : J.toFixed(0)}` : "J → ∞";
+      rich(ctx, lab, ax.X(4.8), ax.Y(0.35), { size: 34, color: S.step === 0 ? C.red : C.white, italic: true });
+      const p2 = P(S, 2, 0, 1.2);
+      ax.plot(ctx, F.L, { a: 1e-4, b: 8, color: C.white, w: 3, dash: [10, 8], p: p2 });
+      if (p2 > 0.8) rich(ctx, "Langevin (clásico)", ax.X(4.8), ax.Y(0.2), { size: 28, color: C.white, alpha: p2 });
+    },
+  };
+
+  // -----------------------------------------------------------------------
+  // Henry (1952): μ por ion vs B/T para Cr³⁺, Fe³⁺, Gd³⁺ (g = 2)
+  // -----------------------------------------------------------------------
+  SC.henry = {
+    steps: 4,
+    draw(S) {
+      const { ctx } = S;
+      const ax = new Axes({ x: 90, y: 60, w: 640, h: 440, xr: [0, 4], yr: [0, 8.4], xlabel: "B/T (T/K)", ylabel: "μ / μ_B", xticks: [1, 2, 3, 4], yticks: [1, 3, 5, 7] });
+      ax.draw(ctx, ease(S.t, 0, 1));
+      const ions = [[1.5, C.blue, "Cr^{3+}  (J = 3/2)"], [2.5, C.green, "Fe^{3+}  (J = 5/2)"], [3.5, C.yellow, "Gd^{3+}  (J = 7/2)"]];
+      ions.forEach(([J, c, n], i) => {
+        const p = P(S, i + 1, 0, 1.4);
+        const f = (bt) => 2 * J * F.B(J, (2 * J * F.muB_k * bt));
+        ax.plot(ctx, f, { a: 1e-4, b: 4, color: c, w: 5, p });
+        ax.plot(ctx, () => 2 * J, { a: 0, b: 4, color: c, w: 1.5, dash: [5, 7], p, alpha: 0.6 });
+        if (p > 0.8) rich(ctx, n, ax.X(3.95), ax.Y(2 * J) + 22, { size: 24, color: c, align: "right", alpha: p });
+      });
+      const p4 = P(S, 4, 0, 1.4);
+      if (p4 > 0) {
+        const mu = 2 * Math.sqrt(3.5 * 4.5); // 7.94
+        ax.plot(ctx, (bt) => mu * F.L(mu * F.muB_k * bt), { a: 1e-4, b: 4, color: C.red, w: 3, dash: [10, 8], p: p4 });
+        if (p4 > 0.8) rich(ctx, "clásico con μ = 7.94 μ_B", ax.X(1.2), ax.Y(8.2), { size: 24, color: C.red, alpha: p4 });
+      }
+    },
+  };
+
+  // -----------------------------------------------------------------------
+  // Capas: 4f apantallada vs 3d expuesta (densidades radiales esquemáticas)
+  // -----------------------------------------------------------------------
+  SC.capas = {
+    steps: 0,
+    draw(S) {
+      const { ctx, t } = S;
+      const f = (r, n, a) => Math.pow(r, n) * Math.exp(-r / a);
+      const norm = (n, a) => f(n * a, n, a);
+      const panels = [
+        { y: 30, title: "Tierras raras (4f)", curves: [[(r) => f(r, 4, 0.08) / norm(4, 0.08), C.yellow, "4f"], [(r) => 0.8 * f(r, 6, 0.13) / norm(6, 0.13), C.grey, "5s 5p"]] },
+        { y: 300, title: "Grupo del hierro (3d)", curves: [[(r) => f(r, 4, 0.16) / norm(4, 0.16), C.yellow, "3d"], [(r) => 0.55 * f(r, 3, 0.1) / norm(3, 0.1), C.grey, "3s 3p"]] },
+      ];
+      panels.forEach((pn, k) => {
+        const ax = new Axes({ x: 50, y: pn.y + 40, w: 450, h: 170, xr: [0, 2], yr: [0, 1.15], xlabel: "r", ylabel: "" });
+        ax.draw(ctx, ease(t, 0.3 * k, 1));
+        rich(ctx, pn.title, 290, pn.y + 15, { size: 28, color: C.white });
+        pn.curves.forEach(([fn, c, lab], i) => {
+          const p = ease(t, 0.8 + 0.4 * i + 0.6 * k, 1.2);
+          ax.plot(ctx, fn, { a: 0, b: 2, color: c, w: 4, p });
+          // etiqueta en el máximo
+          let best = 0, rb = 0;
+          for (let r = 0.01; r < 2; r += 0.01) { const v = fn(r); if (v > best) { best = v; rb = r; } }
+          if (p > 0.9) rich(ctx, lab, ax.X(rb), ax.Y(best) - 18, { size: 22, color: c });
+        });
+        // ligandos / campo cristalino
+        const pl = ease(t, 2.5 + 0.3 * k, 1);
+        glowDot(ctx, ax.X(1.75), ax.Y(0.3), 12, C.red, pl);
+        rich(ctx, "ligando", ax.X(1.75), ax.Y(0.3) - 30, { size: 20, color: C.red, alpha: pl });
+      });
+    },
+  };
+
+  // -----------------------------------------------------------------------
+  // Ejemplo resuelto Gd³⁺
+  // -----------------------------------------------------------------------
+  SC.ejemploGd = {
+    steps: 2,
+    draw(S) {
+      const { ctx } = S;
+      const ax = new Axes({ x: 70, y: 50, w: 560, h: 380, xr: [0, 8], yr: [0, 1.1], xlabel: "x", ylabel: "B_{7/2}(x)", xticks: [2, 4, 6, 8], yticks: [0.5, 1] });
+      ax.draw(ctx, ease(S.t, 0, 1));
+      ax.plot(ctx, (x) => F.B(3.5, x), { a: 1e-4, b: 8, color: C.yellow, w: 4, p: ease(S.t, 0.4, 1.4) });
+      const p1 = P(S, 1, 0, 0.8);
+      if (p1 > 0) {
+        glowDot(ctx, ax.X(0.0157), ax.Y(0.0067), 9, C.teal, p1);
+        rich(ctx, "300 K, 1 T: 0.7 %", ax.X(0.3), ax.Y(0.08), { size: 22, color: C.teal, align: "left", alpha: p1 });
+      }
+      const p2 = P(S, 2, 0, 0.8);
+      if (p2 > 0) {
+        glowDot(ctx, ax.X(4.70), ax.Y(0.899), 9, C.red, p2);
+        line(ctx, ax.X(4.70), ax.Y(0), ax.X(4.70), ax.Y(0.899), C.red, 2, p2 * 0.6, [5, 5]);
+        rich(ctx, "2 K, 2 T: 90 %", ax.X(4.8), ax.Y(0.78), { size: 22, color: C.red, align: "left", alpha: p2 });
+      }
+    },
+  };
+
+  // -----------------------------------------------------------------------
+  // El enigma de los metales: Curie (esperado) vs Pauli (medido)
+  // -----------------------------------------------------------------------
+  SC.enigma = {
+    steps: 1,
+    draw(S) {
+      const { ctx } = S;
+      const ax = new Axes({ x: 90, y: 60, w: 640, h: 380, xr: [0, 600], yr: [0, 25], xlabel: "T (K)", ylabel: "χ  (10^{-4})", xticks: [100, 300, 500], yticks: [5, 10, 20] });
+      ax.draw(ctx, ease(S.t, 0, 1));
+      ax.plot(ctx, (T) => 6.9 * 300 / T, { a: 60, b: 600, color: C.red, w: 4, dash: [12, 8], p: ease(S.t, 0.6, 1.6) });
+      if (S.t > 2) rich(ctx, "Curie para electrones libres de Na", ax.X(330), ax.Y(14), { size: 24, color: C.red, alpha: ease(S.t, 2, 0.6), align: "left" });
+      const p1 = P(S, 1, 0, 1.2);
+      ax.plot(ctx, () => 0.083, { a: 0, b: 600, color: C.yellow, w: 6, p: p1 });
+      if (p1 > 0.8) {
+        rich(ctx, "medido: ~10^{-5}, casi independiente de T", ax.X(300), ax.Y(2.4), { size: 24, color: C.yellow, alpha: p1, align: "left" });
+        glowDot(ctx, ax.X(300), ax.Y(6.9), 8, C.red, p1);
+        rich(ctx, "×1/80 a 300 K", ax.X(300) + 14, ax.Y(6.9) - 26, { size: 22, color: C.white, align: "left", alpha: p1 });
+      }
+    },
+  };
+
+  // -----------------------------------------------------------------------
+  // Paramagnetismo de Pauli: densidades de estados por espín
+  // -----------------------------------------------------------------------
+  SC.pauli = {
+    steps: 3,
+    draw(S) {
+      const { ctx, w } = S;
+      const cx = w / 2, yb = 520, Hs = 430; // E=0 en yb; E_F en yb − 0.75 Hs
+      const EF = 0.75;
+      const Y = (E) => yb - E * Hs;
+      const A = 300; // anchura de g(E) en E = 1
+      const shift = 0.11 * (S.step >= 1 ? (S.step > 1 ? 1 : ease(S.st, 0, 1.5)) : 0);
+      const flow = S.step >= 2 ? (S.step > 2 ? 1 : ease(S.st, 0.2, 1.8)) : 0;
+      // nivel de llenado de cada lado
+      const fillL = EF - shift + flow * shift; // lado μ ∥ B (baja energía)
+      const fillR = EF + shift - flow * shift; // lado μ antiparalelo
+      const sides = [
+        { s: -1, off: -shift, fill: fillL, col: C.blue, lab: "μ ∥ B" },
+        { s: 1, off: +shift, fill: fillR, col: C.yellow, lab: "μ antiparalelo a B" },
+      ];
+      for (const sd of sides) {
+        const g = (E) => (E > sd.off ? A * Math.sqrt(E - sd.off) : 0);
+        // relleno
+        ctx.save();
+        ctx.fillStyle = hexA(sd.col, 0.45);
+        ctx.beginPath();
+        ctx.moveTo(cx, Y(sd.off));
+        for (let E = sd.off; E <= sd.fill; E += 0.004) ctx.lineTo(cx + sd.s * g(E), Y(E));
+        ctx.lineTo(cx, Y(sd.fill));
+        ctx.closePath();
+        ctx.fill();
+        // curva
+        ctx.strokeStyle = sd.col;
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(cx, Y(sd.off));
+        for (let E = sd.off; E <= 1.05; E += 0.004) ctx.lineTo(cx + sd.s * g(E), Y(E));
+        ctx.stroke();
+        ctx.restore();
+        rich(ctx, sd.lab, cx + sd.s * 270, 40, { size: 26, color: sd.col });
+        rich(ctx, "½ D(E)", cx + sd.s * 330, Y(0.25), { size: 24, color: sd.col });
+      }
+      // franja transferida (resaltada durante el flujo)
+      if (S.step >= 2) {
+        const gR = (E) => A * Math.sqrt(Math.max(0, E - shift));
+        const gL = (E) => A * Math.sqrt(Math.max(0, E + shift));
+        ctx.save();
+        ctx.fillStyle = hexA(C.red, 0.8 * (1 - 0.6 * flow));
+        ctx.beginPath();
+        ctx.moveTo(cx, Y(EF));
+        for (let E = EF; E <= EF + shift * (1 - flow) + 1e-6; E += 0.002) ctx.lineTo(cx + gR(E), Y(E));
+        ctx.lineTo(cx, Y(EF + shift * (1 - flow)));
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = hexA(C.red, 0.8 * flow);
+        ctx.beginPath();
+        ctx.moveTo(cx, Y(EF - shift));
+        for (let E = EF - shift; E <= EF - shift + flow * shift; E += 0.002) ctx.lineTo(cx - gL(E), Y(E));
+        ctx.lineTo(cx, Y(EF - shift + flow * shift));
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+        if (flow > 0.1 && flow < 0.98) {
+          ctx.save();
+          ctx.strokeStyle = C.red; ctx.lineWidth = 4; ctx.setLineDash([8, 6]);
+          ctx.beginPath();
+          ctx.moveTo(cx + 180, Y(EF + 0.06));
+          ctx.quadraticCurveTo(cx, Y(EF + 0.32), cx - 180, Y(EF - 0.03));
+          ctx.stroke();
+          ctx.restore();
+          arrow(ctx, cx - 160, Y(EF + 0.0), cx - 185, Y(EF - 0.04), C.red, 4, 1, 16);
+        }
+      }
+      // eje y nivel de Fermi
+      line(ctx, cx, yb + 10, cx, 70, C.grey, 2.5);
+      rich(ctx, "E", cx + 18, 80, { size: 30, color: C.white, italic: true, align: "left" });
+      line(ctx, cx - 420, Y(EF), cx + 420, Y(EF), C.white, 2, 0.8, [10, 8]);
+      rich(ctx, "E_F", cx + 430, Y(EF), { size: 28, color: C.white, italic: true, align: "left" });
+      if (shift > 0.02) {
+        arrow(ctx, cx - 380, Y(0), cx - 380, Y(-shift) + 2, C.blue, 3, 1, 10);
+        rich(ctx, "−μ_B B", cx - 395, Y(-shift / 2), { size: 22, color: C.blue, align: "right" });
+        arrow(ctx, cx + 380, Y(0), cx + 380, Y(shift) - 2, C.yellow, 3, 1, 10);
+        rich(ctx, "+μ_B B", cx + 395, Y(shift / 2), { size: 22, color: C.yellow, align: "left" });
+      }
+      if (S.step >= 3) rich(ctx, "solo los electrones a ~μ_B B de E_F pueden voltearse", cx, yb + 105, { size: 28, color: C.red, alpha: ease(S.st, 0, 1) });
+      if (S.step >= 1) rich(ctx, "(desplazamiento exagerado: μ_B B ≈ 6×10^{-5} eV a 1 T)", cx, yb + 145, { size: 20, color: C.grey });
+    },
+  };
+
+  // -----------------------------------------------------------------------
+  // Diamagnetismo de Landau: el continuo se condensa en niveles de Landau
+  // -----------------------------------------------------------------------
+  SC.landau = {
+    steps: 2,
+    setup(S) { S.data.ph = 0; },
+    draw(S) {
+      const { ctx, dt } = S;
+      const s = S.step === 0 ? 0 : S.step === 1 ? ease(S.st, 0, 2) : 1;
+      const wc = S.step === 2 ? 0.1 + 0.12 * (0.5 - 0.5 * Math.cos(0.7 * S.st)) : 0.1; // ħω_c (unid. de E_F)
+      const x0 = 120, yb = 560, Hs = 470, D2 = 230; // DOS 2D constante
+      const Y = (E) => yb - E * Hs;
+      const EF = 0.62;
+      line(ctx, x0, yb + 10, x0, 60, C.grey, 2.5);
+      rich(ctx, "E", x0 - 25, 70, { size: 30, color: C.white, italic: true });
+      line(ctx, x0, yb, x0 + 420, yb, C.grey, 2.5);
+      rich(ctx, "D(E)", x0 + 440, yb, { size: 26, color: C.white, italic: true, align: "left" });
+      // bandas de anchura ħω_c que se comprimen a sus centros (n + ½)ħω_c
+      for (let n = 0; (n + 0.5) * wc < 1.05; n++) {
+        const Ec = (n + 0.5) * wc;
+        const half = (wc / 2) * (1 - 0.93 * s);
+        const height = D2 * (wc / (2 * half));
+        const occ = Ec < EF;
+        ctx.fillStyle = hexA(occ ? C.teal : C.grey, occ ? 0.7 : 0.35);
+        const hh = Math.min(height, 400);
+        ctx.fillRect(x0, Y(Ec + half), hh, Math.max(1.5, (2 * half) * Hs));
+        if (s > 0.8 && n < 4) rich(ctx, `n = ${n}`, x0 + hh + 14, Y(Ec), { size: 20, color: C.grey, align: "left" });
+      }
+      line(ctx, x0 - 20, Y(EF), x0 + 430, Y(EF), C.white, 2, 0.8, [10, 8]);
+      rich(ctx, "E_F", x0 - 30, Y(EF), { size: 26, color: C.white, italic: true, align: "right" });
+      // órbitas ciclotrónicas cuantizadas a la derecha
+      S.data.ph += dt * 2.2 * (0.3 + s);
+      const ox = 760, oy = 300;
+      for (let n = 0; n < 4; n++) {
+        const r = 45 * Math.sqrt(2 * n + 1) * Math.sqrt(0.1 / wc);
+        circle(ctx, ox, oy, r, { stroke: hexA(C.teal, 0.25 + 0.6 * s), w: 2 });
+        const a = S.data.ph * (1 + 0 * n) + n * 1.3;
+        glowDot(ctx, ox + r * Math.cos(a), oy - r * Math.sin(a), 6, C.blue, s);
+      }
+      rich(ctx, s > 0.5 ? "B ⊙  órbitas cuantizadas" : "B = 0", ox, 520, { size: 26, color: C.white });
+      if (S.step >= 1) rich(ctx, "E_n = (n + ½) ħω_c ,   ω_c = eB/m^*", 560, 40, { size: 30, color: C.yellow, italic: true, alpha: s });
+    },
+  };
+
+  // -----------------------------------------------------------------------
+  // Panorama: χ(T) de los cuatro mecanismos (esquemático)
+  // -----------------------------------------------------------------------
+  SC.panorama = {
+    steps: 4,
+    draw(S) {
+      const { ctx } = S;
+      const ax = new Axes({ x: 90, y: 40, w: 720, h: 460, xr: [0, 10], yr: [-4, 8], xlabel: "T", ylabel: "χ" });
+      ax.draw(ctx, ease(S.t, 0, 1));
+      const items = [
+        [(T) => 7 / T, C.yellow, "Curie (Langevin–Brillouin) ∝ 1/T", 1.0, 7.4],
+        [() => 1.5, C.green, "Pauli: ≈ constante, > 0", 6.3, 1.95],
+        [() => -0.5, C.teal, "Landau: −χ_P/3", 6.3, -0.95],
+        [() => -2.4, C.blue, "Langevin (núcleos): constante, < 0", 6.3, -2.85],
+      ];
+      items.forEach(([f, c, lab, lx, ly], i) => {
+        const p = P(S, i + 1, 0, 1.2);
+        ax.plot(ctx, f, { a: 0.9, b: 10, color: c, w: 5, p });
+        if (p > 0.7) rich(ctx, lab, ax.X(lx), ax.Y(ly), { size: 24, color: c, alpha: p, align: i === 0 ? "left" : "center" });
+      });
+      rich(ctx, "(esquemático, escalas no reales)", ax.X(5), ax.Y(-3.8), { size: 20, color: C.grey });
+    },
+  };
+
+  // -----------------------------------------------------------------------
+  // Respaldo: desmagnetización adiabática (S/Nk vs T a dos campos)
+  // -----------------------------------------------------------------------
+  SC.desmag = {
+    steps: 2,
+    draw(S) {
+      const { ctx } = S;
+      const J = 3.5, g = 2;
+      const Sx = (B, T) => {
+        const y = (g * F.muB_k * B) / T;
+        const x = J * y;
+        const lnZ = y < 1e-6 ? Math.log(2 * J + 1) : Math.log(Math.sinh(((2 * J + 1) * y) / 2) / Math.sinh(y / 2));
+        return lnZ - x * F.B(J, x);
+      };
+      const Smax = Math.log(8);
+      const ax = new Axes({ x: 90, y: 50, w: 640, h: 400, xr: [0, 10], yr: [0, 2.3], xlabel: "T (K)", ylabel: "S / Nk_B", xticks: [2, 4, 6, 8, 10], yticks: [{ v: Smax, l: "ln 8" }] });
+      ax.draw(ctx, ease(S.t, 0, 1));
+      ax.plot(ctx, (T) => Sx(0.5, T), { a: 0.02, b: 10, color: C.blue, w: 4, p: ease(S.t, 0.4, 1.4) });
+      ax.plot(ctx, (T) => Sx(5, T), { a: 0.05, b: 10, color: C.yellow, w: 4, p: ease(S.t, 0.8, 1.4) });
+      if (S.t > 2) {
+        rich(ctx, "B = 0.5 T", ax.X(1.1), ax.Y(2.15), { size: 22, color: C.blue });
+        rich(ctx, "B = 5 T", ax.X(8.6), ax.Y(1.25), { size: 22, color: C.yellow });
+      }
+      const Ti = 6, Si = Sx(0.5, Ti), Sf = Sx(5, Ti);
+      const p1 = P(S, 1, 0, 1);
+      if (p1 > 0) {
+        arrow(ctx, ax.X(Ti), ax.Y(Si), ax.X(Ti), ax.Y(lerp(Si, Sf, p1)), C.red, 5, 1, 16);
+        rich(ctx, "1. magnetizar a T constante (calor → baño)", ax.X(Ti) + 14, ax.Y((Si + Sf) / 2), { size: 20, color: C.red, align: "left", alpha: p1 });
+      }
+      const p2 = P(S, 2, 0, 1.4);
+      if (p2 > 0) {
+        const Tf = Ti * 0.5 / 5; // S depende solo de B/T
+        arrow(ctx, ax.X(Ti), ax.Y(Sf), ax.X(lerp(Ti, Tf, p2)), ax.Y(Sf), C.green, 5, 1, 16);
+        if (p2 > 0.9) rich(ctx, "2. desmagnetizar aislado: T_f = T_i B_f/B_i", ax.X(4), ax.Y(Sf) + 30, { size: 20, color: C.green, alpha: p2 });
+      }
+    },
+  };
+})();
+</script>
+</head>
+<body>
+<div id="escenario">
+
+<!-- ===================================================== 1. PORTADA -->
+<section class="slide portada">
+  <canvas class="scene fullbg" data-scene="portada" data-w="1920" data-h="1080"></canvas>
+  <div class="over">
+    <div class="titulo">
+      <div class="tag">ESTADO SÓLIDO · TEMA 7</div>
+      <h1>Diamagnetismo <span>y</span><br>paramagnetismo</h1>
+      <div class="sub">Cómo responde al campo magnético la materia que no está ordenada</div>
+    </div>
+    <div class="autores">Juan Sánchez &nbsp;·&nbsp; Joan Tovar <span class="c-grey">&nbsp;— Grupo 7</span></div>
+  </div>
+  <div class="inst over">
+    Universidad Distrital Francisco José de Caldas · Proyecto Curricular de Física<br>
+    Docente: Jorge Andrés Cardona Vásquez · 3 de diciembre de 2026
+  </div>
+</section>
+
+<!-- ===================================================== 2. RANA -->
+<section class="slide">
+  <div style="width: 880px">
+    <div class="tag">MOTIVACIÓN</div>
+    <h2>¿Puede levitar una rana?</h2>
+    <p>Nimega, 1997: A. Geim y M. Berry hacen flotar una rana viva dentro de un solenoide de <span class="c-blue">16 T</span>.</p>
+    <p class="small">(Premio Ig Nobel de Física, 2000)</p>
+    <div data-step="1" class="stack">
+      <p>Una rana es casi toda agua, y el agua tiene</p>
+      <p class="eq">\(\chi_{\text{agua}} \approx -9\times10^{-6}\)</p>
+      <p>Es repelida por el campo: el imán la empuja <span class="c-teal">hacia arriba</span>.</p>
+    </div>
+    <div data-step="2" class="card y" style="margin-top: 30px">
+      <p>Toda la materia responde a un campo magnético.</p>
+      <p>Pregunta de hoy: <span class="c-yellow">¿por qué unos materiales son repelidos (\(\chi&lt;0\)) y otros atraídos (\(\chi&gt;0\))?</span></p>
+    </div>
+  </div>
+  <canvas class="scene" data-scene="rana" data-w="800" data-h="960" style="position:absolute; right:90px; top:60px"></canvas>
+</section>
+
+<!-- ===================================================== 3. HOJA DE RUTA -->
+<section class="slide">
+  <div class="tag">HOJA DE RUTA</div>
+  <h2>Cuatro preguntas, un mismo hamiltoniano</h2>
+  <ul class="ruta" style="margin-top: 50px">
+    <li data-step="1"><b>I.</b> ¿Por qué <span class="c-blue">toda</span> la materia es diamagnética? <span class="small">— 7.1 Langevin</span></li>
+    <li data-step="2"><b>II.</b> ¿Qué pasa si los átomos ya tienen momento magnético? <span class="small">— 7.2 ley de Curie</span></li>
+    <li data-step="3"><b>III.</b> ¿Qué cambia cuando los momentos están cuantizados? <span class="small">— 7.3 función de Brillouin</span></li>
+    <li data-step="4"><b>IV.</b> ¿Y los electrones libres de un metal? <span class="small">— 7.4 Pauli y Landau</span></li>
+  </ul>
+</section>
+
+<!-- ===================================================== 4. LENGUAJE -->
+<section class="slide">
+  <div class="tag">VOCABULARIO</div>
+  <h2>Magnetización y susceptibilidad</h2>
+  <div class="cols a">
+    <div class="stack">
+      <p class="eq">\(\displaystyle \mathbf M = \frac{1}{V}\sum_i \mathbf m_i ,\qquad \mathbf M = \chi\,\mathbf H\)</p>
+      <p class="eq small">\(\mathbf B = \mu_0(\mathbf H + \mathbf M) = \mu_0(1+\chi)\mathbf H\)</p>
+      <table class="datos" data-step="2">
+        <tr><th>material</th><th>\(\chi\) (SI, volumétrica)</th></tr>
+        <tr><td>Bismuto</td><td class="c-blue">\(-1.7\times10^{-4}\)</td></tr>
+        <tr><td>Grafito pirolítico \((\perp)\)</td><td class="c-blue">\(-4\times10^{-4}\)</td></tr>
+        <tr><td>Cobre</td><td class="c-blue">\(-1.0\times10^{-5}\)</td></tr>
+        <tr><td>Agua</td><td class="c-blue">\(-9.0\times10^{-6}\)</td></tr>
+        <tr><td>Aluminio</td><td class="c-yellow">\(+2.2\times10^{-5}\)</td></tr>
+        <tr><td>Oxígeno líquido</td><td class="c-yellow">\(+3.5\times10^{-3}\)</td></tr>
+      </table>
+      <div data-step="4" class="card b">
+        <p class="eq small">\(\displaystyle U = -\frac{\chi V}{2\mu_0}B^2 \;\Rightarrow\; \mathbf F = \frac{\chi V}{2\mu_0}\nabla\!\left(B^2\right)\)</p>
+        <p class="small">\(\chi&lt;0\): huye del campo intenso. \(\chi&gt;0\): es atraído.</p>
+      </div>
+    </div>
+    <div>
+      <canvas class="scene" data-scene="clasificacion" data-w="820" data-h="480"></canvas>
+      <canvas class="scene" data-scene="fuerza" data-w="820" data-h="330"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== 5. HAMILTONIANO -->
+<section class="slide">
+  <div class="tag">EL HILO CONDUCTOR</div>
+  <h2>Un electrón en un campo: el hamiltoniano completo</h2>
+  <p class="eq">\(\displaystyle \hat H = \sum_i \frac{\left(\hat{\mathbf p}_i + e\mathbf A(\mathbf r_i)\right)^2}{2m_e} + V(\{\mathbf r_i\}) + g_0\muB\,\mathbf B\cdot\hat{\mathbf S}, \qquad \mathbf A = \tfrac12\,\mathbf B\times\mathbf r,\quad \mathbf B = B\hat z\)</p>
+  <p data-step="1" class="small">Expandiendo el cuadrado (\(\hat{\mathbf L},\hat{\mathbf S}\) en unidades de \(\hbar\), \(g_0\simeq 2.0023\)):</p>
+  <div data-step="1" data-hl="para:2;dia:3" class="eq big center" style="margin: 30px 0">
+    \(\displaystyle \hat H = \hat H_0 \;+\; \htmlClass{term-para}{\muB\,(\hat{\mathbf L} + g_0\hat{\mathbf S})\cdot\mathbf B} \;+\; \htmlClass{term-dia}{\frac{e^2B^2}{8m_e}\sum_i\left(x_i^2+y_i^2\right)}\)
+  </div>
+  <div class="cols">
+    <div data-step="2" class="card y">
+      <h3>Término lineal en \(B\)</h3>
+      <p>Orienta momentos <b>permanentes</b>: baja la energía si \(\boldsymbol\mu \parallel \mathbf B\).</p>
+      <p class="c-yellow">\(\Rightarrow \chi&gt;0\): Curie, Brillouin, Pauli</p>
+    </div>
+    <div data-step="3" class="card b">
+      <h3 class="c-blue">Término cuadrático en \(B\)</h3>
+      <p>Siempre <b>positivo</b>: el campo sube la energía de todo átomo.</p>
+      <p class="c-blue">\(\Rightarrow \chi&lt;0\): Langevin, Landau</p>
+    </div>
+  </div>
+  <p data-step="4" class="center" style="margin-top: 34px">Receta: \(\;Z \to F = -\kB T\ln Z \to M = -\dfrac{1}{V}\dfrac{\partial F}{\partial B} \to \chi = \mu_0\dfrac{\partial M}{\partial B}\)</p>
+</section>
+
+<!-- ===================================================== 6. ÓRBITA -->
+<section class="slide">
+  <div class="tag">7.1 · DIAMAGNETISMO</div>
+  <h2>Un electrón en órbita es una espira de corriente</h2>
+  <div class="cols b">
+    <canvas class="scene" data-scene="orbita" data-w="900" data-h="700"></canvas>
+    <div class="stack" style="padding-top: 40px">
+      <p data-step="1">Corriente (carga \(-e\), frecuencia \(\omega/2\pi\)):</p>
+      <p data-step="1" class="eq">\(\displaystyle I = -\frac{e\,\omega}{2\pi}\)</p>
+      <p data-step="2" class="eq">\(\displaystyle m = I\,\pi r^2 = -\frac{e}{2m_e}\,L\)</p>
+      <p data-step="2" class="small">Magnetón de Bohr: \(\muB = \dfrac{e\hbar}{2m_e} = 9.27\times10^{-24}\ \mathrm{J/T}\)</p>
+      <div data-step="2" class="card r">
+        <p>Átomo de capas llenas (He, Ne, Cu⁺…): los momentos se cancelan, \(\sum \mathbf m = 0\).</p>
+        <p class="c-red">¿Entonces no responde al campo?</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== 7. LENZ -->
+<section class="slide">
+  <div class="tag">7.1 · DIAMAGNETISMO</div>
+  <h2>Encender el campo: ley de Lenz a escala atómica</h2>
+  <div class="cols b">
+    <canvas class="scene" data-scene="lenz" data-w="940" data-h="640"></canvas>
+    <div class="stack">
+      <p data-step="1">Faraday: \(B\) creciente induce \(E\) tangencial</p>
+      <p data-step="1" class="eq small">\(\displaystyle \oint \mathbf E\cdot d\boldsymbol\ell = -\frac{d\Phi}{dt} \;\Rightarrow\; E = \frac{r}{2}\frac{dB}{dt}\)</p>
+      <p data-step="2">Torque sobre el electrón \(\tau = e E r\):</p>
+      <p data-step="2" class="eq small">\(\displaystyle \Delta L = \int e E r\,dt = \frac{e r^2}{2}\,B\)</p>
+      <p data-step="2" class="eq">\(\displaystyle \Delta m = -\frac{e}{2m_e}\Delta L = -\frac{e^2 r^2}{4 m_e}\,B\)</p>
+      <div data-step="3" class="card r"><p>El signo no depende del sentido de giro: <span class="c-red">siempre \(\Delta \mathbf m \parallel -\mathbf B\)</span>.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== 8. LARMOR -->
+<section class="slide">
+  <div class="tag">7.1 · DIAMAGNETISMO</div>
+  <h2>Precesión de Larmor</h2>
+  <div class="cols">
+    <div class="stack">
+      <p>El torque \(\boldsymbol\tau = \mathbf m\times\mathbf B\) hace precesar a \(\mathbf L\) alrededor de \(\mathbf B\):</p>
+      <p class="eq">\(\displaystyle \frac{d\mathbf L}{dt} = \boldsymbol\omega_L\times\mathbf L,\qquad \omega_L = \frac{eB}{2m_e}\)</p>
+      <p class="small">A 1 T: \(\omega_L/2\pi \approx 14\ \mathrm{GHz}\), mucho menor que la frecuencia orbital (\(\sim10^{16}\) Hz).</p>
+      <div data-step="1" class="card y">
+        <p><b>Teorema de Larmor:</b> visto desde un sistema que rota con \(\omega_L\), el movimiento es el mismo que sin campo.</p>
+        <p>La precesión de los \(Z\) electrones es una corriente extra:</p>
+        <p class="eq small">\(\displaystyle I = -Ze\,\frac{\omega_L}{2\pi} \;\Rightarrow\; \mu = -\frac{Ze^2 B}{4m_e}\langle\rho^2\rangle,\quad \rho^2 = x^2+y^2\)</p>
+      </div>
+    </div>
+    <canvas class="scene" data-scene="larmor" data-w="760" data-h="660"></canvas>
+  </div>
+</section>
+
+<!-- ===================================================== 9. LANGEVIN DIA -->
+<section class="slide">
+  <div class="tag">7.1 · DIAMAGNETISMO</div>
+  <h2>Teoría de Langevin del diamagnetismo</h2>
+  <div class="cols">
+    <div class="stack">
+      <p>Átomo esférico: \(\langle x^2\rangle = \langle y^2\rangle = \langle z^2\rangle \Rightarrow \langle\rho^2\rangle = \tfrac23\langle r^2\rangle\)</p>
+      <div class="card b"><p class="eq big center">\(\displaystyle \chi_{\text{dia}} = -\frac{\mu_0 N Z e^2}{6m_e}\,\langle r^2\rangle\)</p></div>
+      <p data-step="1" class="small">Cuántico: el término \(\frac{e^2B^2}{8m_e}\sum\rho_i^2\) en primer orden da \(\Delta E = \frac{e^2B^2}{12m_e}\sum\langle r_i^2\rangle\) y la misma \(\chi\).</p>
+      <ul data-step="1">
+        <li>Siempre negativa, en <b>todos</b> los átomos</li>
+        <li>No depende de \(T\)</li>
+        <li>Crece con el tamaño \(\langle r^2\rangle\): \(|\chi|\sim10^{-6}\)–\(10^{-5}\)</li>
+      </ul>
+      <div data-step="2" class="card y">
+        <p><b>Ejemplo, He:</b> \(\langle r^2\rangle = 1.19\,a_0^2\) por electrón (Hartree–Fock)</p>
+        <p>\(\chi_{\text{mol}} = -\dfrac{\mu_0 N_A\,2e^2}{6m_e}(1.19\,a_0^2) = -2.37\times10^{-11}\ \mathrm{m^3/mol}\)</p>
+        <p class="small">Medido: \(-2.39\times10^{-11}\ \mathrm{m^3/mol}\) \((-1.9\times10^{-6}\ \mathrm{cm^3/mol}\) en cgs)</p>
+      </div>
+    </div>
+    <canvas class="scene" data-scene="gasesnobles" data-w="800" data-h="560"></canvas>
+  </div>
+</section>
+
+<!-- ===================================================== 10. BOHR–VAN LEEUWEN -->
+<section class="slide">
+  <div class="tag">7.1 · DIAMAGNETISMO</div>
+  <h2>Advertencia: el diamagnetismo no es clásico</h2>
+  <div class="cols a">
+    <div class="stack">
+      <p><b>Teorema de Bohr–van Leeuwen</b> (1911, 1919): en física estadística clásica la magnetización es <span class="c-yellow">exactamente cero</span>.</p>
+      <p class="eq small">\(\displaystyle Z = \int e^{-\beta H(\mathbf p + e\mathbf A,\;\mathbf r)}\,d^3p\,d^3r \;\xrightarrow{\;\mathbf p' = \mathbf p + e\mathbf A\;}\; \text{no depende de } B\)</p>
+      <p class="eq small">\(\displaystyle \Rightarrow\; M = \frac{\kB T}{V}\frac{\partial \ln Z}{\partial B} = 0\)</p>
+      <div data-step="2" class="card r">
+        <p>Langevin acertó porque supuso órbitas <b>estables</b> con \(\langle r^2\rangle\) fijo.</p>
+        <p class="c-red">Eso ya es mecánica cuántica.</p>
+      </div>
+    </div>
+    <canvas class="scene" data-scene="bvl" data-w="900" data-h="640"></canvas>
+  </div>
+</section>
+
+<!-- ===================================================== 11. BRÚJULAS -->
+<section class="slide">
+  <div class="tag">7.2 · PARAMAGNETISMO CLÁSICO</div>
+  <h2>Momentos permanentes: orden contra agitación térmica</h2>
+  <div class="cols b">
+    <canvas class="scene" data-scene="brujulas" data-w="1000" data-h="640"></canvas>
+    <div class="stack" style="padding-top: 20px">
+      <p>Átomos con capas incompletas tienen \(\boldsymbol\mu\) permanente.</p>
+      <p class="eq">\(U = -\boldsymbol\mu\cdot\mathbf B = -\mu B\cos\theta\)</p>
+      <p>Compite con la energía térmica \(\kB T\):</p>
+      <p class="eq">\(\displaystyle x = \frac{\mu B}{\kB T}\)</p>
+      <p class="small">Con \(\mu=\muB\), 1 T y 300 K: \(x \approx 2\times10^{-3}\). Casi no hay alineamiento.</p>
+      <p class="tiny">Simulación: 60 momentos 3D con difusión rotacional en un baño a temperatura \(T\).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== 12. FUNCIÓN DE LANGEVIN -->
+<section class="slide">
+  <div class="tag">7.2 · PARAMAGNETISMO CLÁSICO</div>
+  <h2>La función de Langevin</h2>
+  <div class="cols">
+    <div class="stack">
+      <p>Boltzmann sobre todas las orientaciones:</p>
+      <p class="eq small">\(\displaystyle Z_1 = \int_0^{2\pi}\!\!\int_0^{\pi} e^{x\cos\theta}\sin\theta\,d\theta\,d\varphi = 4\pi\,\frac{\sinh x}{x}\)</p>
+      <p data-step="1" class="eq small">\(\displaystyle \langle\cos\theta\rangle = \frac{\partial\ln Z_1}{\partial x} = \coth x - \frac1x \equiv L(x)\)</p>
+      <div data-step="1" class="card y"><p class="eq center">\(\displaystyle M = N\mu\,L\!\left(\frac{\mu B}{\kB T}\right)\)</p></div>
+      <p data-step="2">\(x\ll1\): \(\;L(x)\approx \dfrac{x}{3} - \dfrac{x^3}{45}\) <span class="small">(régimen lineal)</span></p>
+      <p data-step="3">\(x\gg1\): \(\;L(x)\to 1-\dfrac1x\) <span class="small">(saturación, \(M\to N\mu\))</span></p>
+    </div>
+    <canvas class="scene" data-scene="langevin" data-w="860" data-h="560"></canvas>
+  </div>
+</section>
+
+<!-- ===================================================== 13. CURIE -->
+<section class="slide">
+  <div class="tag">7.2 · PARAMAGNETISMO CLÁSICO</div>
+  <h2>Ley de Curie</h2>
+  <div class="cols a">
+    <div class="stack">
+      <p>Régimen lineal \(L\approx x/3\):</p>
+      <div class="card y"><p class="eq center">\(\displaystyle \chi = \frac{\mu_0 N\mu^2}{3\kB T} = \frac{C}{T}\)</p></div>
+      <p class="small">P. Curie la midió en 1895 (O₂, sales); Langevin la explicó en 1905.</p>
+      <p data-step="1">Midiendo la pendiente de \(1/\chi\) contra \(T\) se obtiene \(\mu\).</p>
+      <div data-step="2" class="card">
+        <p><b>Orden de magnitud:</b> \(N = 10^{28}\ \mathrm{m^{-3}}\), \(\mu=\muB\), 300 K</p>
+        <p>\(\chi \approx 9\times10^{-5}\): unas 10 veces el diamagnetismo, que queda opacado.</p>
+      </div>
+      <p data-step="2" class="c-red">Pero ¿qué valor tiene \(\mu\)? ¿Y puede apuntar en cualquier dirección?</p>
+    </div>
+    <canvas class="scene" data-scene="curie" data-w="920" data-h="500"></canvas>
+  </div>
+</section>
+
+<!-- ===================================================== 14. STERN–GERLACH -->
+<section class="slide">
+  <div class="tag">7.3 · PARAMAGNETISMO CUÁNTICO</div>
+  <h2>El momento magnético está cuantizado</h2>
+  <div class="cols b">
+    <canvas class="scene" data-scene="sterngerlach" data-w="1060" data-h="560"></canvas>
+    <div class="stack">
+      <p>Stern y Gerlach (1922): haz de plata en un campo no uniforme.</p>
+      <p class="eq small">\(\displaystyle F_z = \mu_z\,\frac{\partial B_z}{\partial z}\)</p>
+      <div data-step="1" class="card y">
+        <p>Solo hay \(2J+1\) proyecciones:</p>
+        <p class="eq small">\(\mu_z = -g_J\muB\,m_J,\quad m_J = -J,\dots,+J\)</p>
+        <p class="small">Ag: un electrón 5s, \(L=0,\ S=J=\tfrac12\) → 2 manchas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== 15. ZEEMAN -->
+<section class="slide">
+  <div class="tag">7.3 · PARAMAGNETISMO CUÁNTICO</div>
+  <h2>Niveles Zeeman y poblaciones térmicas</h2>
+  <div class="cols b">
+    <canvas class="scene" data-scene="zeeman" data-w="1060" data-h="620"></canvas>
+    <div class="stack">
+      <p class="eq">\(E_{m_J} = g_J\,\muB\,m_J\,B\)</p>
+      <p>\(2J+1\) niveles equiespaciados; ejemplo \(J = 3/2\).</p>
+      <p data-step="1">Las poblaciones siguen a Boltzmann: el nivel más bajo (\(\boldsymbol\mu\parallel\mathbf B\)) se llena más.</p>
+      <div data-step="2" class="card">
+        <p class="small">Factor de Landé:</p>
+        <p class="eq small">\(\displaystyle g_J = \frac32 + \frac{S(S+1)-L(L+1)}{2J(J+1)}\)</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== 16. BRILLOUIN: DEDUCCIÓN -->
+<section class="slide">
+  <div class="tag">7.3 · PARAMAGNETISMO CUÁNTICO</div>
+  <h2>Función de Brillouin: la integral se vuelve suma</h2>
+  <div class="cols">
+    <div class="stack">
+      <p>Con \(y = g_J\muB B/\kB T\):</p>
+      <p class="eq small">\(\displaystyle Z_1 = \sum_{m_J=-J}^{J} e^{-m_J y} = \frac{\sinh\!\left(\frac{2J+1}{2}\,y\right)}{\sinh\!\left(\frac{y}{2}\right)}\)</p>
+      <p class="small">(serie geométrica de \(2J+1\) términos)</p>
+      <p data-step="1" class="eq small">\(\displaystyle \langle\mu_z\rangle = \kB T\,\frac{\partial\ln Z_1}{\partial B} = g_J\muB J\,B_J(x),\qquad x = Jy = \frac{g_J J\muB B}{\kB T}\)</p>
+    </div>
+    <div class="stack">
+      <div data-step="2" class="card y">
+        <p class="eq small">\(\displaystyle B_J(x) = \frac{2J+1}{2J}\coth\!\left(\frac{2J+1}{2J}\,x\right) - \frac{1}{2J}\coth\!\left(\frac{x}{2J}\right)\)</p>
+      </div>
+      <div data-step="2" class="card"><p class="eq center">\(M = N g_J J\muB\,B_J(x)\)</p></div>
+      <p data-step="3">Saturación: \(M_s = N g_J J\muB\). Clásico: \(N\mu\).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== 17. BRILLOUIN: FAMILIA -->
+<section class="slide">
+  <div class="tag">7.3 · PARAMAGNETISMO CUÁNTICO</div>
+  <h2>De dos niveles al límite clásico</h2>
+  <div class="cols b">
+    <canvas class="scene" data-scene="brillouin" data-w="900" data-h="600"></canvas>
+    <div class="stack" style="padding-top: 30px">
+      <p>\(J = \tfrac12\): sistema de dos niveles, \(B_{1/2}(x) = \tanh x\).</p>
+      <p data-step="1">Al crecer \(J\) hay más orientaciones permitidas.</p>
+      <p data-step="1">Pendiente inicial: \(\dfrac{J+1}{3J}\), de \(1\) a \(\tfrac13\).</p>
+      <div data-step="2" class="card y"><p>\(J\to\infty\) (con \(g_J J\muB = \mu\) fijo): \(B_J \to L\).</p><p>La teoría clásica es un caso límite de la cuántica.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== 18. CURIE CUÁNTICA -->
+<section class="slide">
+  <div class="tag">7.3 · PARAMAGNETISMO CUÁNTICO</div>
+  <h2>Ley de Curie cuántica y magnetón efectivo</h2>
+  <div class="cols">
+    <div class="stack">
+      <p>\(x\ll1\): \(B_J(x)\approx\dfrac{J+1}{3J}\,x\)</p>
+      <div class="card y"><p class="eq center">\(\displaystyle \chi = \frac{\mu_0 N g_J^2 J(J+1)\muB^2}{3\kB T} = \frac{\mu_0 N p^2\muB^2}{3\kB T}\)</p></div>
+      <p class="eq small center">\(p = g_J\sqrt{J(J+1)}\) &nbsp;<span class="small">(número efectivo de magnetones)</span></p>
+      <div data-step="1" class="card">
+        <p>Clásico: \(\mu^2\). Cuántico: \(g_J^2\muB^2\,J(J+1)\), y no \((g_J J\muB)^2\).</p>
+        <p class="small">\(\mu_x,\mu_y\) no conmutan con \(\mu_z\): siempre fluctúan, \(\langle J^2\rangle = J(J+1)\).</p>
+      </div>
+    </div>
+    <div class="stack">
+      <div data-step="2" class="card b">
+        <h3 class="c-blue">Reglas de Hund (ion libre)</h3>
+        <p>1. \(S\) máximo &nbsp; 2. \(L\) máximo &nbsp; 3. \(J=|L-S|\) si la capa está a menos de la mitad, \(J=L+S\) si está a más</p>
+      </div>
+      <div data-step="3" class="stack">
+        <p>Gd³⁺ (4f⁷): \(S=\tfrac72,\ L=0,\ J=\tfrac72,\ g=2 \Rightarrow p = 7.94\)</p>
+        <p>Dy³⁺ (4f⁹): \(S=\tfrac52,\ L=5,\ J=\tfrac{15}{2},\ g=\tfrac43 \Rightarrow p = 10.6\)</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== 19. HENRY -->
+<section class="slide">
+  <div class="tag">7.3 · PARAMAGNETISMO CUÁNTICO</div>
+  <h2>La prueba experimental: saturación</h2>
+  <div class="cols b">
+    <canvas class="scene" data-scene="henry" data-w="900" data-h="600"></canvas>
+    <div class="stack" style="padding-top: 30px">
+      <p>W. E. Henry (1952): sales de Cr³⁺, Fe³⁺ y Gd³⁺ entre 1.3 y 4.2 K, hasta 5 T.</p>
+      <p>Los datos caen sobre \(g J\,B_J\) con \(g = 2\): una sola curva por ion en función de \(B/T\).</p>
+      <div data-step="4" class="card r">
+        <p>A campo bajo, clásico y cuántico coinciden: ambos dan la misma \(C\).</p>
+        <p class="c-red">La saturación los distingue: Gd³⁺ llega a \(7\muB\), no a \(7.94\muB\).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== 20. TABLAS / QUENCHING -->
+<section class="slide">
+  <div class="tag">7.3 · PARAMAGNETISMO CUÁNTICO</div>
+  <h2>Teoría contra experimento: el entorno importa</h2>
+  <div class="cols c3" style="grid-template-columns: 0.9fr 1.15fr 1fr">
+    <div>
+      <h3>Tierras raras</h3>
+      <table class="datos">
+        <tr><th>ion</th><th>\(p_J\)</th><th>exp.</th></tr>
+        <tr><td>Ce³⁺</td><td>2.54</td><td>2.4</td></tr>
+        <tr><td>Nd³⁺</td><td>3.62</td><td>3.5</td></tr>
+        <tr><td>Gd³⁺</td><td>7.94</td><td>8.0</td></tr>
+        <tr><td>Dy³⁺</td><td>10.63</td><td>10.6</td></tr>
+      </table>
+      <p class="small" style="margin-top: 16px">Concuerda: \(J\) es buen número cuántico.</p>
+    </div>
+    <div data-step="1">
+      <h3>Grupo del hierro</h3>
+      <table class="datos">
+        <tr><th>ion</th><th>\(p_J\)</th><th>\(p_S=2\sqrt{S(S+1)}\)</th><th>exp.</th></tr>
+        <tr><td>Cr³⁺</td><td class="c-red">0.77</td><td class="c-green">3.87</td><td>3.8</td></tr>
+        <tr><td>Mn²⁺</td><td>5.92</td><td class="c-green">5.92</td><td>5.9</td></tr>
+        <tr><td>Fe²⁺</td><td class="c-red">6.70</td><td class="c-green">4.90</td><td>5.4</td></tr>
+        <tr><td>Ni²⁺</td><td class="c-red">5.59</td><td class="c-green">2.83</td><td>3.2</td></tr>
+        <tr><td>Cu²⁺</td><td class="c-red">3.55</td><td class="c-green">1.73</td><td>1.9</td></tr>
+      </table>
+      <p class="small" style="margin-top: 16px">Concuerda con <b>solo espín</b>: el campo cristalino congela \(L\) (\(\langle \mathbf L\rangle = 0\)).</p>
+    </div>
+    <div data-step="2">
+      <canvas class="scene" data-scene="capas" data-w="560" data-h="540"></canvas>
+      <p class="small">4f queda dentro de 5s²5p⁶; 3d es la capa externa y siente a los ligandos.</p>
+    </div>
+  </div>
+  <p class="tiny" style="position:absolute; bottom: 30px">Datos: C. Kittel, <i>Introduction to Solid State Physics</i>, cap. 11.</p>
+</section>
+
+<!-- ===================================================== 21. EJEMPLO GD -->
+<section class="slide">
+  <div class="tag">7.3 · EJEMPLO RESUELTO</div>
+  <h2>¿Cuánto se magnetiza una sal de Gd³⁺?</h2>
+  <div class="cols">
+    <div class="stack">
+      <p>Gd³⁺: \(g=2,\ J=\tfrac72\), \(\;g J\muB = 7\muB\).</p>
+      <div data-step="1" class="card b">
+        <p><b>(a)</b> \(T = 300\) K, \(B = 1\) T</p>
+        <p class="eq small">\(\displaystyle x = \frac{7\,(9.27\times10^{-24})(1)}{(1.381\times10^{-23})(300)} = 0.0157\)</p>
+        <p>\(B_{7/2}\approx\frac{J+1}{3J}x = 0.0067\;\Rightarrow\; M/M_s \approx 0.7\%\) <span class="small">(Curie)</span></p>
+      </div>
+      <div data-step="2" class="card r">
+        <p><b>(b)</b> \(T = 2\) K, \(B = 2\) T</p>
+        <p class="eq small">\(x = 4.70 \;\Rightarrow\; B_{7/2}(4.70) = 0.90\;\Rightarrow\; M/M_s \approx 90\%\)</p>
+      </div>
+    </div>
+    <canvas class="scene" data-scene="ejemploGd" data-w="720" data-h="500"></canvas>
+  </div>
+</section>
+
+<!-- ===================================================== 22. ENIGMA -->
+<section class="slide">
+  <div class="tag">7.4 · ELECTRONES DE CONDUCCIÓN</div>
+  <h2>El enigma de los metales</h2>
+  <div class="cols a">
+    <div class="stack">
+      <p>Na: \(n = 2.65\times10^{28}\ \mathrm{m^{-3}}\) electrones libres, cada uno con espín \(\tfrac12\) y momento \(\muB\).</p>
+      <p>Curie (\(p^2 = 3\)) predice a 300 K:</p>
+      <p class="eq small">\(\displaystyle \chi = \frac{\mu_0 n\muB^2}{\kB T} \approx 7\times10^{-4},\quad\propto 1/T\)</p>
+      <p data-step="1" class="c-yellow">Se mide unas 80 veces menos, y casi no cambia con \(T\).</p>
+      <div data-step="1" class="card r"><p>Lo que falla: los electrones son <b>fermiones</b>. El principio de Pauli impide que casi todos se volteen.</p></div>
+    </div>
+    <canvas class="scene" data-scene="enigma" data-w="860" data-h="520"></canvas>
+  </div>
+</section>
+
+<!-- ===================================================== 23. PAULI -->
+<section class="slide">
+  <div class="tag">7.4 · PARAMAGNETISMO DE PAULI</div>
+  <h2>Paramagnetismo de Pauli</h2>
+  <div class="cols b">
+    <canvas class="scene" data-scene="pauli" data-w="1000" data-h="680"></canvas>
+    <div class="stack">
+      <p data-step="1">Cada subbanda se desplaza \(\mp\muB B\).</p>
+      <p data-step="2">Los electrones se reacomodan hasta un único \(E_F\):</p>
+      <p data-step="2" class="eq small">\(N_\parallel - N_{\text{anti}} = D(E_F)\,\muB B\)</p>
+      <div data-step="3" class="card y"><p class="eq center">\(\displaystyle \chi_P = \mu_0\muB^2 D(E_F) = \frac{3n\mu_0\muB^2}{2E_F}\)</p></div>
+      <p data-step="3">\(\dfrac{\chi_P}{\chi_{\text{Curie}}} = \dfrac{3\kB T}{2E_F}\sim\dfrac{T}{T_F}\approx 10^{-2}\)</p>
+      <p data-step="3" class="small">Na (\(E_F = 3.24\) eV): \(\chi_P\approx 8\times10^{-6}\), casi independiente de \(T\).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== 24. LANDAU -->
+<section class="slide">
+  <div class="tag">7.4 · DIAMAGNETISMO DE LANDAU</div>
+  <h2>Diamagnetismo de Landau</h2>
+  <div class="cols b">
+    <canvas class="scene" data-scene="landau" data-w="1000" data-h="640"></canvas>
+    <div class="stack">
+      <p>Clásicamente las órbitas libres no dan \(M\) (Bohr–van Leeuwen).</p>
+      <p data-step="1">En cuántica se condensan en niveles de Landau, cada uno con \(eB/h\) estados por unidad de área.</p>
+      <p data-step="1" class="small">Agrupar el continuo en niveles \((n+\tfrac12)\hbar\omega_c\) sube la energía en \(\propto B^2\).</p>
+      <div data-step="1" class="card b"><p class="eq center">\(\displaystyle \chi_L = -\frac13\left(\frac{m_e}{m^*}\right)^2\chi_P\)</p></div>
+      <p data-step="2">Electrones libres: \(\chi_P + \chi_L = \tfrac23\chi_P &gt; 0\).</p>
+      <p data-step="2" class="small">Bi: \(m^*\sim 10^{-2}m_e\) → el diamagnetismo orbital domina. A \(B\) alto los niveles cruzan \(E_F\): oscilaciones de de Haas–van Alphen.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== 25. PANORAMA -->
+<section class="slide">
+  <div class="tag">SÍNTESIS</div>
+  <h2>Cuatro mecanismos, un mapa</h2>
+  <div class="cols b">
+    <canvas class="scene" data-scene="panorama" data-w="1000" data-h="560"></canvas>
+    <table class="datos" style="font-size: 26px">
+      <tr><th>mecanismo</th><th>\(\chi\)</th><th>\(T\)</th></tr>
+      <tr><td class="c-yellow">Curie / Brillouin</td><td>\(+10^{-4}\)–\(10^{-3}\)</td><td>\(1/T\)</td></tr>
+      <tr><td class="c-green">Pauli</td><td>\(+10^{-5}\)</td><td>≈ cte.</td></tr>
+      <tr><td class="c-teal">Landau</td><td>\(-\chi_P/3\)</td><td>≈ cte.</td></tr>
+      <tr><td class="c-blue">Langevin (dia)</td><td>\(-10^{-6}\)–\(10^{-5}\)</td><td>cte.</td></tr>
+    </table>
+  </div>
+  <p class="center small" style="margin-top: 20px">Término \(\propto B\) del hamiltoniano → <span class="c-yellow">para</span> · término \(\propto B^2\) → <span class="c-blue">dia</span></p>
+</section>
+
+<!-- ===================================================== 26. CIERRE -->
+<section class="slide">
+  <div style="width: 900px" class="stack">
+    <div class="tag">CIERRE</div>
+    <h2>Volviendo a la rana</h2>
+    <p>Equilibrio por unidad de volumen:</p>
+    <p class="eq small">\(\displaystyle \frac{|\chi|}{\mu_0}\,B\frac{dB}{dz} = \rho g \;\Rightarrow\; B\frac{dB}{dz} = \frac{\mu_0\rho g}{|\chi|}\approx 1.4\times10^{3}\ \mathrm{T^2/m}\)</p>
+    <p class="small">Por ejemplo, \(B\approx10\) T con \(dB/dz\approx140\) T/m: posible en un imán de 16 T.</p>
+    <ul style="margin-top: 20px">
+      <li data-step="1"><span class="c-blue">7.1</span> Toda la materia es diamagnética: Lenz atómico, \(\chi\propto-\langle r^2\rangle\).</li>
+      <li data-step="2"><span class="c-yellow">7.2</span> Momentos permanentes + Boltzmann: \(L(x)\) y \(\chi = C/T\).</li>
+      <li data-step="3"><span class="c-gold">7.3</span> Cuantización: \(B_J(x)\), \(p = g_J\sqrt{J(J+1)}\), saturación en \(g_J J\muB\).</li>
+      <li data-step="4"><span class="c-green">7.4</span> Fermiones: solo voltean los de \(E_F\) (Pauli); órbitas cuantizadas (Landau).</li>
+    </ul>
+  </div>
+  <canvas class="scene" data-scene="rana" data-w="760" data-h="960" style="position:absolute; right:90px; top:60px"></canvas>
+</section>
+
+<!-- ===================================================== 27. PREGUNTAS -->
+<section class="slide">
+  <canvas class="scene fullbg" data-scene="portada" data-w="1920" data-h="1080"></canvas>
+  <div class="over" style="margin-top: 160px">
+    <h1 class="center">¿Preguntas?</h1>
+    <p class="center c-grey" style="margin-top: 20px">Gracias · Grupo 7 · Juan Sánchez y Joan Tovar</p>
+    <div class="card" style="margin: 90px auto 0; width: 1400px; background: rgba(12,13,18,0.85)">
+      <p class="small"><b>Referencias</b></p>
+      <p class="tiny">C. Kittel, <i>Introduction to Solid State Physics</i>, 8ª ed., cap. 11, Wiley (2005).</p>
+      <p class="tiny">N. W. Ashcroft y N. D. Mermin, <i>Solid State Physics</i>, cap. 31, Saunders (1976).</p>
+      <p class="tiny">S. Blundell, <i>Magnetism in Condensed Matter</i>, Oxford University Press (2001).</p>
+      <p class="tiny">W. E. Henry, Phys. Rev. <b>88</b>, 559 (1952) · M. V. Berry y A. K. Geim, Eur. J. Phys. <b>18</b>, 307 (1997).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== RESPALDO (para preguntas) -->
+<section class="slide respaldo">
+  <h2>Factor de Landé (teorema de proyección)</h2>
+  <div class="cols">
+    <div class="stack">
+      <p>\(\boldsymbol\mu = -\muB(\mathbf L + 2\mathbf S)\) no es paralelo a \(\mathbf J = \mathbf L + \mathbf S\). Solo sobrevive su proyección sobre \(\mathbf J\):</p>
+      <p class="eq small">\(\displaystyle g_J = \frac{\langle(\mathbf L + 2\mathbf S)\cdot\mathbf J\rangle}{J(J+1)} = 1 + \frac{J(J+1) + S(S+1) - L(L+1)}{2J(J+1)}\)</p>
+      <p class="small">Usando \(\mathbf L\cdot\mathbf J = \tfrac12[J^2+L^2-S^2]\) y \(\mathbf S\cdot\mathbf J = \tfrac12[J^2+S^2-L^2]\).</p>
+    </div>
+    <div class="stack">
+      <p>Casos límite:</p>
+      <p>\(L=0\): \(g_J = 2\) (solo espín)</p>
+      <p>\(S=0\): \(g_J = 1\) (solo orbital)</p>
+      <p class="small">Ce³⁺ (4f¹): \(S=\tfrac12,\ L=3,\ J=\tfrac52\) → \(g_J = \tfrac67\), \(p = 2.54\).</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide respaldo">
+  <h2>Paramagnetismo de Van Vleck (Sm³⁺, Eu³⁺)</h2>
+  <div class="stack" style="width: 1500px">
+    <p>Segundo orden en el término lineal: mezcla el fundamental \(|0\rangle\) con estados excitados \(|n\rangle\):</p>
+    <p class="eq small">\(\displaystyle \chi_{VV} = 2\mu_0 N\muB^2\sum_{n\neq0}\frac{|\langle n|L_z + g_0S_z|0\rangle|^2}{E_n - E_0}\;&gt;0,\quad\text{independiente de }T\)</p>
+    <p>Eu³⁺ (4f⁶): fundamental \(J=0\) → Curie predice \(p = 0\); se mide \(p\approx3.4\).</p>
+    <p class="small">El multiplete \(J=1\) está a unos 500 K (≈ 350 cm⁻¹): está poblado térmicamente y además contribuye por Van Vleck. En Sm³⁺ ocurre algo similar.</p>
+  </div>
+</section>
+
+<section class="slide respaldo">
+  <h2>Aplicación: desmagnetización adiabática</h2>
+  <div class="cols b">
+    <canvas class="scene" data-scene="desmag" data-w="900" data-h="560"></canvas>
+    <div class="stack">
+      <p>Paramagneto ideal: \(S\) depende solo de \(B/T\):</p>
+      <p class="eq small">\(\displaystyle \frac{S}{N\kB} = \ln Z_1 - x\,B_J(x)\)</p>
+      <p data-step="1">1. Magnetizar en contacto con el baño: baja \(S\).</p>
+      <p data-step="2">2. Aislar y bajar \(B\): \(S\) constante ⇒ \(T_f = T_i\,B_f/B_i\).</p>
+      <p data-step="2" class="small">Sales paramagnéticas: mK. Con espines nucleares: μK. El límite lo ponen las interacciones internas.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide respaldo">
+  <h2>Pauli a \(T&gt;0\) y realce de Stoner</h2>
+  <div class="stack" style="width: 1500px">
+    <p>Expansión de Sommerfeld (electrones libres):</p>
+    <p class="eq small">\(\displaystyle \chi_P(T) = \chi_P(0)\left[1 - \frac{\pi^2}{12}\left(\frac{\kB T}{E_F}\right)^2\right]\)</p>
+    <p class="small">A 300 K, \(\kB T/E_F\sim10^{-2}\): corrección \(\sim10^{-4}\).</p>
+    <p data-step="1">Con interacción de intercambio \(I\) entre electrones:</p>
+    <p data-step="1" class="eq small">\(\displaystyle \chi = \frac{\chi_P}{1 - I\,D_\sigma(E_F)}\qquad (D_\sigma: \text{DOS por espín})\)</p>
+    <p data-step="1" class="small">Si \(I D_\sigma(E_F) &gt; 1\) el estado paramagnético es inestable: ferromagnetismo itinerante (criterio de Stoner, tema del grupo 8).</p>
+  </div>
+</section>
+
+<section class="slide respaldo">
+  <h2>Esbozo del cálculo de Landau</h2>
+  <div class="stack" style="width: 1550px">
+    <p>Gran potencial: suma sobre niveles \(\varepsilon_n = (n+\tfrac12)\hbar\omega_c\) con degeneración \(\propto B\):</p>
+    <p class="eq small">\(\displaystyle \Omega(B) \propto \hbar\omega_c\sum_{n=0}^{\infty} f\!\left((n+\tfrac12)\hbar\omega_c\right)\)</p>
+    <p>Regla del punto medio (Euler–Maclaurin), con \(h = \hbar\omega_c\):</p>
+    <p class="eq small">\(\displaystyle h\sum_{n=0}^{\infty} f\big((n+\tfrac12)h\big) = \int_0^\infty f(x)\,dx + \frac{h^2}{24}f'(0) + \dots\)</p>
+    <p>El primer término es el resultado sin campo; el segundo es \(\propto B^2\) y positivo:</p>
+    <p class="eq small">\(\displaystyle \chi_L = -\frac{\mu_0 e^2 k_F}{12\pi^2 m_e},\qquad \chi_P = \frac{\mu_0 e^2 k_F}{4\pi^2 m_e}\;\Rightarrow\;\chi_L = -\tfrac13\chi_P\)</p>
+  </div>
+</section>
+
+<section class="slide respaldo">
+  <h2>Unidades y conversión</h2>
+  <div class="stack" style="width: 1500px">
+    <p>SI: \(\chi\) volumétrica es adimensional; \(\chi_{\text{mol}} = \chi\,V_m\) en m³/mol.</p>
+    <p class="eq small">\(\chi_{\text{SI}} = 4\pi\,\chi_{\text{cgs}},\qquad \chi_{\text{mol,SI}}\,[\mathrm{m^3/mol}] = 4\pi\times10^{-6}\,\chi_{\text{mol,cgs}}\,[\mathrm{cm^3/mol}]\)</p>
+    <p class="small">Ejemplo: He, \(-1.9\times10^{-6}\ \mathrm{cm^3/mol}\) (cgs) → \(-2.39\times10^{-11}\ \mathrm{m^3/mol}\) (SI).</p>
+    <p>Constantes: \(\muB = 9.274\times10^{-24}\) J/T, \(\;\muB/\kB = 0.672\) K/T, \(\;\mu_0 = 4\pi\times10^{-7}\) T·m/A.</p>
+  </div>
+</section>
+
+<section class="slide respaldo">
+  <h2>Puente con el grupo 8: Curie–Weiss</h2>
+  <div class="stack" style="width: 1500px">
+    <p>Si los momentos interactúan, cada uno siente un campo medio \(B_{\text{ef}} = B + \lambda\mu_0 M\):</p>
+    <p class="eq">\(\displaystyle \chi = \frac{C}{T - \theta},\qquad \theta = \lambda C\)</p>
+    <p class="small">\(\theta&gt;0\): ferromagnetismo bajo \(T_C\). \(\theta&lt;0\): correlaciones antiferromagnéticas. Nuestro tema es el caso \(\lambda = 0\).</p>
+  </div>
+</section>
+
+<div id="progreso"></div>
+<div id="numero"></div>
+</div>
+</body>
+</html>

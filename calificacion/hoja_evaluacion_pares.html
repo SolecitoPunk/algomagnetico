@@ -1,0 +1,243 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Evaluación entre pares</title><style>
+@page { size: A4; margin: 11mm 12mm; }
+* { box-sizing: border-box; }
+body { font-family: 'Noto Sans', 'Segoe UI', Arial, sans-serif; font-size: 9.6pt; color: #1b1b1b; margin: 0; line-height: 1.35; }
+.hoja { page-break-after: always; break-after: page; }
+.hoja:last-child { page-break-after: auto; break-after: auto; }
+h1 { font-size: 15pt; margin: 0 0 2px; }
+h2 { font-size: 11.5pt; margin: 12px 0 4px; color: #1b5e8a; }
+.sub { color: #555; font-size: 9pt; margin-bottom: 8px; }
+.cab { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2.5px solid #d9a400; padding-bottom: 4px; margin-bottom: 6px; }
+.cab .t { font-size: 13.5pt; font-weight: bold; }
+.cab .n { font-size: 10pt; color: #666; white-space: nowrap; }
+.hoy { background: #d9a400; color: #fff; border-radius: 4px; padding: 1px 6px; font-size: 8.5pt; margin-left: 6px; }
+.campos { display: grid; grid-template-columns: 2.2fr 1fr 1fr 1fr; gap: 6px 14px; margin: 6px 0 8px; font-size: 9pt; }
+.campo { border-bottom: 1px solid #999; padding-top: 10px; color: #555; }
+.cont { border: 1px solid #ccc; border-radius: 5px; padding: 5px 9px; background: #fafafa; font-size: 8.8pt; }
+.cont .lab { color: #666; font-size: 8.3pt; }
+.cont ul { list-style: none; margin: 3px 0 0; padding: 0; columns: 2; column-gap: 18px; }
+.cont li { margin: 1px 0; break-inside: avoid; }
+.box { display: inline-block; width: 10px; height: 10px; border: 1.3px solid #333; border-radius: 2px; vertical-align: -1px; margin-right: 5px; }
+table { border-collapse: collapse; width: 100%; }
+table.rub { margin-top: 8px; }
+table.rub th, table.rub td { border: 1px solid #999; padding: 5px 6px; vertical-align: middle; }
+table.rub th { background: #eef2f6; font-size: 8.6pt; font-weight: 600; }
+table.rub td.crit { width: 26%; font-weight: 600; }
+table.rub td.crit .w { font-weight: normal; color: #666; font-size: 8.3pt; }
+table.rub td.niv { width: 10.5%; text-align: center; white-space: nowrap; font-size: 9pt; }
+table.rub td.ev { height: 74px; }
+table.rub tr.tot td { height: 30px; font-weight: 600; }
+.com { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 9px; }
+.c { border: 1px solid #999; border-radius: 5px; padding: 5px 8px; height: 150px; }
+.c.ancho { grid-column: 1 / 3; height: 108px; }
+.c .lab { font-weight: 600; font-size: 9pt; }
+.c .lab span { font-weight: normal; color: #666; font-size: 8.3pt; }
+.pie { margin-top: 7px; font-size: 8.2pt; color: #666; }
+table.desc th, table.desc td { border: 1px solid #aaa; padding: 5px 7px; vertical-align: top; font-size: 8.9pt; }
+table.desc th { background: #eef2f6; text-align: left; }
+table.desc td:first-child { font-weight: 600; width: 17%; }
+table.pts th, table.pts td { border: 1px solid #aaa; padding: 3px 8px; text-align: center; font-size: 9pt; }
+table.pts th { background: #eef2f6; }
+table.pts td:first-child, table.pts th:first-child { text-align: left; }
+.just { border-left: 4px solid #d9a400; background: #fff8e1; padding: 7px 11px; margin: 4px 0; }
+ol, ul.g { margin: 3px 0; padding-left: 18px; }
+ol li, ul.g li { margin: 2px 0; }
+</style></head><body>
+<section class="hoja">
+  <h1>Evaluación entre pares · cómo uso esta hoja</h1>
+  <div class="sub">Estado Sólido · Universidad Distrital · Juan Sánchez (grupo 7) · Criterios del Aporte 1 (30 %), según “Tema 3.3 Presentaciones”.</div>
+
+  <h2>Principio</h2>
+  <p><b>Pleno = compromiso visible, no perfección.</b> Parto de la nota máxima en cada criterio y solo bajo de nivel
+  cuando falta algo <b>concreto</b> que pueda anotar en la columna “Evidencia”. Nunca bajo de “Mínimo” (38/50).</p>
+
+  <h2>Qué significa cada nivel</h2>
+  <table class="desc">
+    <tr><th>Criterio</th><th>Pleno</th><th>Con vacíos</th><th>Mínimo (anotar la evidencia)</th></tr>
+    <tr><td>Claridad y comprensión</td><td>Hay un hilo conductor; se entiende qué problema resuelve cada idea.</td><td>Algunas partes se dicen sin explicar (p. ej. fórmulas leídas sin interpretarlas).</td><td>No se entiende el contenido central de uno o más subtemas.</td></tr><tr><td>Diapositivas</td><td>Legibles y ordenadas; apoyan lo que se dice.</td><td>Exceso de texto o elementos ilegibles en algunas diapositivas.</td><td>El desorden o la ilegibilidad impiden seguir la exposición.</td></tr><tr><td>Discurso y tiempo</td><td>Habla con fluidez; termina cerca del tiempo asignado (± 2 min).</td><td>Lee buena parte de las diapositivas, o se desvía del tiempo entre 2 y 5 min.</td><td>Lee todo el tiempo, o se desvía más de 5 min.</td></tr><tr><td>Ejemplos y ejercicios</td><td>Al menos un ejemplo o ejercicio desarrollado con números o un caso concreto.</td><td>Ejemplos mencionados pero no desarrollados.</td><td>Ningún ejemplo.</td></tr><tr><td>Manejo de preguntas</td><td>Responde con argumentos, o reconoce lo que no sabe y propone cómo averiguarlo.</td><td>Respuestas vagas o que no contestan lo que se preguntó.</td><td>Evade las preguntas o no responde.</td></tr>
+  </table>
+
+  <h2>Puntos sobre 50 (ponderados con los pesos del PDF)</h2>
+  <table class="pts">
+    <tr><th>Criterio</th><th>Peso</th><th>Pleno</th><th>Con vacíos</th><th>Mínimo</th></tr>
+    <tr><td>Claridad y comprensión del contenido</td><td>8 %</td><td>13.3</td><td>11.7</td><td>10.1</td></tr><tr><td>Calidad de las diapositivas</td><td>8 %</td><td>13.3</td><td>11.7</td><td>10.1</td></tr><tr><td>Discurso y manejo del tiempo</td><td>6 %</td><td>10.0</td><td>8.8</td><td>7.6</td></tr><tr><td>Ejemplos y ejercicios</td><td>2 %</td><td>3.4</td><td>3.0</td><td>2.6</td></tr><tr><td>Manejo de preguntas</td><td>6 %</td><td>10.0</td><td>8.8</td><td>7.6</td></tr>
+    <tr><td><b>Total si todo queda en el mismo nivel</b></td><td>30 %</td><td><b>50</b></td><td><b>44</b></td><td><b>38</b></td></tr>
+  </table>
+  <p class="pie">Puntos = 50 × peso/30 × factor del nivel (1, 0.88, 0.76), redondeados a una cifra decimal.
+  Si el profesor pide la nota en escala de 0 a 5, dividir entre 10.</p>
+
+  <h2>Durante cada exposición</h2>
+  <ol>
+    <li>Anotar la hora de inicio y fin (para el criterio de tiempo).</li>
+    <li>Marcar los subtemas que se cubren. Es solo referencia: el contenido mínimo lo califica el docente.</li>
+    <li>Escribir evidencia mientras ocurre (un ejemplo bueno, una fórmula sin explicar, una pregunta bien resuelta).</li>
+    <li>Anotar una pregunta para la discusión: la participación cuenta en el Aporte 3.</li>
+    <li>Al final, marcar el nivel de cada criterio, sumar y escribir <b>lo mejor</b> y <b>una sugerencia</b>.</li>
+  </ol>
+  <p class="pie">Si el profesor entrega su propio formato, esta hoja sirve como borrador: paso las notas y los comentarios a su formato.</p>
+
+  <h2>Justificación para entregar con las notas</h2>
+  <div class="just">Califiqué con una escala que definí antes de las presentaciones. En cada criterio, la nota máxima indica que el grupo lo abordó con compromiso visible, no que la presentación fuera perfecta. Descuento solo cuando falta algo concreto del criterio, y en ese caso lo anoto. Por eso mis notas son altas: reflejan el trabajo que observé, no falta de exigencia.</div>
+</section>
+<section class="hoja">
+  <div class="cab"><div class="t">Tema 1 · Teoría del Funcional de la Densidad (DFT)<span class="hoy">HOY</span></div><div class="n">Evaluación entre pares · Estado Sólido</div></div>
+  <div class="campos">
+    <div class="campo">Expositores:</div><div class="campo">Fecha:</div><div class="campo">Inicio:</div><div class="campo">Fin:</div>
+  </div>
+  <div class="cont"><span class="lab">Contenido mínimo (referencia; lo califica el docente). Marcar lo que se cubre:</span><ul><li><span class="box"></span>1.1 Teoremas fundamentales de Hohenberg–Kohn</li><li><span class="box"></span>1.2 Esquema autoconsistente de Kohn–Sham</li><li><span class="box"></span>1.3 Aproximaciones del funcional de intercambio y correlación (LDA, GGA)</li><li><span class="box"></span>1.4 Programas y software para cálculo DFT</li></ul></div>
+  <table class="rub">
+    <tr><th>Criterio</th><th>Pleno</th><th>Con vacíos</th><th>Mínimo</th><th>Evidencia: qué vi / qué faltó</th></tr>
+    <tr><td class="crit">Claridad y comprensión del contenido<br><span class="w">peso 8 %</span></td><td class="niv"><span class="box"></span>13.3</td><td class="niv"><span class="box"></span>11.7</td><td class="niv"><span class="box"></span>10.1</td><td class="ev"></td></tr><tr><td class="crit">Calidad de las diapositivas<br><span class="w">peso 8 %</span></td><td class="niv"><span class="box"></span>13.3</td><td class="niv"><span class="box"></span>11.7</td><td class="niv"><span class="box"></span>10.1</td><td class="ev"></td></tr><tr><td class="crit">Discurso y manejo del tiempo<br><span class="w">peso 6 %</span></td><td class="niv"><span class="box"></span>10.0</td><td class="niv"><span class="box"></span>8.8</td><td class="niv"><span class="box"></span>7.6</td><td class="ev"></td></tr><tr><td class="crit">Ejemplos y ejercicios<br><span class="w">peso 2 %</span></td><td class="niv"><span class="box"></span>3.4</td><td class="niv"><span class="box"></span>3.0</td><td class="niv"><span class="box"></span>2.6</td><td class="ev"></td></tr><tr><td class="crit">Manejo de preguntas<br><span class="w">peso 6 %</span></td><td class="niv"><span class="box"></span>10.0</td><td class="niv"><span class="box"></span>8.8</td><td class="niv"><span class="box"></span>7.6</td><td class="ev"></td></tr>
+    <tr class="tot"><td class="crit">Total</td><td colspan="3" style="text-align:center">________ / 50</td><td></td></tr>
+  </table>
+  <div class="com">
+    <div class="c"><div class="lab">Lo mejor de la presentación <span>(concreto)</span></div></div>
+    <div class="c"><div class="lab">Una sugerencia <span>(algo que se pueda hacer distinto)</span></div></div>
+    <div class="c ancho"><div class="lab">Pregunta para la discusión <span>(participación, Aporte 3)</span></div></div>
+  </div>
+  <div class="pie">Pleno = compromiso visible, no perfección · “Mínimo” solo con evidencia anotada · piso 38/50.</div>
+</section>
+<section class="hoja">
+  <div class="cab"><div class="t">Tema 2 · Semiconductores<span class="hoy">HOY</span></div><div class="n">Evaluación entre pares · Estado Sólido</div></div>
+  <div class="campos">
+    <div class="campo">Expositores:</div><div class="campo">Fecha:</div><div class="campo">Inicio:</div><div class="campo">Fin:</div>
+  </div>
+  <div class="cont"><span class="lab">Contenido mínimo (referencia; lo califica el docente). Marcar lo que se cubre:</span><ul><li><span class="box"></span>2.1 Fundamentos cuánticos y estructura de bandas</li><li><span class="box"></span>2.2 Semiconductores intrínsecos y concentración de portadores</li><li><span class="box"></span>2.3 Semiconductores extrínsecos y procesos de dopaje</li><li><span class="box"></span>2.4 Modelos de transporte y ecuaciones fundamentales</li></ul></div>
+  <table class="rub">
+    <tr><th>Criterio</th><th>Pleno</th><th>Con vacíos</th><th>Mínimo</th><th>Evidencia: qué vi / qué faltó</th></tr>
+    <tr><td class="crit">Claridad y comprensión del contenido<br><span class="w">peso 8 %</span></td><td class="niv"><span class="box"></span>13.3</td><td class="niv"><span class="box"></span>11.7</td><td class="niv"><span class="box"></span>10.1</td><td class="ev"></td></tr><tr><td class="crit">Calidad de las diapositivas<br><span class="w">peso 8 %</span></td><td class="niv"><span class="box"></span>13.3</td><td class="niv"><span class="box"></span>11.7</td><td class="niv"><span class="box"></span>10.1</td><td class="ev"></td></tr><tr><td class="crit">Discurso y manejo del tiempo<br><span class="w">peso 6 %</span></td><td class="niv"><span class="box"></span>10.0</td><td class="niv"><span class="box"></span>8.8</td><td class="niv"><span class="box"></span>7.6</td><td class="ev"></td></tr><tr><td class="crit">Ejemplos y ejercicios<br><span class="w">peso 2 %</span></td><td class="niv"><span class="box"></span>3.4</td><td class="niv"><span class="box"></span>3.0</td><td class="niv"><span class="box"></span>2.6</td><td class="ev"></td></tr><tr><td class="crit">Manejo de preguntas<br><span class="w">peso 6 %</span></td><td class="niv"><span class="box"></span>10.0</td><td class="niv"><span class="box"></span>8.8</td><td class="niv"><span class="box"></span>7.6</td><td class="ev"></td></tr>
+    <tr class="tot"><td class="crit">Total</td><td colspan="3" style="text-align:center">________ / 50</td><td></td></tr>
+  </table>
+  <div class="com">
+    <div class="c"><div class="lab">Lo mejor de la presentación <span>(concreto)</span></div></div>
+    <div class="c"><div class="lab">Una sugerencia <span>(algo que se pueda hacer distinto)</span></div></div>
+    <div class="c ancho"><div class="lab">Pregunta para la discusión <span>(participación, Aporte 3)</span></div></div>
+  </div>
+  <div class="pie">Pleno = compromiso visible, no perfección · “Mínimo” solo con evidencia anotada · piso 38/50.</div>
+</section>
+<section class="hoja">
+  <div class="cab"><div class="t">Tema 3 · Procesos Ópticos y Excitones<span class="hoy">HOY</span></div><div class="n">Evaluación entre pares · Estado Sólido</div></div>
+  <div class="campos">
+    <div class="campo">Expositores:</div><div class="campo">Fecha:</div><div class="campo">Inicio:</div><div class="campo">Fin:</div>
+  </div>
+  <div class="cont"><span class="lab">Contenido mínimo (referencia; lo califica el docente). Marcar lo que se cubre:</span><ul><li><span class="box"></span>3.1 Función dieléctrica y relaciones de Kramers–Kronig</li><li><span class="box"></span>3.2 Reflectancia y absorción óptica directa e indirecta</li><li><span class="box"></span>3.3 Excitones (Wannier–Mott y Frenkel)</li><li><span class="box"></span>3.4 Dispersión Raman en cristales</li></ul></div>
+  <table class="rub">
+    <tr><th>Criterio</th><th>Pleno</th><th>Con vacíos</th><th>Mínimo</th><th>Evidencia: qué vi / qué faltó</th></tr>
+    <tr><td class="crit">Claridad y comprensión del contenido<br><span class="w">peso 8 %</span></td><td class="niv"><span class="box"></span>13.3</td><td class="niv"><span class="box"></span>11.7</td><td class="niv"><span class="box"></span>10.1</td><td class="ev"></td></tr><tr><td class="crit">Calidad de las diapositivas<br><span class="w">peso 8 %</span></td><td class="niv"><span class="box"></span>13.3</td><td class="niv"><span class="box"></span>11.7</td><td class="niv"><span class="box"></span>10.1</td><td class="ev"></td></tr><tr><td class="crit">Discurso y manejo del tiempo<br><span class="w">peso 6 %</span></td><td class="niv"><span class="box"></span>10.0</td><td class="niv"><span class="box"></span>8.8</td><td class="niv"><span class="box"></span>7.6</td><td class="ev"></td></tr><tr><td class="crit">Ejemplos y ejercicios<br><span class="w">peso 2 %</span></td><td class="niv"><span class="box"></span>3.4</td><td class="niv"><span class="box"></span>3.0</td><td class="niv"><span class="box"></span>2.6</td><td class="ev"></td></tr><tr><td class="crit">Manejo de preguntas<br><span class="w">peso 6 %</span></td><td class="niv"><span class="box"></span>10.0</td><td class="niv"><span class="box"></span>8.8</td><td class="niv"><span class="box"></span>7.6</td><td class="ev"></td></tr>
+    <tr class="tot"><td class="crit">Total</td><td colspan="3" style="text-align:center">________ / 50</td><td></td></tr>
+  </table>
+  <div class="com">
+    <div class="c"><div class="lab">Lo mejor de la presentación <span>(concreto)</span></div></div>
+    <div class="c"><div class="lab">Una sugerencia <span>(algo que se pueda hacer distinto)</span></div></div>
+    <div class="c ancho"><div class="lab">Pregunta para la discusión <span>(participación, Aporte 3)</span></div></div>
+  </div>
+  <div class="pie">Pleno = compromiso visible, no perfección · “Mínimo” solo con evidencia anotada · piso 38/50.</div>
+</section>
+<section class="hoja">
+  <div class="cab"><div class="t">Tema 4 · Parámetros de Orden y Transiciones de Fase</div><div class="n">Evaluación entre pares · Estado Sólido</div></div>
+  <div class="campos">
+    <div class="campo">Expositores:</div><div class="campo">Fecha:</div><div class="campo">Inicio:</div><div class="campo">Fin:</div>
+  </div>
+  <div class="cont"><span class="lab">Contenido mínimo (referencia; lo califica el docente). Marcar lo que se cubre:</span><ul><li><span class="box"></span>4.1 Concepto de parámetro de orden macroscópico</li><li><span class="box"></span>4.2 Ruptura espontánea de simetría</li><li><span class="box"></span>4.3 Teoría fenomenológica de Landau de las transiciones de fase</li><li><span class="box"></span>4.4 Transiciones continuas (2.º orden) vs. discontinuas (1.er orden)</li></ul></div>
+  <table class="rub">
+    <tr><th>Criterio</th><th>Pleno</th><th>Con vacíos</th><th>Mínimo</th><th>Evidencia: qué vi / qué faltó</th></tr>
+    <tr><td class="crit">Claridad y comprensión del contenido<br><span class="w">peso 8 %</span></td><td class="niv"><span class="box"></span>13.3</td><td class="niv"><span class="box"></span>11.7</td><td class="niv"><span class="box"></span>10.1</td><td class="ev"></td></tr><tr><td class="crit">Calidad de las diapositivas<br><span class="w">peso 8 %</span></td><td class="niv"><span class="box"></span>13.3</td><td class="niv"><span class="box"></span>11.7</td><td class="niv"><span class="box"></span>10.1</td><td class="ev"></td></tr><tr><td class="crit">Discurso y manejo del tiempo<br><span class="w">peso 6 %</span></td><td class="niv"><span class="box"></span>10.0</td><td class="niv"><span class="box"></span>8.8</td><td class="niv"><span class="box"></span>7.6</td><td class="ev"></td></tr><tr><td class="crit">Ejemplos y ejercicios<br><span class="w">peso 2 %</span></td><td class="niv"><span class="box"></span>3.4</td><td class="niv"><span class="box"></span>3.0</td><td class="niv"><span class="box"></span>2.6</td><td class="ev"></td></tr><tr><td class="crit">Manejo de preguntas<br><span class="w">peso 6 %</span></td><td class="niv"><span class="box"></span>10.0</td><td class="niv"><span class="box"></span>8.8</td><td class="niv"><span class="box"></span>7.6</td><td class="ev"></td></tr>
+    <tr class="tot"><td class="crit">Total</td><td colspan="3" style="text-align:center">________ / 50</td><td></td></tr>
+  </table>
+  <div class="com">
+    <div class="c"><div class="lab">Lo mejor de la presentación <span>(concreto)</span></div></div>
+    <div class="c"><div class="lab">Una sugerencia <span>(algo que se pueda hacer distinto)</span></div></div>
+    <div class="c ancho"><div class="lab">Pregunta para la discusión <span>(participación, Aporte 3)</span></div></div>
+  </div>
+  <div class="pie">Pleno = compromiso visible, no perfección · “Mínimo” solo con evidencia anotada · piso 38/50.</div>
+</section>
+<section class="hoja">
+  <div class="cab"><div class="t">Tema 5 · Superconductores</div><div class="n">Evaluación entre pares · Estado Sólido</div></div>
+  <div class="campos">
+    <div class="campo">Expositores:</div><div class="campo">Fecha:</div><div class="campo">Inicio:</div><div class="campo">Fin:</div>
+  </div>
+  <div class="cont"><span class="lab">Contenido mínimo (referencia; lo califica el docente). Marcar lo que se cubre:</span><ul><li><span class="box"></span>5.1 Fenomenología básica y efecto Meissner</li><li><span class="box"></span>5.2 Tipo I y tipo II (estado mixto y vórtices)</li><li><span class="box"></span>5.3 Ecuaciones de London y Ginzburg–Landau</li><li><span class="box"></span>5.4 Teoría microscópica BCS y pares de Cooper</li></ul></div>
+  <table class="rub">
+    <tr><th>Criterio</th><th>Pleno</th><th>Con vacíos</th><th>Mínimo</th><th>Evidencia: qué vi / qué faltó</th></tr>
+    <tr><td class="crit">Claridad y comprensión del contenido<br><span class="w">peso 8 %</span></td><td class="niv"><span class="box"></span>13.3</td><td class="niv"><span class="box"></span>11.7</td><td class="niv"><span class="box"></span>10.1</td><td class="ev"></td></tr><tr><td class="crit">Calidad de las diapositivas<br><span class="w">peso 8 %</span></td><td class="niv"><span class="box"></span>13.3</td><td class="niv"><span class="box"></span>11.7</td><td class="niv"><span class="box"></span>10.1</td><td class="ev"></td></tr><tr><td class="crit">Discurso y manejo del tiempo<br><span class="w">peso 6 %</span></td><td class="niv"><span class="box"></span>10.0</td><td class="niv"><span class="box"></span>8.8</td><td class="niv"><span class="box"></span>7.6</td><td class="ev"></td></tr><tr><td class="crit">Ejemplos y ejercicios<br><span class="w">peso 2 %</span></td><td class="niv"><span class="box"></span>3.4</td><td class="niv"><span class="box"></span>3.0</td><td class="niv"><span class="box"></span>2.6</td><td class="ev"></td></tr><tr><td class="crit">Manejo de preguntas<br><span class="w">peso 6 %</span></td><td class="niv"><span class="box"></span>10.0</td><td class="niv"><span class="box"></span>8.8</td><td class="niv"><span class="box"></span>7.6</td><td class="ev"></td></tr>
+    <tr class="tot"><td class="crit">Total</td><td colspan="3" style="text-align:center">________ / 50</td><td></td></tr>
+  </table>
+  <div class="com">
+    <div class="c"><div class="lab">Lo mejor de la presentación <span>(concreto)</span></div></div>
+    <div class="c"><div class="lab">Una sugerencia <span>(algo que se pueda hacer distinto)</span></div></div>
+    <div class="c ancho"><div class="lab">Pregunta para la discusión <span>(participación, Aporte 3)</span></div></div>
+  </div>
+  <div class="pie">Pleno = compromiso visible, no perfección · “Mínimo” solo con evidencia anotada · piso 38/50.</div>
+</section>
+<section class="hoja">
+  <div class="cab"><div class="t">Tema 6 · Dieléctricos y Ferroeléctricos</div><div class="n">Evaluación entre pares · Estado Sólido</div></div>
+  <div class="campos">
+    <div class="campo">Expositores:</div><div class="campo">Fecha:</div><div class="campo">Inicio:</div><div class="campo">Fin:</div>
+  </div>
+  <div class="cont"><span class="lab">Contenido mínimo (referencia; lo califica el docente). Marcar lo que se cubre:</span><ul><li><span class="box"></span>6.1 Fundamentos de los dieléctricos y constante dieléctrica</li><li><span class="box"></span>6.2 Mecanismos microscópicos de polarización</li><li><span class="box"></span>6.3 Materiales piezoeléctricos y piroeléctricos</li><li><span class="box"></span>6.4 Materiales ferroeléctricos y ciclo de histéresis</li></ul></div>
+  <table class="rub">
+    <tr><th>Criterio</th><th>Pleno</th><th>Con vacíos</th><th>Mínimo</th><th>Evidencia: qué vi / qué faltó</th></tr>
+    <tr><td class="crit">Claridad y comprensión del contenido<br><span class="w">peso 8 %</span></td><td class="niv"><span class="box"></span>13.3</td><td class="niv"><span class="box"></span>11.7</td><td class="niv"><span class="box"></span>10.1</td><td class="ev"></td></tr><tr><td class="crit">Calidad de las diapositivas<br><span class="w">peso 8 %</span></td><td class="niv"><span class="box"></span>13.3</td><td class="niv"><span class="box"></span>11.7</td><td class="niv"><span class="box"></span>10.1</td><td class="ev"></td></tr><tr><td class="crit">Discurso y manejo del tiempo<br><span class="w">peso 6 %</span></td><td class="niv"><span class="box"></span>10.0</td><td class="niv"><span class="box"></span>8.8</td><td class="niv"><span class="box"></span>7.6</td><td class="ev"></td></tr><tr><td class="crit">Ejemplos y ejercicios<br><span class="w">peso 2 %</span></td><td class="niv"><span class="box"></span>3.4</td><td class="niv"><span class="box"></span>3.0</td><td class="niv"><span class="box"></span>2.6</td><td class="ev"></td></tr><tr><td class="crit">Manejo de preguntas<br><span class="w">peso 6 %</span></td><td class="niv"><span class="box"></span>10.0</td><td class="niv"><span class="box"></span>8.8</td><td class="niv"><span class="box"></span>7.6</td><td class="ev"></td></tr>
+    <tr class="tot"><td class="crit">Total</td><td colspan="3" style="text-align:center">________ / 50</td><td></td></tr>
+  </table>
+  <div class="com">
+    <div class="c"><div class="lab">Lo mejor de la presentación <span>(concreto)</span></div></div>
+    <div class="c"><div class="lab">Una sugerencia <span>(algo que se pueda hacer distinto)</span></div></div>
+    <div class="c ancho"><div class="lab">Pregunta para la discusión <span>(participación, Aporte 3)</span></div></div>
+  </div>
+  <div class="pie">Pleno = compromiso visible, no perfección · “Mínimo” solo con evidencia anotada · piso 38/50.</div>
+</section>
+<section class="hoja">
+  <div class="cab"><div class="t">Tema 8 · Ferromagnéticos</div><div class="n">Evaluación entre pares · Estado Sólido</div></div>
+  <div class="campos">
+    <div class="campo">Expositores:</div><div class="campo">Fecha:</div><div class="campo">Inicio:</div><div class="campo">Fin:</div>
+  </div>
+  <div class="cont"><span class="lab">Contenido mínimo (referencia; lo califica el docente). Marcar lo que se cubre:</span><ul><li><span class="box"></span>8.1 Magnetización espontánea, saturación y ley de Curie–Weiss</li><li><span class="box"></span>8.2 Origen cuántico: intercambio directo e itinerante</li><li><span class="box"></span>8.3 Dominios magnéticos y paredes de dominio</li><li><span class="box"></span>8.4 Curva de histéresis magnética</li></ul></div>
+  <table class="rub">
+    <tr><th>Criterio</th><th>Pleno</th><th>Con vacíos</th><th>Mínimo</th><th>Evidencia: qué vi / qué faltó</th></tr>
+    <tr><td class="crit">Claridad y comprensión del contenido<br><span class="w">peso 8 %</span></td><td class="niv"><span class="box"></span>13.3</td><td class="niv"><span class="box"></span>11.7</td><td class="niv"><span class="box"></span>10.1</td><td class="ev"></td></tr><tr><td class="crit">Calidad de las diapositivas<br><span class="w">peso 8 %</span></td><td class="niv"><span class="box"></span>13.3</td><td class="niv"><span class="box"></span>11.7</td><td class="niv"><span class="box"></span>10.1</td><td class="ev"></td></tr><tr><td class="crit">Discurso y manejo del tiempo<br><span class="w">peso 6 %</span></td><td class="niv"><span class="box"></span>10.0</td><td class="niv"><span class="box"></span>8.8</td><td class="niv"><span class="box"></span>7.6</td><td class="ev"></td></tr><tr><td class="crit">Ejemplos y ejercicios<br><span class="w">peso 2 %</span></td><td class="niv"><span class="box"></span>3.4</td><td class="niv"><span class="box"></span>3.0</td><td class="niv"><span class="box"></span>2.6</td><td class="ev"></td></tr><tr><td class="crit">Manejo de preguntas<br><span class="w">peso 6 %</span></td><td class="niv"><span class="box"></span>10.0</td><td class="niv"><span class="box"></span>8.8</td><td class="niv"><span class="box"></span>7.6</td><td class="ev"></td></tr>
+    <tr class="tot"><td class="crit">Total</td><td colspan="3" style="text-align:center">________ / 50</td><td></td></tr>
+  </table>
+  <div class="com">
+    <div class="c"><div class="lab">Lo mejor de la presentación <span>(concreto)</span></div></div>
+    <div class="c"><div class="lab">Una sugerencia <span>(algo que se pueda hacer distinto)</span></div></div>
+    <div class="c ancho"><div class="lab">Pregunta para la discusión <span>(participación, Aporte 3)</span></div></div>
+  </div>
+  <div class="pie">Pleno = compromiso visible, no perfección · “Mínimo” solo con evidencia anotada · piso 38/50.</div>
+</section>
+<section class="hoja">
+  <div class="cab"><div class="t">Tema 9 · Antiferromagnéticos y Ferrimagnéticos</div><div class="n">Evaluación entre pares · Estado Sólido</div></div>
+  <div class="campos">
+    <div class="campo">Expositores:</div><div class="campo">Fecha:</div><div class="campo">Inicio:</div><div class="campo">Fin:</div>
+  </div>
+  <div class="cont"><span class="lab">Contenido mínimo (referencia; lo califica el docente). Marcar lo que se cubre:</span><ul><li><span class="box"></span>9.1 Subredes magnéticas y temperatura de Néel</li><li><span class="box"></span>9.2 Interacción antiferromagnética y superintercambio</li><li><span class="box"></span>9.3 Tipos de ordenamiento antiferromagnético</li><li><span class="box"></span>9.4 Materiales ferrimagnéticos y magnetización neta</li></ul></div>
+  <table class="rub">
+    <tr><th>Criterio</th><th>Pleno</th><th>Con vacíos</th><th>Mínimo</th><th>Evidencia: qué vi / qué faltó</th></tr>
+    <tr><td class="crit">Claridad y comprensión del contenido<br><span class="w">peso 8 %</span></td><td class="niv"><span class="box"></span>13.3</td><td class="niv"><span class="box"></span>11.7</td><td class="niv"><span class="box"></span>10.1</td><td class="ev"></td></tr><tr><td class="crit">Calidad de las diapositivas<br><span class="w">peso 8 %</span></td><td class="niv"><span class="box"></span>13.3</td><td class="niv"><span class="box"></span>11.7</td><td class="niv"><span class="box"></span>10.1</td><td class="ev"></td></tr><tr><td class="crit">Discurso y manejo del tiempo<br><span class="w">peso 6 %</span></td><td class="niv"><span class="box"></span>10.0</td><td class="niv"><span class="box"></span>8.8</td><td class="niv"><span class="box"></span>7.6</td><td class="ev"></td></tr><tr><td class="crit">Ejemplos y ejercicios<br><span class="w">peso 2 %</span></td><td class="niv"><span class="box"></span>3.4</td><td class="niv"><span class="box"></span>3.0</td><td class="niv"><span class="box"></span>2.6</td><td class="ev"></td></tr><tr><td class="crit">Manejo de preguntas<br><span class="w">peso 6 %</span></td><td class="niv"><span class="box"></span>10.0</td><td class="niv"><span class="box"></span>8.8</td><td class="niv"><span class="box"></span>7.6</td><td class="ev"></td></tr>
+    <tr class="tot"><td class="crit">Total</td><td colspan="3" style="text-align:center">________ / 50</td><td></td></tr>
+  </table>
+  <div class="com">
+    <div class="c"><div class="lab">Lo mejor de la presentación <span>(concreto)</span></div></div>
+    <div class="c"><div class="lab">Una sugerencia <span>(algo que se pueda hacer distinto)</span></div></div>
+    <div class="c ancho"><div class="lab">Pregunta para la discusión <span>(participación, Aporte 3)</span></div></div>
+  </div>
+  <div class="pie">Pleno = compromiso visible, no perfección · “Mínimo” solo con evidencia anotada · piso 38/50.</div>
+</section>
+<section class="hoja">
+  <div class="cab"><div class="t">Tema 10 · Espintrónica y Materiales Topológicos</div><div class="n">Evaluación entre pares · Estado Sólido</div></div>
+  <div class="campos">
+    <div class="campo">Expositores:</div><div class="campo">Fecha:</div><div class="campo">Inicio:</div><div class="campo">Fin:</div>
+  </div>
+  <div class="cont"><span class="lab">Contenido mínimo (referencia; lo califica el docente). Marcar lo que se cubre:</span><ul><li><span class="box"></span>10.1 Fundamentos de espintrónica y transporte dependiente del espín</li><li><span class="box"></span>10.2 Semimetalicidad y espinmetalicidad (half-metallicity)</li><li><span class="box"></span>10.3 Orden topológico e invariantes topológicos</li><li><span class="box"></span>10.4 Aislantes topológicos en 2D y 3D</li></ul></div>
+  <table class="rub">
+    <tr><th>Criterio</th><th>Pleno</th><th>Con vacíos</th><th>Mínimo</th><th>Evidencia: qué vi / qué faltó</th></tr>
+    <tr><td class="crit">Claridad y comprensión del contenido<br><span class="w">peso 8 %</span></td><td class="niv"><span class="box"></span>13.3</td><td class="niv"><span class="box"></span>11.7</td><td class="niv"><span class="box"></span>10.1</td><td class="ev"></td></tr><tr><td class="crit">Calidad de las diapositivas<br><span class="w">peso 8 %</span></td><td class="niv"><span class="box"></span>13.3</td><td class="niv"><span class="box"></span>11.7</td><td class="niv"><span class="box"></span>10.1</td><td class="ev"></td></tr><tr><td class="crit">Discurso y manejo del tiempo<br><span class="w">peso 6 %</span></td><td class="niv"><span class="box"></span>10.0</td><td class="niv"><span class="box"></span>8.8</td><td class="niv"><span class="box"></span>7.6</td><td class="ev"></td></tr><tr><td class="crit">Ejemplos y ejercicios<br><span class="w">peso 2 %</span></td><td class="niv"><span class="box"></span>3.4</td><td class="niv"><span class="box"></span>3.0</td><td class="niv"><span class="box"></span>2.6</td><td class="ev"></td></tr><tr><td class="crit">Manejo de preguntas<br><span class="w">peso 6 %</span></td><td class="niv"><span class="box"></span>10.0</td><td class="niv"><span class="box"></span>8.8</td><td class="niv"><span class="box"></span>7.6</td><td class="ev"></td></tr>
+    <tr class="tot"><td class="crit">Total</td><td colspan="3" style="text-align:center">________ / 50</td><td></td></tr>
+  </table>
+  <div class="com">
+    <div class="c"><div class="lab">Lo mejor de la presentación <span>(concreto)</span></div></div>
+    <div class="c"><div class="lab">Una sugerencia <span>(algo que se pueda hacer distinto)</span></div></div>
+    <div class="c ancho"><div class="lab">Pregunta para la discusión <span>(participación, Aporte 3)</span></div></div>
+  </div>
+  <div class="pie">Pleno = compromiso visible, no perfección · “Mínimo” solo con evidencia anotada · piso 38/50.</div>
+</section></body></html>
